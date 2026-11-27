@@ -28,6 +28,15 @@ class MemoryMedicationStore implements MedicationStore {
           document[key] = DateTime.parse(time);
         }
       }
+      // FIX-08: per-time entries round-trip the same way.
+      if (document['timeAddedAt'] case final Map<String, dynamic> added) {
+        document['timeAddedAt'] = {
+          for (final e in added.entries)
+            e.key: e.value is String
+                ? DateTime.parse(e.value as String)
+                : e.value,
+        };
+      }
       documents[entry.key] = document;
     }
     for (final entry in (data['receipts'] as Map<String, dynamic>).entries) {

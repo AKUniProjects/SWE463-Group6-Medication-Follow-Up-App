@@ -218,7 +218,7 @@ service cloud.firestore {
       return d.keys().hasOnly(['patientId', 'name', 'doseAmount', 'doseUnit',
           'scheduledTimes', 'stockAmount', 'refillThreshold', 'isActive',
           'stockUnit', 'unitsPerDose', 'revision', 'createdAt',
-          'scheduleChangedAt'])
+          'scheduleChangedAt', 'timeAddedAt'])
         && d.keys().hasAll(['patientId', 'name', 'doseAmount', 'doseUnit',
           'scheduledTimes', 'stockAmount', 'refillThreshold', 'isActive',
           'stockUnit', 'unitsPerDose', 'revision'])
@@ -238,7 +238,39 @@ service cloud.firestore {
         // FIX-02: optional for legacy documents; a timestamp when present.
         && (!('createdAt' in d) || d.createdAt is timestamp)
         // FIX-03: optional for older documents; a timestamp when present.
-        && (!('scheduleChangedAt' in d) || d.scheduleChangedAt is timestamp);
+        && (!('scheduleChangedAt' in d) || d.scheduleChangedAt is timestamp)
+        // FIX-08: optional; a map keyed only by scheduled times.
+        && (!('timeAddedAt' in d) || (d.timeAddedAt is map
+            && d.timeAddedAt.keys().hasOnly(d.scheduledTimes)));
+    }
+
+    // FIX-08: when each daily time ADDED BY AN EDIT took effect.
+    // - Times unchanged: the map must not change at all.
+    // - Times changed: existing entries can never change (no rewriting or
+    //   backdating), entries are added for EXACTLY the newly added times,
+    //   EVERY new entry equals the new scheduleChangedAt (itself "now" ±10
+    //   minutes, so it cannot be backdated), and only removed times may lose
+    //   their entry. Rules cannot loop (and a 24-position check exceeds the
+    //   per-request evaluation limit), so the values are checked in one
+    //   step: every value that is not an existing entry's value must equal
+    //   scheduleChangedAt. Limitation: a new entry could reuse the exact
+    //   value of an OLDER entry (an earlier edit moment of this medication).
+    function validTimeAddedAt(after, before) {
+      let a = after.get('timeAddedAt', {});
+      let b = before.get('timeAddedAt', {});
+      let newTimes = after.scheduledTimes.toSet()
+          .difference(before.scheduledTimes.toSet());
+      let goneTimes = before.scheduledTimes.toSet()
+          .difference(after.scheduledTimes.toSet());
+      let d = a.diff(b);
+      return after.scheduledTimes == before.scheduledTimes
+        ? a == b
+        : (d.changedKeys().size() == 0
+          && d.addedKeys().hasAll(newTimes) && newTimes.hasAll(d.addedKeys())
+          && goneTimes.hasAll(d.removedKeys())
+          && (newTimes.size() == 0
+            || a.values().removeAll(b.values())
+                .hasOnly([after.get('scheduleChangedAt', null)])));
     }
 
     // FIX-03: scheduleChangedAt says from when the CURRENT daily times are
@@ -271,7 +303,9 @@ service cloud.firestore {
         // FIX-03: the first schedule takes effect at creation.
         && 'scheduleChangedAt' in request.resource.data
         && request.resource.data.scheduleChangedAt
-            == request.resource.data.createdAt;
+            == request.resource.data.createdAt
+        // FIX-08: every time at creation follows createdAt (no entries).
+        && request.resource.data.get('timeAddedAt', {}).size() == 0;
       allow update: if isPatientOwner(resource.data.patientId)
         && request.resource.data.patientId == resource.data.patientId
         && resource.data.isActive == true
@@ -281,7 +315,8 @@ service cloud.firestore {
         // without one; a stored value can never change or be removed.
         && request.resource.data.get('createdAt', null)
             == resource.data.get('createdAt', null)
-        && validScheduleChange(request.resource.data, resource.data);
+        && validScheduleChange(request.resource.data, resource.data)
+        && validTimeAddedAt(request.resource.data, resource.data);
       allow delete: if false;
 
       // A receipt and deduction commit together. Receipts never change.

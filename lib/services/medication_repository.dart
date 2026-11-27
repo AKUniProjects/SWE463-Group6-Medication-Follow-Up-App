@@ -98,6 +98,23 @@ class StoredMedicationRepository implements MedicationRepository {
     }
   }
 
+  /// FIX-08: kept times keep their entry (or stay absent = since creation),
+  /// newly added times get [now], removed times lose their entry.
+  static Map<String, DateTime> _nextTimeAddedAt(
+    Medication current,
+    List<String> nextTimes,
+    DateTime now,
+  ) {
+    final before = current.scheduledTimes.toSet();
+    return {
+      for (final time in nextTimes)
+        if (!before.contains(time))
+          time: now
+        else if (current.timeAddedAt[time] case final DateTime added)
+          time: added,
+    };
+  }
+
   static bool _sameTimes(List<String> a, List<String> b) {
     final x = [...a]..sort();
     final y = [...b]..sort();
@@ -184,13 +201,23 @@ class StoredMedicationRepository implements MedicationRepository {
         changed.scheduledTimes,
         current.scheduledTimes,
       );
+      // One clock reading: newly added times take EXACTLY scheduleChangedAt
+      // (Firestore rules require the two to match).
+      final now = _now();
       final next = changed.copyWith(
         revision: current.revision + 1,
         createdAt: current.createdAt,
         clearCreatedAt: current.createdAt == null,
-        scheduleChangedAt: timesChanged ? _now() : current.scheduleChangedAt,
+        scheduleChangedAt: timesChanged ? now : current.scheduleChangedAt,
         clearScheduleChangedAt:
             !timesChanged && current.scheduleChangedAt == null,
+        // FIX-08: computed from the STORED medication read in this
+        // transaction (never from the editor's draft), so a stale draft
+        // cannot overwrite eligibility metadata (the revision check above
+        // rejects stale drafts anyway).
+        timeAddedAt: timesChanged
+            ? _nextTimeAddedAt(current, changed.scheduledTimes, now)
+            : current.timeAddedAt,
       );
       _validate(next);
       tx.write(next);

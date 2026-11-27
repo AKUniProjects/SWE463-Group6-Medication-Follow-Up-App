@@ -11,6 +11,16 @@ Medication medicationFromFirestore(String id, Map<String, dynamic> data) =>
       ...data,
       'createdAt': _dateOrNull(data['createdAt']),
       'scheduleChangedAt': _dateOrNull(data['scheduleChangedAt']),
+      // FIX-08: per-time Timestamps -> DateTime. Anything else is passed on
+      // unchanged so Medication.fromMap can mark that time as UNKNOWN
+      // (never silently dropped, which would fall back to createdAt).
+      'timeAddedAt': switch (data['timeAddedAt']) {
+        final Map<Object?, Object?> raw => {
+          for (final e in raw.entries) e.key: _dateOrNull(e.value) ?? e.value,
+        },
+        final Object other => other,
+        null => null,
+      },
     });
 
 DateTime? _dateOrNull(Object? value) => switch (value) {

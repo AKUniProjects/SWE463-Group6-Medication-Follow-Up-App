@@ -187,8 +187,11 @@ test('medications: scheduleChangedAt only moves with scheduledTimes (FIX-03)', a
     medication({scheduledTimes: times, revision: 3}))).status, 403); // unchanged
   assert.equal((await write('medications/m1', 'alice', medication({scheduledTimes: times,
     revision: 3, scheduleChangedAt: new Date(Date.now() - 24 * 3600 * 1000)}))).status, 403); // backdated
+  // FIX-08: the new times carry their own start (= scheduleChangedAt).
+  const now = new Date();
   assert.equal((await write('medications/m1', 'alice', medication({scheduledTimes: times,
-    revision: 3, scheduleChangedAt: new Date()}))).status, 200);
+    revision: 3, scheduleChangedAt: now,
+    timeAddedAt: {'09:00': now, '21:00': now}}))).status, 200);
 });
 
 test('medications: an older document gains scheduleChangedAt only with new times (FIX-03)', async () => {
@@ -197,8 +200,9 @@ test('medications: an older document gains scheduleChangedAt only with new times
   // Same times: cannot add one (that would invent a known schedule start).
   assert.equal((await write('medications/old', 'alice', withoutCreated)).status, 403);
   assert.equal((await write('medications/old', 'alice', legacy({revision: 2}))).status, 200);
+  const now = new Date();
   const {createdAt: __, ...newTimes} = medication({revision: 3,
-    scheduledTimes: ['10:00'], scheduleChangedAt: new Date()});
+    scheduledTimes: ['10:00'], scheduleChangedAt: now, timeAddedAt: {'10:00': now}});
   assert.equal((await write('medications/old', 'alice', newTimes)).status, 200);
 });
 
@@ -239,4 +243,120 @@ test('consumption: no standalone/fake receipt, wrong delta, overdraft or cross-p
   assert.equal((await consume('overdraft', -1, 3)).status, 403);
   const finalRead = await (await read('medications/m1', 'alice')).json();
   assert.equal(Number(finalRead.fields.stockAmount.integerValue), 0);
+});
+
+// FIX-08: per-time start moments for times ADDED by an edit.
+const added = (overrides = {}) => {
+  const now = new Date();
+  return medication({scheduledTimes: ['08:00', '12:00', '20:00'], revision: 2,
+    scheduleChangedAt: now, timeAddedAt: {'12:00': now}, ...overrides});
+};
+
+test('timeAddedAt: created empty; a new time carries exactly scheduleChangedAt (FIX-08)', async () => {
+  assert.equal((await write('medications/bad-create', 'alice',
+    medication({timeAddedAt: {'08:00': CREATED_AT}}))).status, 403, 'entries at creation');
+  assert.equal((await write('medications/m1', 'alice', medication({timeAddedAt: {}}))).status, 200);
+  // Valid: 12:00 added, its entry equals the new scheduleChangedAt.
+  assert.equal((await write('medications/m1', 'alice', added())).status, 200);
+});
+
+test('timeAddedAt: backdated, missing, extra or malformed entries are denied (FIX-08)', async () => {
+  assert.equal((await write('medications/m1', 'alice', medication())).status, 200);
+  const now = new Date();
+  const yesterday = new Date(Date.now() - 24 * 3600 * 1000);
+  const denied = {
+    'backdated value': added({scheduleChangedAt: now, timeAddedAt: {'12:00': yesterday}}),
+    'value differs from scheduleChangedAt': added({scheduleChangedAt: now,
+      timeAddedAt: {'12:00': new Date(now.getTime() - 60 * 1000)}}),
+    'no entry for the new time': added({timeAddedAt: {}}),
+    'entry for an unchanged time': added({timeAddedAt: {'12:00': now, '08:00': now}}),
+    'key not in scheduledTimes': added({timeAddedAt: {'12:00': now, '13:00': now}}),
+    'non-timestamp value': added({timeAddedAt: {'12:00': '2026-11-27T12:00:00Z'}}),
+    'not a map': added({timeAddedAt: ['12:00']}),
+    'backdated scheduleChangedAt too': added({scheduleChangedAt: yesterday,
+      timeAddedAt: {'12:00': yesterday}}),
+  };
+  for (const [reason, doc] of Object.entries(denied)) {
+    assert.equal((await write('medications/m1', 'alice', doc)).status, 403, reason);
+  }
+});
+
+test('timeAddedAt: kept entries never change; removed times drop theirs (FIX-08)', async () => {
+  assert.equal((await write('medications/m1', 'alice', medication())).status, 200);
+  const first = added();
+  assert.equal((await write('medications/m1', 'alice', first)).status, 200);
+  const at12 = first.timeAddedAt['12:00'];
+  // Same times (name/dose/stock edit): the map cannot change or vanish.
+  assert.equal((await write('medications/m1', 'alice',
+    {...first, revision: 3, name: 'Renamed', timeAddedAt: {'12:00': new Date()}})).status, 403);
+  const {timeAddedAt: _, ...dropped} = {...first, revision: 3};
+  assert.equal((await write('medications/m1', 'alice', dropped)).status, 403, 'dropped map');
+  assert.equal((await write('medications/m1', 'alice',
+    {...first, revision: 3, name: 'Renamed fictional vitamin'})).status, 200);
+  // Second edit adds 18:00: 12:00 keeps its ORIGINAL entry.
+  const now = new Date();
+  const second = medication({scheduledTimes: ['08:00', '12:00', '18:00', '20:00'], revision: 4,
+    name: 'Renamed fictional vitamin', scheduleChangedAt: now,
+    timeAddedAt: {'12:00': at12, '18:00': now}});
+  assert.equal((await write('medications/m1', 'alice',
+    {...second, timeAddedAt: {'12:00': now, '18:00': now}})).status, 403, 'rewrite kept entry');
+  assert.equal((await write('medications/m1', 'alice', second)).status, 200);
+  // Remove 12:00: its entry must go with it.
+  const later = new Date();
+  const third = medication({scheduledTimes: ['08:00', '18:00', '20:00'], revision: 5,
+    name: 'Renamed fictional vitamin', scheduleChangedAt: later, timeAddedAt: {'18:00': now}});
+  assert.equal((await write('medications/m1', 'alice',
+    {...third, timeAddedAt: {'12:00': at12, '18:00': now}})).status, 403, 'entry for removed time');
+  assert.equal((await write('medications/m1', 'alice',
+    {...third, timeAddedAt: {}})).status, 403, 'kept entry removed');
+  assert.equal((await write('medications/m1', 'alice', third)).status, 200);
+});
+
+test('timeAddedAt: older documents and stock receipts keep working (FIX-08)', async () => {
+  // Pre-FIX-08 / legacy document: no createdAt, scheduleChangedAt or map.
+  assert.equal((await write('medications/old', 'ADMIN', legacy())).status, 200);
+  const now = new Date();
+  const {createdAt, ...withAdded} = medication({revision: 2,
+    scheduledTimes: ['08:00', '12:00', '20:00'], scheduleChangedAt: now, timeAddedAt: {'12:00': now}});
+  assert.equal((await write('medications/old', 'alice', withAdded)).status, 200);
+  // A stock deduction (receipt + medication in one commit) keeps the map.
+  assert.equal((await write('medications/m1', 'alice', medication())).status, 200);
+  const first = added();
+  assert.equal((await write('medications/m1', 'alice', first)).status, 200);
+  const commit = (doc) => request('POST', ':commit', auth('alice'), {writes: [
+    {update: {name: docName('medications/m1'), fields: fields(doc)}, currentDocument: {exists: true}},
+    {update: {name: docName('medications/m1/consumptions/m1_20261127_1200'),
+      fields: fields({patientId: 'alice', doseRecordId: 'm1_20261127_1200', units: 1, revision: 3})},
+     currentDocument: {exists: false},
+     updateTransforms: [{fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME'}]},
+  ]});
+  const {timeAddedAt: __, ...withoutMap} = {...first, stockAmount: 7, revision: 3};
+  assert.equal((await commit(withoutMap)).status, 403, 'deduction dropping the map');
+  assert.equal((await commit({...first, stockAmount: 7, revision: 3})).status, 200);
+});
+
+test('timeAddedAt: valid edits at the maximum of 24 daily times (FIX-08)', async () => {
+  const pad = (h) => String(h).padStart(2, '0') + ':00';
+  const even = Array.from({length: 12}, (_, i) => pad(i * 2));      // 00:00, 02:00, ...
+  const all = Array.from({length: 24}, (_, i) => pad(i));           // 00:00 .. 23:00
+  const odd = all.filter((t) => !even.includes(t));
+  assert.equal((await write('medications/max', 'alice',
+    medication({scheduledTimes: even}))).status, 200);
+  const now = new Date();
+  const entries = Object.fromEntries(odd.map((t) => [t, now]));
+  // One wrong value among the 12 new entries is denied.
+  const wrong = {...entries, [odd[11]]: new Date(now.getTime() - 60 * 1000)};
+  assert.equal((await write('medications/max', 'alice', medication({scheduledTimes: all,
+    revision: 2, scheduleChangedAt: now, timeAddedAt: wrong}))).status, 403, 'one bad value');
+  // All 12 new times with the edit moment: accepted at 24 times.
+  assert.equal((await write('medications/max', 'alice', medication({scheduledTimes: all,
+    revision: 2, scheduleChangedAt: now, timeAddedAt: entries}))).status, 200, '24 times');
+  // A later name-only edit at 24 times keeps the map.
+  assert.equal((await write('medications/max', 'alice', medication({scheduledTimes: all,
+    revision: 3, name: 'Renamed fictional vitamin', scheduleChangedAt: now,
+    timeAddedAt: entries}))).status, 200, 'name edit at 24 times');
+  // Over the maximum is still denied.
+  assert.equal((await write('medications/max', 'alice', medication({
+    scheduledTimes: [...all, '23:30'], revision: 4, scheduleChangedAt: new Date(),
+    timeAddedAt: {...entries, '23:30': new Date()}}))).status, 403, '25 times');
 });

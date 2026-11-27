@@ -69,6 +69,15 @@ void main() {
     );
   });
 
+  test('FIX-08: adding and removing times keeps unchanged reminders, adds the '
+      'new one and cancels the removed one', () async {
+    await service.syncSchedule(med('m1', times: ['08:00', '20:00']));
+    await service.syncSchedule(med('m1', times: ['08:00', '12:00']));
+
+    final times = {for (final r in doseReminders()) (r.hour, r.minute)};
+    expect(times, {(8, 0), (12, 0)});
+  });
+
   test(
     'editing a time removes the old reminder and adds the new one',
     () async {

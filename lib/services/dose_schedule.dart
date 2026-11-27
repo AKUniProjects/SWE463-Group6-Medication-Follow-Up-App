@@ -34,7 +34,6 @@ List<DoseRecord> scheduledDosesForDay({
     // produce doses.
     if (!medication.isActive || medication.patientId != patientId) continue;
 
-    final from = eligibleFrom(medication);
     for (final time in medication.scheduledTimes) {
       final parts = parseDoseTime(time);
       if (parts == null) continue; // Person 2 validates; skip bad data safely.
@@ -45,7 +44,9 @@ List<DoseRecord> scheduledDosesForDay({
         parts.hour,
         parts.minute,
       );
-      // FIX-02: a slot before the medication existed is never a dose.
+      // FIX-02 / FIX-08: a slot before the medication existed, or before
+      // THIS time was added to the schedule, is never a dose.
+      final from = slotEligibleFrom(medication, time);
       if (from != null && scheduled.isBefore(from)) continue;
 
       doses.add(
@@ -63,6 +64,32 @@ List<DoseRecord> scheduledDosesForDay({
     }
   }
   return doses;
+}
+
+/// FIX-08: first moment the daily [time] of [medication] can be a dose: the
+/// later of its creation minute ([eligibleFrom]) and the minute [time] was
+/// added by an edit (`timeAddedAt`). Times from creation have no entry and
+/// keep the creation rule, so editing other times never changes them.
+DateTime? slotEligibleFrom(Medication medication, String time) {
+  final created = eligibleFrom(medication);
+  // Malformed stored entry: the real start is unknown but not later than
+  // the last schedule change, so start there (never fall back to creation,
+  // which could revive an earlier slot). No schedule change known at all:
+  // never eligible (cannot happen with the Firestore rules).
+  final added = medication.unknownAddedTimes.contains(time)
+      ? (medication.scheduleChangedAt?.toLocal() ?? DateTime(9999))
+      : medication.timeAddedAt[time]?.toLocal();
+  if (added == null) return created;
+  final addedMinute = DateTime(
+    added.year,
+    added.month,
+    added.day,
+    added.hour,
+    added.minute,
+  );
+  return created != null && created.isAfter(addedMinute)
+      ? created
+      : addedMinute;
 }
 
 /// First moment a dose of [medication] can be scheduled (FIX-02): its
@@ -188,8 +215,10 @@ bool isBackfillEligible(DoseRecord dose, Medication? medication) {
   final time =
       '${t.hour.toString().padLeft(2, '0')}:'
       '${t.minute.toString().padLeft(2, '0')}';
+  final slotFrom = slotEligibleFrom(medication, time); // FIX-08
   return dose.id == doseIdFor(medication.id, t, time) &&
-      medication.scheduledTimes.contains(time);
+      medication.scheduledTimes.contains(time) &&
+      (slotFrom == null || !dose.scheduledTime.isBefore(slotFrom));
 }
 
 /// FIX-03: past doses (before today) that were never saved and are already
