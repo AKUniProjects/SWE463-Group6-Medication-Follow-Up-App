@@ -28,6 +28,7 @@ class PatientHomeScreen extends StatelessWidget {
     this.onRefills,
     this.onNotifications,
     this.notificationCount = 0,
+    this.onSignOut,
     super.key,
   });
 
@@ -64,6 +65,10 @@ class PatientHomeScreen extends StatelessWidget {
   final VoidCallback? onNotifications;
   final int notificationCount;
 
+  /// Account menu > Sign out (FIX-01: Insights took the old Sign out tab).
+  /// Null hides the menu.
+  final VoidCallback? onSignOut;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
@@ -97,6 +102,22 @@ class PatientHomeScreen extends StatelessWidget {
               child: const Icon(Icons.notifications_none),
             ),
           ),
+          if (onSignOut != null)
+            PopupMenuButton<VoidCallback>(
+              tooltip: 'Account',
+              icon: const Icon(Icons.account_circle_outlined),
+              onSelected: (action) => action(),
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: onSignOut,
+                  child: const ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(Icons.logout),
+                    title: Text('Sign out'),
+                  ),
+                ),
+              ],
+            ),
         ],
       ),
       body: ListView(

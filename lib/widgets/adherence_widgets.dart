@@ -7,16 +7,24 @@ class AdherenceProgressCard extends StatelessWidget {
   const AdherenceProgressCard({
     required this.title,
     required this.stats,
+    this.neutralIconAtZero = false,
     super.key,
   });
 
   final String title;
   final AdherenceStats stats;
 
+  /// Patient Insights: show the neutral progress icon (not a check mark)
+  /// when adherence is 0%. Off by default, so the doctor dashboard keeps
+  /// its existing appearance.
+  final bool neutralIconAtZero;
+
   @override
   Widget build(BuildContext context) {
     final available = stats.hasAdherenceData;
     final text = Theme.of(context).textTheme;
+    final showCheck =
+        available && !(neutralIconAtZero && stats.takenDoses == 0);
 
     final caption = available
         ? '${stats.takenDoses} of '
@@ -65,7 +73,8 @@ class AdherenceProgressCard extends StatelessWidget {
                 radius: 34,
                 backgroundColor: const Color(0xFFF2FBFC),
                 child: Icon(
-                  available ? Icons.check : Icons.schedule,
+                  showCheck ? Icons.check : Icons.schedule,
+                  semanticLabel: showCheck ? null : 'In progress',
                   color: AppColors.teal,
                   size: 32,
                 ),
@@ -104,11 +113,15 @@ class AdherenceTrendChart extends StatelessWidget {
   const AdherenceTrendChart({
     required this.days,
     required this.period,
+    this.barColor = AppColors.teal,
     super.key,
   });
 
   final List<AdherenceDay> days;
   final AdherencePeriod period;
+
+  /// Filled-bar colour: teal by default (doctor dashboard), blue on Insights.
+  final Color barColor;
 
   @override
   Widget build(BuildContext context) {
@@ -196,7 +209,7 @@ class AdherenceTrendChart extends StatelessWidget {
                   child: Container(
                     height: 120 * fraction,
                     decoration: BoxDecoration(
-                      color: AppColors.teal,
+                      color: barColor,
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),

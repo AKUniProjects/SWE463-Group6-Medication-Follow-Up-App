@@ -178,7 +178,7 @@ void main() {
       if (screen == 'linking') {
         await tester.tap(find.byTooltip('Link a doctor'));
       } else if (screen == 'editor') {
-        await tester.tap(find.text('Medications'));
+        await tester.tap(find.text('Meds'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Add medication'));
       } else {

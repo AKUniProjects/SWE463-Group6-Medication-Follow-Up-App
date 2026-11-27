@@ -116,12 +116,12 @@ void main() {
         repo.emit(recovery ? 'missing-profile' : patient.id);
         await tester.pumpAndSettle();
         repo.failSignOut = true;
-        await tester.tap(find.text('Sign out'));
+        await tapSignOut(tester);
         await tester.pumpAndSettle();
         expect(find.text('Could not sign out. Please try again.'), findsOneWidget);
         if (!recovery) expect(auth.isPatient, isTrue);
         repo.failSignOut = false;
-        await tester.tap(find.text('Sign out'));
+        await tapSignOut(tester);
         await tester.pumpAndSettle();
         expect(find.byType(AuthScreen), findsOneWidget);
         expect(find.text('Could not sign out. Please try again.'), findsNothing);
@@ -166,7 +166,7 @@ void main() {
       repo.emit('patient-1');
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Sign out'));
+      await tapSignOut(tester);
       await tester.pumpAndSettle();
       expect(find.byType(AuthScreen), findsOneWidget);
     });
@@ -219,4 +219,15 @@ void main() {
       expect(find.byType(PatientHomeScreen), findsOneWidget);
     });
   });
+}
+
+/// Patients sign out from the Today Account menu (FIX-01); the
+/// missing-profile recovery view still has its own Sign out button.
+Future<void> tapSignOut(WidgetTester tester) async {
+  final account = find.byTooltip('Account');
+  if (account.evaluate().isNotEmpty) {
+    await tester.tap(account);
+    await tester.pumpAndSettle();
+  }
+  await tester.tap(find.text('Sign out'));
 }

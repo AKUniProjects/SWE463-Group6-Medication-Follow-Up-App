@@ -12,6 +12,7 @@ import '../state/auth_provider.dart';
 import '../state/dose_provider.dart';
 import 'dose_confirmed_screen.dart';
 import 'dose_history_screen.dart';
+import 'insights_screen.dart';
 import 'missed_dose_screen.dart';
 import '../state/medication_provider.dart';
 import '../widgets/auth_form_widgets.dart';
@@ -168,13 +169,19 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           NavigationDestination(
             icon: Icon(Icons.medication_outlined),
             selectedIcon: Icon(Icons.medication),
-            label: 'Medications',
+            label: 'Meds',
           ),
           // Person 1: patient Dose History (Phase 2 frame 07).
           NavigationDestination(
             icon: Icon(Icons.history_outlined),
             selectedIcon: Icon(Icons.history),
             label: 'History',
+          ),
+          // FIX-01: Adherence Statistics (Phase 2 frame 08).
+          NavigationDestination(
+            icon: Icon(Icons.insights_outlined),
+            selectedIcon: Icon(Icons.insights),
+            label: 'Insights',
           ),
         ];
 
@@ -220,9 +227,13 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                   doses.dueNow.length +
                   doses.needsFollowUp.length +
                   lowStockMedications(medications).length,
+              onSignOut: () => context.read<AuthProvider>().signOut(),
             ),
             const MedicationsScreen(),
             DoseHistoryScreen(
+              onBackToToday: () => setState(() => _selectedIndex = 0),
+            ),
+            InsightsScreen(
               onBackToToday: () => setState(() => _selectedIndex = 0),
             ),
           ];
@@ -246,15 +257,17 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) {
-          // Destinations after the pages are actions, not pages.
-          final isDoctor = widget.role == UserRole.doctor;
-          if (isDoctor && index == pages.length) {
-            showDoctorCodeDialog(context);
-            return;
-          }
-          if (index == pages.length + (isDoctor ? 1 : 0)) {
-            context.read<AuthProvider>().signOut();
-            return;
+          // Doctor destinations after the pages are actions, not pages.
+          // Patients sign out from the Today Account menu (FIX-01).
+          if (widget.role == UserRole.doctor) {
+            if (index == pages.length) {
+              showDoctorCodeDialog(context);
+              return;
+            }
+            if (index == pages.length + 1) {
+              context.read<AuthProvider>().signOut();
+              return;
+            }
           }
           setState(() {
             _selectedIndex = index;
@@ -262,15 +275,13 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         },
         destinations: [
           ..._destinations,
-          if (widget.role == UserRole.doctor)
-            const NavigationDestination(
+          if (widget.role == UserRole.doctor) ...const [
+            NavigationDestination(
               icon: Icon(Icons.qr_code_2_outlined),
               label: 'Linking code',
             ),
-          const NavigationDestination(
-            icon: Icon(Icons.logout),
-            label: 'Sign out',
-          ),
+            NavigationDestination(icon: Icon(Icons.logout), label: 'Sign out'),
+          ],
         ],
       ),
     );

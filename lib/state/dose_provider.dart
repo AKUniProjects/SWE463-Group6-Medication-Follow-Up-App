@@ -167,6 +167,13 @@ class DoseProvider extends ChangeNotifier {
       ..sort((a, b) => b.scheduledTime.compareTo(a.scheduledTime));
   }
 
+  /// Records for patient Insights (FIX-01): saved records of the last 30
+  /// days, then today's doses with their current statuses. Passed to
+  /// `AdherenceCalculator`, where the last copy of a dose ID wins, so today
+  /// is counted once and with its live status. Same inputs as the doctor
+  /// dashboard: saved history plus generated doses for TODAY only.
+  List<DoseRecord> get insightRecords => [..._saved, ..._today];
+
   /// Called by the ProxyProvider during build: never notifies directly.
   void updateSession({
     required String? patientId,
