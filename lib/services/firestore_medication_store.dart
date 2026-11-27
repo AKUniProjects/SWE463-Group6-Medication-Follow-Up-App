@@ -3,6 +3,18 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/medication.dart';
 import 'medication_repository.dart';
 
+/// Firestore returns `createdAt` as a `Timestamp`; the model expects a
+/// `DateTime` (FIX-02). Legacy documents have no `createdAt`.
+Medication medicationFromFirestore(String id, Map<String, dynamic> data) =>
+    Medication.fromMap(id, {
+      ...data,
+      'createdAt': switch (data['createdAt']) {
+        final Timestamp time => time.toDate(),
+        final DateTime time => time,
+        _ => null,
+      },
+    });
+
 class FirestoreMedicationStore implements MedicationStore {
   FirestoreMedicationStore(this.firestore);
   final FirebaseFirestore firestore;
@@ -18,7 +30,7 @@ class FirestoreMedicationStore implements MedicationStore {
       .snapshots()
       .map(
         (snapshot) => snapshot.docs
-            .map((doc) => Medication.fromMap(doc.id, doc.data()))
+            .map((doc) => medicationFromFirestore(doc.id, doc.data()))
             .toList(),
       );
 
@@ -58,7 +70,10 @@ class FirestoreMedicationStore implements MedicationStore {
               const GetOptions(source: Source.server),
             );
             if (latest.exists) {
-              final current = Medication.fromMap(latest.id, latest.data()!);
+              final current = medicationFromFirestore(
+                latest.id,
+                latest.data()!,
+              );
               if (current.patientId == before.patientId &&
                   current.revision > before.revision) {
                 continue;
@@ -93,7 +108,7 @@ class _FirestoreMedicationTransaction implements MedicationTransaction {
   Future<Medication?> read() async {
     final snapshot = await tx.get(document);
     observed = snapshot.exists
-        ? Medication.fromMap(snapshot.id, snapshot.data()!)
+        ? medicationFromFirestore(snapshot.id, snapshot.data()!)
         : null;
     return observed;
   }

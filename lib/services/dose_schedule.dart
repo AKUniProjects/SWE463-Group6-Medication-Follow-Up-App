@@ -32,9 +32,19 @@ List<DoseRecord> scheduledDosesForDay({
     // produce doses.
     if (!medication.isActive || medication.patientId != patientId) continue;
 
+    final from = eligibleFrom(medication);
     for (final time in medication.scheduledTimes) {
       final parts = parseDoseTime(time);
       if (parts == null) continue; // Person 2 validates; skip bad data safely.
+      final scheduled = DateTime(
+        day.year,
+        day.month,
+        day.day,
+        parts.hour,
+        parts.minute,
+      );
+      // FIX-02: a slot before the medication existed is never a dose.
+      if (from != null && scheduled.isBefore(from)) continue;
 
       doses.add(
         DoseRecord(
@@ -42,13 +52,7 @@ List<DoseRecord> scheduledDosesForDay({
           medicationId: medication.id,
           patientId: patientId,
           medicationName: medication.name,
-          scheduledTime: DateTime(
-            day.year,
-            day.month,
-            day.day,
-            parts.hour,
-            parts.minute,
-          ),
+          scheduledTime: scheduled,
           status: DoseStatus.scheduled,
           doseAmount: medication.doseAmount,
           doseUnit: medication.doseUnit,
@@ -57,6 +61,48 @@ List<DoseRecord> scheduledDosesForDay({
     }
   }
   return doses;
+}
+
+/// First moment a dose of [medication] can be scheduled (FIX-02): its
+/// creation time rounded DOWN to the minute, in local time. Schedules are
+/// "HH:mm", so a medication created at 08:00:40 still has its 08:00 dose.
+/// Null for legacy medications without `createdAt` (every slot eligible).
+DateTime? eligibleFrom(Medication medication) {
+  final created = medication.createdAt?.toLocal();
+  if (created == null) return null;
+  return DateTime(
+    created.year,
+    created.month,
+    created.day,
+    created.hour,
+    created.minute,
+  );
+}
+
+/// Removes saved records that are not real doses (FIX-02): unconfirmed
+/// (scheduled, overdue or missed) records scheduled before their
+/// medication's [eligibleFrom]. Such records can come from older app
+/// versions. Taken records are ALWAYS kept, because the patient confirmed
+/// them (and their stock receipt exists). Records whose medication is not in
+/// [medications], or has no `createdAt`, are kept unchanged. Nothing is
+/// deleted from Firestore.
+List<DoseRecord> withoutPreCreationRecords(
+  List<DoseRecord> records,
+  List<Medication> medications,
+) {
+  final from = <String, DateTime>{
+    for (final medication in medications)
+      if (eligibleFrom(medication) case final DateTime start)
+        medication.id: start,
+  };
+  if (from.isEmpty) return records;
+  bool isRealDose(DoseRecord record) {
+    if (record.status == DoseStatus.taken) return true;
+    final start = from[record.medicationId];
+    return start == null || !record.scheduledTime.isBefore(start);
+  }
+
+  return records.where(isRealDose).toList();
 }
 
 /// Combines [generated] doses with [saved] records from the same period.

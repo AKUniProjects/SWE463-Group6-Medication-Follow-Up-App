@@ -21,18 +21,28 @@ class MemoryMedicationStore implements MedicationStore {
   MemoryMedicationStore.restore(String json) {
     final data = jsonDecode(json) as Map<String, dynamic>;
     for (final entry in (data['documents'] as Map<String, dynamic>).entries) {
-      documents[entry.key] = Map<String, dynamic>.from(entry.value as Map);
+      final document = Map<String, dynamic>.from(entry.value as Map);
+      // FIX-02: createdAt round-trips as an ISO string (like a Timestamp).
+      if (document['createdAt'] case final String created) {
+        document['createdAt'] = DateTime.parse(created);
+      }
+      documents[entry.key] = document;
     }
     for (final entry in (data['receipts'] as Map<String, dynamic>).entries) {
       receipts[entry.key] = (entry.value as List).cast<String>().toSet();
     }
     _counter = data['counter'] as int;
   }
-  String export() => jsonEncode({
-    'documents': documents,
-    'receipts': receipts.map((key, value) => MapEntry(key, value.toList())),
-    'counter': _counter,
-  });
+  String export() => jsonEncode(
+    {
+      'documents': documents,
+      'receipts': receipts.map((key, value) => MapEntry(key, value.toList())),
+      'counter': _counter,
+    },
+    toEncodable: (value) => value is DateTime
+        ? value.toIso8601String()
+        : throw JsonUnsupportedObjectError(value),
+  );
   @override
   String newId() => 'med-${++_counter}';
 

@@ -129,7 +129,9 @@ Future<void> main() async {
           update: (_, auth, medications, doses) => doses!
             ..updateSession(
               patientId: auth.isPatient ? auth.userId : null,
-              medications: medications.activeMedications,
+              // All medications (FIX-02): inactive ones generate no doses,
+              // but their createdAt still filters their saved records.
+              medications: medications.allMedications,
             ),
         ),
       ],

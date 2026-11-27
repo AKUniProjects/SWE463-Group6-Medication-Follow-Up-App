@@ -32,6 +32,8 @@ void main() {
     medications = StoredMedicationRepository(
       medicationStore,
       currentPatientId: () => auth.isPatient ? auth.userId : null,
+      // FIX-02: created at the start of the test day, before its doses.
+      now: () => DateTime(2026, 11, 13),
     );
     addTearDown(() async {
       auth.dispose();

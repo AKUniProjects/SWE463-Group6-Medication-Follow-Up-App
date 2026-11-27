@@ -26,6 +26,7 @@ function value(v) {
   if (typeof v === 'number') return Number.isInteger(v)
     ? {integerValue: String(v)} : {doubleValue: v};
   if (Array.isArray(v)) return {arrayValue: {values: v.map(value)}};
+  if (v instanceof Date) return {timestampValue: v.toISOString()};
   return {mapValue: {fields: fields(v)}};
 }
 const fields = data => Object.fromEntries(Object.entries(data).map(([k,v]) => [k, value(v)]));
@@ -41,8 +42,16 @@ const profile = (role = 'patient') => ({displayName: 'Fictional user', email: 'f
 const medication = (overrides = {}) => ({
   patientId: 'alice', name: 'Fictional vitamin', doseAmount: 500, doseUnit: 'mg',
   scheduledTimes: ['08:00', '20:00'], stockAmount: 8, refillThreshold: 7,
-  isActive: true, stockUnit: 'tablet', unitsPerDose: 1, revision: 1, ...overrides,
+  isActive: true, stockUnit: 'tablet', unitsPerDose: 1, revision: 1,
+  createdAt: CREATED_AT, ...overrides,
 });
+// FIX-02: device-clock creation time (a Firestore timestamp).
+const CREATED_AT = new Date('2026-11-13T12:10:00Z');
+// A legacy (pre-FIX-02) document: no createdAt field at all.
+const legacy = (overrides = {}) => {
+  const {createdAt, ...rest} = medication(overrides);
+  return rest;
+};
 async function query(uid, patientId) {
   const filters = patientId === undefined ? {} : {where: {fieldFilter: {
     field: {fieldPath: 'patientId'}, op: 'EQUAL', value: {stringValue: patientId},
@@ -126,7 +135,37 @@ test('medications: validates all fields and all daily time positions on the serv
   assert.equal((await write('medications/zero', 'alice', medication({stockAmount: 0, unitsPerDose: null}))).status, 200);
 });
 
-const docName = path => 'projects/' + PROJECT + '/databases/(default)/documents/' + path;
+test('medications: createdAt is required on create and immutable (FIX-02)', async () => {
+  // Create: required, and must be a timestamp.
+  assert.equal((await write('medications/no-created', 'alice', legacy())).status, 403);
+  assert.equal((await write('medications/string-created', 'alice',
+    medication({createdAt: '2026-11-13T12:10:00Z'}))).status, 403);
+  assert.equal((await write('medications/null-created', 'alice',
+    medication({createdAt: null}))).status, 403);
+  assert.equal((await write('medications/m1', 'alice', medication())).status, 200);
+  // Update: same createdAt is allowed (edits, supply changes, delete).
+  assert.equal((await write('medications/m1', 'alice',
+    medication({name: 'Edited fictional vitamin', revision: 2}))).status, 200);
+  // Changing or removing it is denied.
+  assert.equal((await write('medications/m1', 'alice',
+    medication({revision: 3, createdAt: new Date('2026-11-01T00:00:00Z')}))).status, 403);
+  assert.equal((await write('medications/m1', 'alice', legacy({revision: 3}))).status, 403);
+  const stored = await (await read('medications/m1', 'alice')).json();
+  assert.equal(stored.fields.createdAt.timestampValue, '2026-11-13T12:10:00Z');
+});
+
+test('medications: legacy documents without createdAt stay editable (FIX-02)', async () => {
+  // Written by an older app version (seeded as admin, bypassing rules).
+  assert.equal((await write('medications/old', 'ADMIN', legacy())).status, 200);
+  assert.equal((await write('medications/old', 'alice',
+    legacy({name: 'Edited legacy vitamin', revision: 2}))).status, 200);
+  // A legacy document cannot gain a createdAt later (immutability).
+  assert.equal((await write('medications/old', 'alice', medication({revision: 3}))).status, 403);
+  assert.equal((await write('medications/old', 'alice',
+    legacy({isActive: false, revision: 3}))).status, 200);
+});
+
+const docName = path =>'projects/' + PROJECT + '/databases/(default)/documents/' + path;
 async function consume(receiptId, stock, revision, uid = 'alice', includeStock = true) {
   const writes = [];
   if (includeStock) writes.push({

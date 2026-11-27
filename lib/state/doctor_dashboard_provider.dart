@@ -347,11 +347,15 @@ class DoctorDashboardProvider extends ChangeNotifier {
 
     final start = AdherenceCalculator.periodStart(now, AdherencePeriod.month);
 
-    final saved = watch.doses.where((dose) {
-      final time = dose.scheduledTime.toLocal();
+    // FIX-02: same pre-creation exclusion as the patient's DoseProvider, so
+    // both views count the same records (medications include inactive ones).
+    final saved = withoutPreCreationRecords(watch.doses, watch.medications)
+        .where((dose) {
+          final time = dose.scheduledTime.toLocal();
 
-      return !time.isBefore(start) && time.isBefore(tomorrow);
-    }).toList();
+          return !time.isBefore(start) && time.isBefore(tomorrow);
+        })
+        .toList();
 
     // Reuse Person 1's schedule generator for TODAY only.
     // Do not fabricate historical schedules from current medication times.

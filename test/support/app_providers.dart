@@ -54,6 +54,13 @@ Widget appWithProviders(
               StoredMedicationRepository(
                 MemoryMedicationStore(),
                 currentPatientId: () => auth.isPatient ? auth.userId : null,
+                // FIX-02: medications exist from the start of the test day.
+                now: doseClock == null
+                    ? null
+                    : () {
+                        final t = doseClock();
+                        return DateTime(t.year, t.month, t.day);
+                      },
               ),
           reminders: notifications,
         ),
@@ -85,7 +92,7 @@ Widget appWithProviders(
         update: (_, a, medications, doses) => doses!
           ..updateSession(
             patientId: a.isPatient ? a.userId : null,
-            medications: medications.activeMedications,
+            medications: medications.allMedications, // same as main.dart
           ),
       ),
       ChangeNotifierProxyProvider<AuthProvider, DoctorLinkProvider>(

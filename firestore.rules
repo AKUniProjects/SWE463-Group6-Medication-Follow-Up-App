@@ -217,7 +217,7 @@ service cloud.firestore {
     function validMedication(d) {
       return d.keys().hasOnly(['patientId', 'name', 'doseAmount', 'doseUnit',
           'scheduledTimes', 'stockAmount', 'refillThreshold', 'isActive',
-          'stockUnit', 'unitsPerDose', 'revision'])
+          'stockUnit', 'unitsPerDose', 'revision', 'createdAt'])
         && d.keys().hasAll(['patientId', 'name', 'doseAmount', 'doseUnit',
           'scheduledTimes', 'stockAmount', 'refillThreshold', 'isActive',
           'stockUnit', 'unitsPerDose', 'revision'])
@@ -233,7 +233,9 @@ service cloud.firestore {
         && d.stockUnit in ['tablet', 'capsule', 'ml', 'IU', 'package', 'unit']
         && (d.unitsPerDose == null || (d.unitsPerDose is int
             && d.unitsPerDose > 0 && d.unitsPerDose <= 1000000000))
-        && d.revision is int && d.revision > 0;
+        && d.revision is int && d.revision > 0
+        // FIX-02: optional for legacy documents; a timestamp when present.
+        && (!('createdAt' in d) || d.createdAt is timestamp);
     }
 
     match /medications/{medicationId} {
@@ -246,12 +248,18 @@ service cloud.firestore {
       allow create: if isPatientOwner(request.resource.data.patientId)
         && validMedication(request.resource.data)
         && request.resource.data.revision == 1
-        && request.resource.data.isActive == true;
+        && request.resource.data.isActive == true
+        // FIX-02: every new medication records its creation time.
+        && 'createdAt' in request.resource.data;
       allow update: if isPatientOwner(resource.data.patientId)
         && request.resource.data.patientId == resource.data.patientId
         && resource.data.isActive == true
         && validMedication(request.resource.data)
-        && request.resource.data.revision == resource.data.revision + 1;
+        && request.resource.data.revision == resource.data.revision + 1
+        // FIX-02: createdAt is immutable. A legacy document (none) stays
+        // without one; a stored value can never change or be removed.
+        && request.resource.data.get('createdAt', null)
+            == resource.data.get('createdAt', null);
       allow delete: if false;
 
       // A receipt and deduction commit together. Receipts never change.

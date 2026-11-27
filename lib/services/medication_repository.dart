@@ -74,8 +74,16 @@ abstract class MedicationRepository {
 
 /// Business rules independent of Firebase, exercised using a transactional fake.
 class StoredMedicationRepository implements MedicationRepository {
-  StoredMedicationRepository(this.store, {required this.currentPatientId});
+  StoredMedicationRepository(
+    this.store, {
+    required this.currentPatientId,
+    DateTime Function()? now,
+  }) : _now = now ?? DateTime.now;
   final MedicationStore store;
+
+  /// Device clock for `createdAt` (FIX-02). It is the same clock that
+  /// decides overdue/missed statuses, so the two always agree.
+  final DateTime Function() _now;
 
   /// Reads the trusted current patient session, not a value from the form.
   final String? Function() currentPatientId;
@@ -123,6 +131,7 @@ class StoredMedicationRepository implements MedicationRepository {
       isActive: true,
       revision: 1,
       scheduledTimes: [...draft.scheduledTimes]..sort(),
+      createdAt: _now(),
     );
     return store.transaction(medication.id, (tx) async {
       if (await tx.read() != null) {
@@ -151,7 +160,14 @@ class StoredMedicationRepository implements MedicationRepository {
       if (current.revision != expected.revision) {
         throw const MedicationException(MedicationError.conflict);
       }
-      final next = change(current).copyWith(revision: current.revision + 1);
+      // createdAt is immutable (FIX-02): always keep the stored value, even
+      // if the editor's draft has none, and never add one to a legacy
+      // medication (Firestore rules enforce the same).
+      final next = change(current).copyWith(
+        revision: current.revision + 1,
+        createdAt: current.createdAt,
+        clearCreatedAt: current.createdAt == null,
+      );
       _validate(next);
       tx.write(next);
       return next;

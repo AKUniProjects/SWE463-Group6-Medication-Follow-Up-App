@@ -12,6 +12,7 @@ class Medication {
     this.stockUnit = 'unit',
     this.unitsPerDose,
     this.revision = 0,
+    this.createdAt,
   });
 
   final String id;
@@ -30,6 +31,12 @@ class Medication {
   /// Whole stock units consumed per scheduled dose; null means unknown.
   final int? unitsPerDose;
   final int revision;
+
+  /// When the medication was created, from the device clock (FIX-02).
+  /// Scheduled slots before this minute are never generated or evaluated.
+  /// Null for legacy medications created before FIX-02: every slot stays
+  /// eligible. Set once by the repository; edits never change it.
+  final DateTime? createdAt;
 
   bool get isLowStock => stockAmount <= refillThreshold;
   double? get estimatedDays =>
@@ -51,6 +58,8 @@ class Medication {
     int? unitsPerDose,
     bool clearUnitsPerDose = false,
     int? revision,
+    DateTime? createdAt,
+    bool clearCreatedAt = false,
   }) => Medication(
     id: id ?? this.id,
     patientId: patientId ?? this.patientId,
@@ -64,6 +73,7 @@ class Medication {
     stockUnit: stockUnit ?? this.stockUnit,
     unitsPerDose: clearUnitsPerDose ? null : unitsPerDose ?? this.unitsPerDose,
     revision: revision ?? this.revision,
+    createdAt: clearCreatedAt ? null : createdAt ?? this.createdAt,
   );
 
   Map<String, dynamic> toMap() => {
@@ -78,6 +88,8 @@ class Medication {
     'stockUnit': stockUnit,
     'unitsPerDose': unitsPerDose,
     'revision': revision,
+    // Omitted when unknown, so legacy documents keep their exact fields.
+    if (createdAt != null) 'createdAt': createdAt,
   };
 
   factory Medication.fromMap(String id, Map<String, dynamic> data) =>
@@ -96,5 +108,7 @@ class Medication {
         stockUnit: data['stockUnit'] as String? ?? 'unit',
         unitsPerDose: data['unitsPerDose'] as int?,
         revision: data['revision'] as int? ?? 0,
+        // Firestore stores convert Timestamps to DateTime before this.
+        createdAt: data['createdAt'] as DateTime?,
       );
 }

@@ -91,7 +91,10 @@ class DoseProvider extends ChangeNotifier {
   bool _evaluating = false;
   String _medicationsKey = '';
   List<Medication> _medications = const [];
-  List<DoseRecord> _saved = const []; // last 30 days, from Firestore
+  List<DoseRecord> _savedRaw = const []; // last 30 days, from Firestore
+  // _savedRaw without pre-creation records (FIX-02). Every screen (Today,
+  // History, Insights, follow-ups) and status saving read only this list.
+  List<DoseRecord> _saved = const [];
   List<DoseRecord> _todayRaw = const []; // generated + saved statuses
   List<DoseRecord> _today = const []; // _todayRaw with current statuses
   StreamSubscription<List<DoseRecord>>? _subscription;
@@ -189,6 +192,7 @@ class DoseProvider extends ChangeNotifier {
     if (key == _medicationsKey) return;
     _medicationsKey = key;
     _medications = medications;
+    _saved = withoutPreCreationRecords(_savedRaw, medications);
     _rebuildToday();
     final session = _session;
     scheduleMicrotask(() {
@@ -210,6 +214,7 @@ class DoseProvider extends ChangeNotifier {
     _ticker = null;
     _medications = medications;
     _medicationsKey = '';
+    _savedRaw = const [];
     _saved = const [];
     _todayRaw = const [];
     _today = const [];
@@ -247,7 +252,8 @@ class DoseProvider extends ChangeNotifier {
         .listen(
           (records) {
             if (!_current(session)) return;
-            _saved = records;
+            _savedRaw = records;
+            _saved = withoutPreCreationRecords(records, _medications);
             isLoading = false;
             errorMessage = null;
             _rebuildToday();
@@ -292,6 +298,11 @@ class DoseProvider extends ChangeNotifier {
       final result = await repository.confirm(dose, _now());
       if (!_current(session)) return null;
       // Show it immediately; the live stream delivers the same record.
+      _savedRaw = [
+        for (final r in _savedRaw)
+          if (r.id != result.record.id) r,
+        result.record,
+      ];
       _saved = [
         for (final r in _saved)
           if (r.id != result.record.id) r,
