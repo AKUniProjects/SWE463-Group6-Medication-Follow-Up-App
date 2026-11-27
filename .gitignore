@@ -33,3 +33,17 @@ android/key.properties
 *.p12
 # Local emulator data exports
 emulator-data/
+
+# Local AI coding-tool configuration and session artifacts
+.claude/
+.codex/
+.cursor/
+.gemini/
+.windsurf/
+.continue/
+.aider*
+.claude.json
+.mcp.json
+.cursorrules
+.windsurfrules
+CLAUDE.local.md
