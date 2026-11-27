@@ -1,6 +1,6 @@
 # MedFollow — Medication Follow-up App
 
-**SWE463 · Mobile Application Development | Group 06 | Phase 3 — Working Flutter Prototype**
+**SWE463 · Mobile Application Development | Group 06 | Phase 4 — Final Integrated Application**
 
 MedFollow is a Flutter application for patients managing daily medications and doctors monitoring patients who have agreed to share their records. Patients can manage medication schedules, confirm doses, review history and stock levels, and receive reminders. Doctors can link to patients through consent-based codes and view adherence summaries. **The prototype uses fictional medical data only.**
 
@@ -15,7 +15,7 @@ MedFollow is a Flutter application for patients managing daily medications and d
 | 3 | Ali Kamal Aloryd | 202322750 | Authentication, doctor linking, Firebase security, and role navigation |
 | 4 | Abdulaziz Alwarthan | 202160310 | Doctor dashboard, linked-patient records, and adherence calculations |
 
-## Implemented Phase 3 features
+## Implemented features
 
 | Essential feature | Status | Working prototype scope |
 |---|---|---|
@@ -25,10 +25,10 @@ MedFollow is a Flutter application for patients managing daily medications and d
 | 4. Dose Confirmation and History | **IMPLEMENTED** | Mark as Taken, saved dose records, and Week/Month history |
 | 5. Doctor Dashboard | **IMPLEMENTED** | Linked-patient list, weekly adherence summaries, and follow-up indicators |
 | 6. Missed-Dose Follow-up | **IMPLEMENTED** | Overdue/missed status handling, reminder notifications, and follow-up screen |
-| 7. Adherence Statistics | **IMPLEMENTED** | Seven-day adherence calculations and doctor-facing statistics; patient Insights screen remains planned |
+| 7. Adherence Statistics | **IMPLEMENTED** | Seven- and 30-day adherence for patients (Insights tab) and doctors |
 | 8. Medication Refill Reminder | **IMPLEMENTED** | Stock tracking, low-stock warnings, supply updates, and Android refill reminders |
 
-These statuses describe the **Phase 3 prototype scope**; outstanding screens and edge cases are listed below.
+Optional enhancements from the Phase 2 plan (A: doctor follow-up notes; B: appointment reminders) were **not implemented**; they were deferred to protect the eight essential features.
 
 ## Technology and project structure
 
@@ -75,6 +75,36 @@ flutter run -d emulator-5554 --dart-define=USE_FIREBASE_EMULATORS=true
 
 Replace `emulator-5554` with the device ID reported by `flutter devices`. Android emulators connect to the host at `10.0.2.2`; Chrome uses `localhost`. Always include `USE_FIREBASE_EMULATORS=true` when testing fictional accounts. Emulator data is temporary unless explicitly exported.
 
+### Firebase environments (Phase 4)
+
+Every build must name its Firebase backend explicitly. A build with **no** selection, **both** selections, or an unknown value does not start: it shows a "This build has no Firebase environment" screen and never contacts Firebase. This prevents a demo build from reaching the cloud project by accident.
+
+| Environment | Build flag | Allowed build modes | On-screen indicator |
+|---|---|---|---|
+| Local emulators (**final demonstration**) | `--dart-define=USE_FIREBASE_EMULATORS=true` | Android debug for local HTTP, web debug/profile | Brown strip: "LOCAL EMULATOR · fictional test data only" |
+| Cloud project `swe463-group06-medication-app` | `--dart-define=FIREBASE_TARGET=cloud` | debug, profile, release | Blue strip "CLOUD FIREBASE · development build" (none in release) |
+
+The Phase 4 Firestore rules have **not** been deployed to the cloud project. The cloud environment is documented only for completeness; it would need the rules deployed and the Email/Password sign-in provider enabled first.
+
+### Android demonstration build (emulator-connected)
+
+The demonstration APK is a **debug** build, because only debug builds may use plain HTTP to the emulators at `10.0.2.2` and release builds refuse emulator mode:
+
+```powershell
+flutter build apk --debug --dart-define=USE_FIREBASE_EMULATORS=true
+adb install -r build\app\outputs\flutter-apk\app-debug.apk
+```
+
+Start the Firebase emulators on the host first. The app appears as **MedFollow** and shows the brown emulator strip at the bottom. On Android 13+ allow notifications when asked (or later from the app's Notification settings).
+
+### Cloud-connected release APK (not used for the demonstration)
+
+```powershell
+flutter build apk --release --dart-define=FIREBASE_TARGET=cloud
+```
+
+This APK talks only to the cloud project and cannot use the emulators. It keeps the coursework application ID `com.example.medication_follow_up_app` and is signed with the debug key, so it is **not** suitable for store distribution.
+
 ## Demonstration flow
 
 1. On **Create an account**, register a fictional **Doctor**, open **Linking code**, and generate a code.
@@ -91,20 +121,52 @@ flutter analyze
 flutter test
 ```
 
-To run the Firestore security-rule tests, **stop the running Firestore emulator first** (or use a separate compatible local test namespace), then run:
+Run the Firestore security-rule tests on an isolated emulator. The tests erase data in their target project. From the repository root, use port 8085 to leave the development emulator on port 8080 available.
 
 ```powershell
-npx -y firebase-tools@15.35.0 emulators:exec --only firestore --project demo-medfollow "node --test --test-concurrency=1 firestore_rules_test/users_rules.test.mjs firestore_rules_test/doctor_linking_rules.test.mjs firestore_rules_test/medication_rules.test.mjs firestore_rules_test/dose_rules.test.mjs"
+$config = Join-Path (Get-Location) ".rules-test-$([guid]::NewGuid().ToString('N')).json"
+$previousHost = $env:FIRESTORE_EMULATOR_HOST
+@{
+  firestore = @{ rules = 'firestore.rules' }
+  emulators = @{
+    firestore = @{ host = '127.0.0.1'; port = 8085 }
+    ui = @{ enabled = $false }
+    hub = @{ port = 4445 }
+    logging = @{ port = 4545 }
+  }
+} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $config
+try {
+  $env:FIRESTORE_EMULATOR_HOST = '127.0.0.1:8085'
+  npx -y firebase-tools@15.35.0 --config $config emulators:exec --only firestore --project demo-medfollow "node --test --test-concurrency=1 firestore_rules_test/*.test.mjs"
+} finally {
+  $env:FIRESTORE_EMULATOR_HOST = $previousHost
+  Remove-Item -LiteralPath $config
+}
 ```
 
-The final integration logs report **330 passing Flutter tests**, **47 passing Firestore-rule tests**, and **no analyzer issues**. The team also completed a final merged Android run. Saved integration logs are in [`docs/integration-evidence/`](docs/integration-evidence/); feature screenshots and handoffs are in `docs/`.
+The Phase 3 integration logs report **330 passing Flutter tests**, **47 passing Firestore-rule tests**, and **no analyzer issues**. Phase 4 verification recorded **468 passing Flutter tests**, **62 passing Firestore-rule tests**, and **no analyzer issues**. [Phase 3 integration logs](docs/integration-evidence/) · [Phase 4 evidence](docs/phase4-evidence/) · [Phase 4 runtime results](docs/PHASE4_LIMITATIONS.md)
 
-## Known limitations and planned improvements
+## Phase 4 changes
 
-- The patient **Insights** tab and 30-day trend visualization are not yet connected to navigation; adherence statistics are available on the doctor side.
-- **Patient Details** shows aggregate adherence rather than a detailed medication/dose timeline. Doctor-side link revocation exists in the data layer but has no dashboard button yet.
-- Notifications are native to **Android**; Chrome uses in-app reminders. Missed-dose records are not backfilled for every day the app was closed, and some pending stock retries are in memory.
-- The team tested Firestore security rules **locally**; the cloud rules/database were not deployed as part of Phase 3. Doctors are self-registered for this coursework prototype, not professionally verified.
+| Fix | Change |
+|---|---|
+| FIX-01 | Patient **Insights** tab (7/30-day adherence) connected to navigation |
+| FIX-02 | Dose slots before a medication was created are never generated or evaluated |
+| FIX-03 | Missed doses are backfilled for past days the app was closed (30-day window) |
+| FIX-04 | Screens wait for synchronized medication and dose data before rendering |
+| FIX-05 | Doctor **Patient Details** and read-only dose **History** |
+| FIX-06 | Doctors can revoke a patient link; access ends immediately |
+| FIX-07 | Explicit Firebase environment selection and on-screen indicator, Android release networking, clearer sign-in errors, stricter dose-record rules, and Android reminder fixes |
+| FIX-08 | Times added by an edit only count from the moment they were added |
+
+Detailed decisions and remaining limitations are recorded in the Phase 4 limitations document (`docs/PHASE4_LIMITATIONS.md`).
+
+## Known limitations
+
+- Native notifications are available on **Android**. The web build shows in-app reminders. Android can delay inexact alarms when exact-alarm access is unavailable. After a force-stop, the user must reopen the app for reminders to be restored.
+- Any of today's doses can be marked as taken before its scheduled time (no early-confirmation window in the agreed dose policy).
+- The Firestore rules were tested **locally** only and have not been deployed to the cloud project. Doctors are self-registered for this coursework prototype, not professionally verified.
+- A patient can still write inaccurate records about their **own** doses (for example a false "missed"); the rules ensure records match their ID's day and time and are never earlier than the medication, but cannot verify what actually happened.
 
 ## Main packages
 
@@ -128,4 +190,4 @@ Package license files remain the authoritative source for exact license terms.
 
 ## AI-use disclosure
 
-The team used AI-assisted tools during Phase 3 to **generate portions of application code and tests**, inspect errors, help fix widget overflows, review code, and assist with the report and README preparation. Team members reviewed and tested the resulting work and remain responsible for understanding and explaining the submitted implementation. AI-assisted work is disclosed here in accordance with the course requirements.
+The team used AI-assisted tools during Phases 3 and 4 to **generate portions of application code and tests**, inspect errors, help fix widget overflows, review code, and assist with the report and README preparation. Team members reviewed and tested the resulting work and remain responsible for understanding and explaining the submitted implementation. AI-assisted work is disclosed here in accordance with the course requirements.

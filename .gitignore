@@ -18,3 +18,18 @@ build/
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
+
+# FIX-07: secrets and local-only files (never commit)
+.env
+.env.*
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+*.keystore
+*.jks
+key.properties
+android/key.properties
+*.pem
+*.p12
+# Local emulator data exports
+emulator-data/

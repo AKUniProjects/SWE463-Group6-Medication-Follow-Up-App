@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- FIX-07: release builds need network access for Firebase (the debug
+         and profile manifests already add it). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Feature #3 reminders (flutter_local_notifications). The plugin itself
          adds POST_NOTIFICATIONS (the Android 13+ prompt). -->
     <!-- Restore scheduled reminders after the phone restarts. -->
@@ -6,7 +9,7 @@
     <!-- Optional exact timing; the user grants it in "Alarms & reminders". -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <application
-        android:label="medication_follow_up_app"
+        android:label="MedFollow"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

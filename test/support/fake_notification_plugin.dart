@@ -121,4 +121,9 @@ class FakeNotificationPlugin implements NotificationPlugin {
 
   @override
   Future<void> cancel(int id) async => scheduled.remove(id);
+
+  final dismissed = <int>[];
+
+  @override
+  Future<void> dismiss(int id) async => dismissed.add(id);
 }

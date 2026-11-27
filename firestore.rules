@@ -369,7 +369,8 @@ service cloud.firestore {
           && d.scheduledTime is timestamp
           && d.status in ['taken', 'overdue', 'missed']
           && (d.doseAmount == null || (d.doseAmount is number && d.doseAmount > 0))
-          && (d.doseUnit == null || d.doseUnit is string)
+          // FIX-07 (S3): bounded like the medication's own units.
+          && (d.doseUnit == null || (d.doseUnit is string && d.doseUnit.size() <= 50))
           // taken: real tap time (device clock within 10 minutes of the
           // server). overdue/missed: no tap time, and only once the
           // scheduled time has passed.
@@ -390,9 +391,39 @@ service cloud.firestore {
       // Queries must include patientId equality. Rules are not filters.
       allow list: if canReadMedication(resource.data.patientId);
 
+      // FIX-07 (S1): the ID's {yyyyMMdd}_{HHmm} is the patient's LOCAL slot;
+      // scheduledTime is the same moment as a UTC timestamp. The rules do
+      // not know the device time zone, so they require the two to differ by
+      // a real UTC offset: a whole number of 15-minute steps, at most 14 h,
+      // with zero seconds. A record can no longer claim a different day or
+      // time than its ID.
+      function scheduledMatchesId(d) {
+        let parts = doseId.split('_');
+        let day = parts[1];
+        let hm = parts[2];
+        let slotAsUtc = timestamp.date(int(day[0:4]), int(day[4:6]), int(day[6:8]))
+            + duration.value(int(hm[0:2]), 'h')
+            + duration.value(int(hm[2:4]), 'm');
+        let shifted = d.scheduledTime.toMillis() - slotAsUtc.toMillis() + 50400000;
+        return int(hm[0:2]) <= 23 && int(hm[2:4]) <= 59
+          && shifted >= 0 && shifted <= 100800000
+          && shifted % 900000 == 0;
+      }
+
+      // FIX-07 (S1): never a slot before the medication existed (FIX-02).
+      // createdAt is device time rounded down to the minute by the app, so
+      // the slot of the creation minute itself is still allowed.
+      function notBeforeCreation(d, med) {
+        return !('createdAt' in med)
+          || d.scheduledTime > med.createdAt - duration.value(60, 's');
+      }
+
       allow create: if isPatientOwner(request.resource.data.patientId)
         && validDose(request.resource.data)
-        && get(/databases/$(database)/documents/medications/$(request.resource.data.medicationId)).data.patientId == me();
+        && get(/databases/$(database)/documents/medications/$(request.resource.data.medicationId)).data.patientId == me()
+        && scheduledMatchesId(request.resource.data)
+        && notBeforeCreation(request.resource.data,
+            get(/databases/$(database)/documents/medications/$(request.resource.data.medicationId)).data);
 
       allow update: if isPatientOwner(resource.data.patientId)
         && resource.data.status == 'overdue'

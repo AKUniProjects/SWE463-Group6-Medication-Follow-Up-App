@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
@@ -119,6 +120,7 @@ abstract class NotificationPlugin {
   });
   Future<List<PendingReminder>> pending();
   Future<void> cancel(int id);
+  Future<void> dismiss(int id);
 }
 
 /// Stable notification ID (Android needs an int) from a text key, using
@@ -149,6 +151,10 @@ class NotificationService extends ChangeNotifier
 
   /// True if Android allows exact timing ("Alarms & reminders").
   bool exactAlarms = false;
+
+  // Android can remove alarms on force-stop while the plugin's persisted
+  // pending list survives. Only trust registrations made in this process.
+  final _registeredFollowUps = <int, (DateTime, bool)>{};
 
   /// Reminders scheduled on this phone. Scheduled is not "delivered":
   /// Android shows them later, and only if notifications stay allowed.
@@ -305,8 +311,6 @@ class NotificationService extends ChangeNotifier
     if (!supported) return;
     await _prepare(patientId);
     final wanted = {for (final f in followUps) _followUpId(f.dose): f};
-    // Keep the ones Android already holds (so each is scheduled ONCE);
-    // cancel this patient's follow-ups that are no longer wanted.
     final held = <int>{};
     for (final reminder in await plugin.pending()) {
       final p = ReminderPayload.decode(reminder.payload);
@@ -319,10 +323,15 @@ class NotificationService extends ChangeNotifier
         held.add(reminder.id);
       } else {
         await plugin.cancel(reminder.id);
+        _registeredFollowUps.remove(reminder.id);
       }
     }
     for (final MapEntry(key: id, value: followUp) in wanted.entries) {
-      if (held.contains(id)) continue;
+      if (followUp.retainOnly) continue;
+      final registration = (followUp.at, exactAlarms);
+      if (held.contains(id) && _registeredFollowUps[id] == registration) {
+        continue;
+      }
       final dose = followUp.dose;
       final time = _clock(dose.scheduledTime);
       await plugin.scheduleOnce(
@@ -341,6 +350,7 @@ class NotificationService extends ChangeNotifier
         ).encode(),
         exact: exactAlarms,
       );
+      _registeredFollowUps[id] = registration;
     }
     await _updateCount();
   }
@@ -351,6 +361,17 @@ class NotificationService extends ChangeNotifier
     await start();
     if (!supported) return;
     await plugin.cancel(_followUpId(dose));
+    _registeredFollowUps.remove(_followUpId(dose));
+    await plugin.dismiss(
+      _idFor(
+        ReminderPayload(
+          kind: ReminderKind.dose,
+          patientId: dose.patientId,
+          medicationId: dose.medicationId,
+          time: _clock(dose.scheduledTime),
+        ),
+      ),
+    );
     await _updateCount();
   }
 
@@ -397,6 +418,7 @@ class NotificationService extends ChangeNotifier
       final payload = ReminderPayload.decode(reminder.payload);
       if (payload != null && test(reminder.id, payload)) {
         await plugin.cancel(reminder.id);
+        _registeredFollowUps.remove(reminder.id);
       }
     }
   }
@@ -443,6 +465,7 @@ class NotificationService extends ChangeNotifier
 /// The real plugin (Android). Not unit-tested: checked on an emulator.
 class LocalNotificationsPlugin implements NotificationPlugin {
   final _plugin = FlutterLocalNotificationsPlugin();
+  static const _tray = MethodChannel('medfollow/notification_tray');
 
   AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
       .resolvePlatformSpecificImplementation<
@@ -585,4 +608,7 @@ class LocalNotificationsPlugin implements NotificationPlugin {
 
   @override
   Future<void> cancel(int id) => _plugin.cancel(id: id);
+
+  @override
+  Future<void> dismiss(int id) => _tray.invokeMethod<void>('dismiss', id);
 }

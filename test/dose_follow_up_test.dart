@@ -132,10 +132,12 @@ void main() {
         expect(provider.needsFollowUp, isEmpty); // 07:00: nothing late
 
         // 08:40: the 08:00 dose is overdue (+30 min).
+        final pending = gateway.syncs.length;
         clock = DateTime(2026, 11, 13, 8, 40);
         await provider.evaluateStatuses();
         await pumpEventQueue();
         expect(provider.needsFollowUp.single.status, DoseStatus.overdue);
+        expect(gateway.syncs, hasLength(pending));
 
         // 12:10: past +4 h, so it is missed (saved once, still listed).
         clock = DateTime(2026, 11, 13, 12, 10);
@@ -237,11 +239,27 @@ void main() {
     });
 
     test('cancelFollowUp removes it (confirmed dose)', () async {
+      await service.syncSchedule(med('m1', ['08:00']));
+      final daily = plugin.scheduled.keys.single;
       await service.syncFollowUps('patient-1', [FollowUp(dose0800, at0830)]);
 
       await service.cancelFollowUp(dose0800);
 
       expect(followUps(), isEmpty);
+      expect(plugin.dismissed, [daily]);
+      expect(plugin.scheduled.keys, [daily]);
+    });
+
+    test('a new process rearms an alarm listed in plugin storage', () async {
+      final list = [FollowUp(dose0800, at0830)];
+      await service.syncFollowUps('patient-1', list);
+      final restarted = NotificationService(plugin, supported: true);
+      addTearDown(restarted.dispose);
+
+      await restarted.syncFollowUps('patient-1', list);
+
+      expect(plugin.scheduleOnceCalls, 2);
+      expect(followUps(), hasLength(1));
     });
 
     test('deleting a medication also cancels its follow-ups', () async {

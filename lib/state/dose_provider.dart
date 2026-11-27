@@ -543,7 +543,7 @@ class DoseProvider extends ChangeNotifier {
   }
 
   /// Feature #6: one follow-up reminder for every dose of today and
-  /// tomorrow that is still unconfirmed and not overdue yet, due at the
+  /// tomorrow that is still unconfirmed, due at the
   /// moment it becomes overdue (`policy.overdueAfter`). Android shows it
   /// even if the app is closed. Tomorrow is included so a day without
   /// opening the app still gets follow-ups.
@@ -557,18 +557,27 @@ class DoseProvider extends ChangeNotifier {
     // be empty and every pending follow-up would be cancelled.
     if (gateway == null || uid == null || isLoading || !isReady) return;
     final now = _now();
-    final tomorrow = scheduledDosesForDay(
-      patientId: uid,
-      medications: _medications,
-      day: _dayOffset(now, 1),
-    );
+    final todayStatuses = {for (final dose in _today) dose.id: dose.status};
     final wanted = [
-      for (final dose in [..._today, ...tomorrow])
-        if (dose.status == DoseStatus.scheduled &&
-            dose.scheduledTime.add(policy.overdueAfter).isAfter(now))
-          FollowUp(dose, dose.scheduledTime.add(policy.overdueAfter)),
+      for (final day in [now, _dayOffset(now, 1)])
+        for (final dose in scheduledDosesForDay(
+          patientId: uid,
+          medications: _medications,
+          day: day,
+        ))
+          if (todayStatuses[dose.id] != DoseStatus.taken &&
+              todayStatuses[dose.id] != DoseStatus.missed)
+            FollowUp(
+              dose,
+              dose.scheduledTime.add(policy.overdueAfter),
+              retainOnly: !dose.scheduledTime
+                  .add(policy.overdueAfter)
+                  .isAfter(now),
+            ),
     ];
-    final key = [for (final f in wanted) f.dose.id].join('|');
+    final key = [
+      for (final f in wanted) '${f.dose.id}@${f.at.millisecondsSinceEpoch}',
+    ].join('|');
     if (key == _followUpKey) return;
     _followUpKey = key;
     unawaited(

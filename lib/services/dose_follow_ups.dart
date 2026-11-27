@@ -6,17 +6,20 @@ import '../models/dose_record.dart';
 /// `DosePolicy.overdueAfter`). The gateway only schedules and cancels, so
 /// the provider can be tested with a fake and without Android.
 class FollowUp {
-  const FollowUp(this.dose, this.at);
+  const FollowUp(this.dose, this.at, {this.retainOnly = false});
 
   final DoseRecord dose;
 
   /// When the dose becomes overdue: the moment the reminder is shown.
   final DateTime at;
+
+  /// Preserve an existing alarm after its deadline without creating a new one.
+  final bool retainOnly;
 }
 
 abstract class DoseFollowUpGateway {
-  /// Makes the phone hold exactly [followUps] for [patientId]: each one is
-  /// scheduled once, and any other pending follow-up of this patient (for
+  /// Schedules future follow-ups for [patientId], preserves those marked
+  /// [FollowUp.retainOnly], and cancels any other pending follow-up (for
   /// example for a deleted medication) is cancelled.
   Future<void> syncFollowUps(String patientId, List<FollowUp> followUps);
 

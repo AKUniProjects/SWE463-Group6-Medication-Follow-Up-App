@@ -13,6 +13,64 @@ const bool kUseFirebaseEmulators = bool.fromEnvironment(
 );
 const String _hostOverride = String.fromEnvironment('FIREBASE_EMULATOR_HOST');
 
+/// FIX-07: the cloud project is used ONLY when explicitly selected with
+///   --dart-define=FIREBASE_TARGET=cloud
+/// A build with neither flag refuses to start (fail-closed), so a forgotten
+/// flag can never connect a demo build to the cloud project by accident.
+const String _firebaseTarget = String.fromEnvironment('FIREBASE_TARGET');
+
+/// Which Firebase backend this build talks to.
+enum FirebaseTarget { emulator, cloud }
+
+/// Thrown when the build's Firebase environment is missing or invalid.
+class FirebaseEnvironmentException implements Exception {
+  const FirebaseEnvironmentException(this.message);
+  final String message;
+  @override
+  String toString() => message;
+}
+
+/// FIX-07: picks the backend from the build flags, or throws.
+/// - emulator flag: local emulators (never in release builds);
+/// - `FIREBASE_TARGET=cloud`: the cloud project;
+/// - both, neither, or an unknown target: refused.
+FirebaseTarget resolveFirebaseTarget({
+  bool useEmulators = kUseFirebaseEmulators,
+  String target = _firebaseTarget,
+  bool release = kReleaseMode,
+}) {
+  if (target.isNotEmpty && target != 'cloud' && target != 'emulator') {
+    throw FirebaseEnvironmentException(
+      'Unknown FIREBASE_TARGET "$target". Use "cloud" or '
+      'USE_FIREBASE_EMULATORS=true.',
+    );
+  }
+  if (useEmulators && target == 'cloud') {
+    throw const FirebaseEnvironmentException(
+      'Both the emulators and the cloud project were selected. Choose one.',
+    );
+  }
+  if (useEmulators || target == 'emulator') {
+    if (!useEmulators) {
+      throw const FirebaseEnvironmentException(
+        'Emulator mode needs --dart-define=USE_FIREBASE_EMULATORS=true.',
+      );
+    }
+    if (release) {
+      throw const FirebaseEnvironmentException(
+        'Firebase emulators cannot be used in release builds.',
+      );
+    }
+    return FirebaseTarget.emulator;
+  }
+  if (target == 'cloud') return FirebaseTarget.cloud;
+  throw const FirebaseEnvironmentException(
+    'No Firebase environment selected. Run with '
+    '--dart-define=USE_FIREBASE_EMULATORS=true (local emulators) or '
+    '--dart-define=FIREBASE_TARGET=cloud (cloud project).',
+  );
+}
+
 const int authEmulatorPort = 9099;
 const int firestoreEmulatorPort = 8080;
 
@@ -41,6 +99,8 @@ Future<void> connectToFirebaseEmulators() async {
   final host = emulatorHost();
   FirebaseFirestore.instance.useFirestoreEmulator(host, firestoreEmulatorPort);
   await FirebaseAuth.instance.useAuthEmulator(host, authEmulatorPort);
-  debugPrint('Using Firebase emulators at $host '
-      '(auth:$authEmulatorPort, firestore:$firestoreEmulatorPort).');
+  debugPrint(
+    'Using Firebase emulators at $host '
+    '(auth:$authEmulatorPort, firestore:$firestoreEmulatorPort).',
+  );
 }

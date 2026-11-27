@@ -14,10 +14,7 @@ abstract class AuthRepository {
   Future<UserProfile?> getCurrentUserProfile();
 
   /// Signs in an existing user.
-  Future<UserProfile> signIn({
-    required String email,
-    required String password,
-  });
+  Future<UserProfile> signIn({required String email, required String password});
 
   /// Registers a new patient or doctor.
   Future<UserProfile> signUp({
@@ -40,6 +37,7 @@ enum AuthErrorCode {
   userDisabled,
   tooManyRequests,
   network,
+  serviceUnavailable,
   profileNotFound,
   profileLoadFailed,
   profileCreationFailed,
@@ -70,10 +68,14 @@ class AuthException implements Exception {
         return 'Too many attempts. Please try again later.';
       case AuthErrorCode.network:
         return 'Network error. Check your connection and try again.';
+      case AuthErrorCode.serviceUnavailable:
+        return 'The sign-in service is unavailable right now. Please try again '
+            'shortly.';
       case AuthErrorCode.profileNotFound:
         return 'No user profile was found for this account.';
       case AuthErrorCode.profileLoadFailed:
-        return 'Could not load your user profile.';
+        return 'Your profile could not be loaded, so you were not signed in. '
+            'Check your connection and try again.';
       case AuthErrorCode.profileCreationFailed:
         return 'Registration could not be completed. Please try again.';
       case AuthErrorCode.unknown:

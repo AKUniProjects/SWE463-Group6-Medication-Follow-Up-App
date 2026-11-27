@@ -21,6 +21,7 @@ import 'services/firestore_dose_store.dart';
 import 'services/notification_service.dart';
 import 'state/dose_provider.dart';
 import 'theme/app_theme.dart';
+import 'widgets/environment_banner.dart';
 
 import 'services/doctor_records_repository.dart';
 import 'state/doctor_dashboard_provider.dart'; //added by person 4
@@ -28,11 +29,21 @@ import 'state/doctor_dashboard_provider.dart'; //added by person 4
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // FIX-07: fail closed. Without an explicit, valid environment the app
+  // shows a configuration screen and never touches Firebase.
+  final FirebaseTarget target;
+  try {
+    target = resolveFirebaseTarget();
+  } on FirebaseEnvironmentException catch (error) {
+    runApp(EnvironmentErrorApp(message: error.message));
+    return;
+  }
+
   // Initialize Firebase.
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // Development-only: connect to local emulators when explicitly enabled.
-  if (kUseFirebaseEmulators) {
+  if (target == FirebaseTarget.emulator) {
     await connectToFirebaseEmulators();
   }
 
@@ -139,28 +150,42 @@ Future<void> main() async {
           },
         ),
       ],
-      child: const MedicationFollowUpApp(),
+      child: MedicationFollowUpApp(target: target),
     ),
   );
 }
 
 class MedicationFollowUpApp extends StatelessWidget {
-  const MedicationFollowUpApp({super.key});
+  const MedicationFollowUpApp({super.key, this.target});
+
+  /// FIX-07: shown in the environment strip. Null (tests): no strip.
+  final FirebaseTarget? target;
 
   @override
   Widget build(BuildContext context) {
+    final target = this.target;
     return MaterialApp(
-      title: 'Medication Follow-up',
+      title: 'MedFollow',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       // Firebase Auth injects a fixed warning banner in web emulator mode.
       // Reserve its space so it cannot cover navigation or the last action.
-      builder: (context, child) => Padding(
-        padding: const EdgeInsets.only(
-          bottom: kIsWeb && kUseFirebaseEmulators ? 48 : 0,
-        ),
-        child: child,
-      ),
+      builder: (context, child) {
+        Widget app = child ?? const SizedBox.shrink();
+        if (target != null) {
+          app = EnvironmentBanner(
+            target: target,
+            release: kReleaseMode,
+            child: app,
+          );
+        }
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: kIsWeb && target == FirebaseTarget.emulator ? 48 : 0,
+          ),
+          child: app,
+        );
+      },
       // Every route goes through the gate, so no URL or named route can
       // bypass authentication or role checks.
       home: const AuthGate(),

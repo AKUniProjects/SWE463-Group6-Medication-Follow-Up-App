@@ -27,6 +27,12 @@ abstract class ProfileStore {
   Future<void> write(String uid, Map<String, dynamic> data);
 }
 
+/// FIX-07: debug builds log only the operation and the error CODE (never the
+/// email, password, token, UID or Firebase's free-text message).
+void _logAuthCode(String operation, String code) {
+  if (kDebugMode) debugPrint('Auth $operation failed: $code');
+}
+
 /// Maps a FirebaseAuthException code to a safe [AuthErrorCode].
 AuthErrorCode mapFirebaseAuthCode(String code) {
   switch (code) {
@@ -48,7 +54,17 @@ AuthErrorCode mapFirebaseAuthCode(String code) {
     case 'too-many-requests':
       return AuthErrorCode.tooManyRequests;
     case 'network-request-failed':
+    case 'web-network-request-failed':
+    case 'timeout':
       return AuthErrorCode.network;
+    // FIX-07 (A1): the auth service itself failed or is misconfigured.
+    case 'internal-error':
+    case 'web-internal-error':
+    case 'operation-not-allowed':
+    case 'app-not-authorized':
+    case 'invalid-api-key':
+    case 'unavailable':
+      return AuthErrorCode.serviceUnavailable;
     default:
       return AuthErrorCode.unknown;
   }
@@ -75,7 +91,15 @@ class FirebaseAuthGateway implements AuthGateway {
       );
       return _requireUid(result.user);
     } on FirebaseAuthException catch (e) {
+      _logAuthCode('sign-in', e.code);
       throw AuthException(mapFirebaseAuthCode(e.code));
+    } on AuthException {
+      rethrow;
+    } catch (e) {
+      // FIX-07 (A1): a platform/plugin failure is a service problem, never
+      // "incorrect email or password".
+      _logAuthCode('sign-in', e.runtimeType.toString());
+      throw const AuthException(AuthErrorCode.serviceUnavailable);
     }
   }
 
@@ -88,15 +112,10 @@ class FirebaseAuthGateway implements AuthGateway {
       );
       return _requireUid(result.user);
     } on FirebaseAuthException catch (e) {
-      if (kDebugMode) {
-        debugPrint('SIGNUP ERROR CODE: ${e.code}');
-        debugPrint('SIGNUP ERROR MESSAGE: ${e.message}');
-      }
+      _logAuthCode('sign-up', e.code);
       throw AuthException(mapFirebaseAuthCode(e.code));
     } catch (e) {
-      if (kDebugMode) {
-        debugPrint('SIGNUP UNEXPECTED ERROR: $e');
-      }
+      _logAuthCode('sign-up', e.runtimeType.toString());
       rethrow;
     }
   }

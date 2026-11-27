@@ -5,13 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../models/user_profile.dart';
 import '../services/auth_repository.dart';
 
-enum AuthStatus {
-  loading,
-  signedOut,
-  signedIn,
-  missingProfile,
-  error,
-}
+enum AuthStatus { loading, signedOut, signedIn, missingProfile, error }
 
 /// Single source of authentication state for the UI.
 ///
@@ -221,10 +215,7 @@ class AuthProvider extends ChangeNotifier {
     unawaited(_loadProfile(requestId, uid));
   }
 
-  Future<void> _loadProfile(
-    int requestId,
-    String uid,
-  ) async {
+  Future<void> _loadProfile(int requestId, String uid) async {
     try {
       final profile = await _repository.getCurrentUserProfile();
 
@@ -236,13 +227,17 @@ class AuthProvider extends ChangeNotifier {
       }
 
       _userProfile = profile;
-      _status =
-          profile == null ? AuthStatus.missingProfile : AuthStatus.signedIn;
+      _status = profile == null
+          ? AuthStatus.missingProfile
+          : AuthStatus.signedIn;
     } catch (_) {
       if (requestId != _changeId || _disposed) return;
 
       _userProfile = null;
-      _errorMessage = 'Could not load user profile.';
+      // FIX-07 (A2): profile failure, not a credentials problem; Retry
+      // reloads it once the connection is back.
+      _errorMessage =
+          'Could not load your profile. Check your connection and try again.';
       _status = AuthStatus.error;
     }
 
