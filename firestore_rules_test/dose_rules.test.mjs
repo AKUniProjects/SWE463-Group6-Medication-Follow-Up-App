@@ -166,3 +166,26 @@ test('doses: missed-dose backfill writes (FIX-03)', async () => {
   assert.equal((await write('doseRecords/b1_20261109_0800', 'alice',
     missed({medicationId: 'b1'}))).status, 403);
 });
+
+test('doctors: an ACTIVELY linked doctor still cannot write patient data (FIX-05)', async () => {
+  await write('doctorLinks/alice_doctor', 'ADMIN', {patientId: 'alice', doctorId: 'doctor', status: 'active'});
+  // Reading is allowed...
+  assert.equal((await read('medications/m1', 'doctor')).status, 200);
+  // ...but no medication edit, schedule change, stock change or delete.
+  const med = {...medication('alice'), revision: 2};
+  assert.equal((await write('medications/m1', 'doctor', med)).status, 403);
+  assert.equal((await write('medications/m1', 'doctor', {...med, stockAmount: 1})).status, 403);
+  assert.equal((await write('medications/m1', 'doctor', {...med, scheduledTimes: ['09:00']})).status, 403);
+  assert.equal((await request('DELETE', '/medications/m1', auth('doctor'))).status, 403);
+  // No stock-consumption receipt.
+  assert.equal((await write('medications/m1/consumptions/' + ID, 'doctor',
+    {patientId: 'alice', doseRecordId: ID, units: 1, revision: 2})).status, 403);
+  // No dose confirmation, no status change, no delete.
+  assert.equal((await write('doseRecords/' + ID, 'doctor', dose())).status, 403);
+  assert.equal((await write('doseRecords/' + ID, 'alice', overdue())).status, 200);
+  assert.equal((await write('doseRecords/' + ID, 'doctor', dose())).status, 403);
+  assert.equal((await write('doseRecords/' + ID, 'doctor', overdue({status: 'missed'}))).status, 403);
+  assert.equal((await request('DELETE', '/doseRecords/' + ID, auth('doctor'))).status, 403);
+  const saved = await (await read('doseRecords/' + ID, 'ADMIN')).json();
+  assert.equal(saved.fields.status.stringValue, 'overdue');
+});

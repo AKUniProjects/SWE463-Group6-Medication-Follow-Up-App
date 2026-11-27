@@ -252,8 +252,8 @@ void main() {
       final details = tester.widget<PatientDetailsScreen>(
         find.byType(PatientDetailsScreen),
       );
-      expect(details.patient.patientId, 'p1');
-      expect(details.patient.patientName, 'Patient One');
+      expect(details.patientId, 'p1');
+      expect(details.patientName, 'Patient One');
     });
 
     test('summary mapping uses the Auth UID and empty stats', () {

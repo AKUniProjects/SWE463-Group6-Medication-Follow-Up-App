@@ -110,6 +110,9 @@ class DoctorDashboardProvider extends ChangeNotifier {
 
   String? get doctorId => _doctorId;
 
+  /// The provider's clock (fixed in tests): "today" on doctor screens.
+  DateTime get now => _now();
+
   int get linkedPatientCount => _patients.length;
 
   /// Counts only patients whose records loaded successfully.

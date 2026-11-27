@@ -4,6 +4,7 @@ import '../models/patient_summary.dart';
 import '../theme/app_theme.dart';
 import '../widgets/adherence_widgets.dart';
 import '../widgets/medication_widgets.dart';
+import 'doctor_patient_history_screen.dart';
 import 'patient_details_screen.dart';
 
 class DoctorDashboardScreen extends StatelessWidget {
@@ -204,22 +205,36 @@ class DoctorDashboardScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: warning ? AppColors.cream : AppColors.mint,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                warning
-                    ? '${patient.missedDoses} missed · '
-                          '${patient.overdueDoses} overdue'
-                    : stats.hasAdherenceData
-                    ? 'On track'
-                    : 'Awaiting confirmations',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: warning ? AppColors.amber : AppColors.teal,
+            // FIX-05: the missed/overdue chip opens this patient's history.
+            InkWell(
+              borderRadius: BorderRadius.circular(20),
+              onTap: warning
+                  ? () => openDoctorPatientHistory(
+                      context,
+                      patientId: patient.patientId,
+                      patientName: patient.patientName,
+                    )
+                  : null,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: warning ? AppColors.cream : AppColors.mint,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  warning
+                      ? '${patient.missedDoses} missed · '
+                            '${patient.overdueDoses} overdue'
+                      : stats.hasAdherenceData
+                      ? 'On track'
+                      : 'Awaiting confirmations',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: warning ? AppColors.amber : AppColors.teal,
+                  ),
                 ),
               ),
             ),
@@ -233,7 +248,10 @@ class DoctorDashboardScreen extends StatelessWidget {
                 ),
                 onPressed: () => Navigator.of(context).push<void>(
                   MaterialPageRoute(
-                    builder: (_) => PatientDetailsScreen(patient: patient),
+                    builder: (_) => PatientDetailsScreen(
+                      patientId: patient.patientId,
+                      patientName: patient.patientName,
+                    ),
                   ),
                 ),
                 child: const Text('View patient'),
