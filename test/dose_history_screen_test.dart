@@ -54,7 +54,7 @@ void main() {
       tickInterval: null,
     );
     addTearDown(provider.dispose);
-    provider.updateSession(patientId: 'patient-1', medications: medications);
+    provider.updateSession(patientId: 'patient-1', medicationsLoaded: true, medications: medications);
     backTaps = 0;
     await tester.pumpWidget(
       ChangeNotifierProvider<DoseProvider>.value(

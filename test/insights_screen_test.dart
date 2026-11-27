@@ -112,7 +112,7 @@ void main() {
       tickInterval: null,
     );
     addTearDown(provider.dispose);
-    provider.updateSession(patientId: 'patient-1', medications: medications);
+    provider.updateSession(patientId: 'patient-1', medicationsLoaded: true, medications: medications);
     backTaps = 0;
     await tester.pumpWidget(
       ChangeNotifierProvider<DoseProvider>.value(
@@ -387,7 +387,7 @@ void main() {
         doctor.dispose();
       });
 
-      patient.updateSession(patientId: 'patient-1', medications: [morning]);
+      patient.updateSession(patientId: 'patient-1', medicationsLoaded: true, medications: [morning]);
       doctor.updateSession('doctor');
       await pumpEventQueue();
       doctorRecords.links.add(const [

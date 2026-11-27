@@ -74,6 +74,7 @@ void main() {
     Future<void> start() async {
       provider.updateSession(
         patientId: 'patient-1',
+        medicationsLoaded: true,
         medications: [
           med('m1', ['08:00', '20:00']),
         ],

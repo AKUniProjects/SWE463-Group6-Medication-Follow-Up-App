@@ -126,13 +126,17 @@ Future<void> main() async {
             // #6: follow-up reminders for unconfirmed doses.
             followUps: notifications,
           ),
-          update: (_, auth, medications, doses) => doses!
-            ..updateSession(
-              patientId: auth.isPatient ? auth.userId : null,
+          update: (_, auth, medications, doses) {
+            final uid = auth.isPatient ? auth.userId : null;
+            return doses!..updateSession(
+              patientId: uid,
               // All medications (FIX-02): inactive ones generate no doses,
               // but their createdAt still filters their saved records.
               medications: medications.allMedications,
-            ),
+              // FIX-04: Today waits for this patient's medication list.
+              medicationsLoaded: medications.isLoadedFor(uid),
+            );
+          },
         ),
       ],
       child: const MedicationFollowUpApp(),

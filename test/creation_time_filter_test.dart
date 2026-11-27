@@ -254,6 +254,7 @@ void main() {
       );
       provider.updateSession(
         patientId: patientId,
+        medicationsLoaded: true,
         medications: medications ?? [medication],
       );
       await pumpEventQueue();
@@ -301,6 +302,7 @@ void main() {
         );
         provider.updateSession(
           patientId: patientId,
+          medicationsLoaded: true,
           medications: [vitamin(created: DateTime(2026, 11, 13, 14, 40))],
         );
         await pumpEventQueue();
@@ -383,7 +385,7 @@ void main() {
                     doseRecordId: doseRecordId,
                   )).status,
         );
-        provider.updateSession(patientId: patientId, medications: [created]);
+        provider.updateSession(patientId: patientId, medicationsLoaded: true, medications: [created]);
         await pumpEventQueue();
         expect(slots(provider.todayDoses), ['20:00']);
         final dose = provider.todayDoses.single;

@@ -190,9 +190,19 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     final doses = widget.role == UserRole.patient
         ? context.watch<DoseProvider>()
         : null;
-    final medications = widget.role == UserRole.patient
-        ? context.watch<MedicationProvider>().activeMedications
-        : const <Medication>[];
+    final medicationState = widget.role == UserRole.patient
+        ? context.watch<MedicationProvider>()
+        : null;
+    final medications =
+        medicationState?.activeMedications ?? const <Medication>[];
+    // FIX-04: Today needs BOTH sources; show whichever failed, and Retry
+    // reloads whichever source failed.
+    final todayError = doses?.errorMessage ?? medicationState?.errorMessage;
+    void retryToday() {
+      if (doses?.errorMessage != null) doses?.retry();
+      if (medicationState?.errorMessage != null) medicationState?.retry();
+    }
+
     void openRefills() => Navigator.of(context).push<void>(
       MaterialPageRoute(builder: (_) => const RefillTrackingScreen()),
     );
@@ -207,8 +217,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                   'Patient',
               progress: doses.progress,
               isLoadingDoses: doses.isLoading,
-              doseError: doses.errorMessage,
-              onRetryDoses: doses.retry,
+              isReady: doses.isReady,
+              doseError: todayError,
+              onRetryDoses: retryToday,
               onTaken: _confirmDose,
               isPending: doses.isPending,
               isConfirming: doses.isConfirming,

@@ -28,6 +28,12 @@ class MedicationProvider extends ChangeNotifier {
   Future<void> _effects = Future.value();
 
   String? get patientId => _patientId;
+
+  /// FIX-04: the list is the loaded, error-free list of [uid] (not a
+  /// previous account's, not still loading, not failed). DoseProvider uses
+  /// it to decide when Today's data is reliable.
+  bool isLoadedFor(String? uid) =>
+      uid != null && _patientId == uid && !isLoading && errorMessage == null;
   bool get remindersAvailable => _reminders.gateway.isAvailable;
   List<Medication> get activeMedications =>
       List.unmodifiable(_all.where((m) => m.isActive));

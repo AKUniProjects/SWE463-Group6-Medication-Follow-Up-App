@@ -29,6 +29,7 @@ class PatientHomeScreen extends StatelessWidget {
     this.onNotifications,
     this.notificationCount = 0,
     this.onSignOut,
+    this.isReady = true,
     super.key,
   });
 
@@ -68,6 +69,11 @@ class PatientHomeScreen extends StatelessWidget {
   /// Account menu > Sign out (FIX-01: Insights took the old Sign out tab).
   /// Null hides the menu.
   final VoidCallback? onSignOut;
+
+  /// FIX-04: today's data (medications and saved doses) has fully loaded.
+  /// The app passes `DoseProvider.isReady`; standalone screen tests keep
+  /// the default.
+  final bool isReady;
 
   @override
   Widget build(BuildContext context) {
@@ -130,80 +136,128 @@ class PatientHomeScreen extends StatelessWidget {
             style: theme.bodyMedium,
           ),
           const SizedBox(height: 20),
-          if (doseTrackingAvailable) ...[
-            DoseProgressCard(progress: shownProgress),
-            const SizedBox(height: 20),
-            Text("Today's medications", style: theme.titleLarge),
-            const SizedBox(height: 8),
-            if (isLoadingDoses && doseRecords.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(16),
-                child: Center(child: CircularProgressIndicator()),
-              )
-            else if (doseError != null)
-              MessageCard(
-                warning: true,
-                message: doseError!,
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(
-                    onPressed: onRetryDoses,
-                    child: const Text('Retry'),
+          // FIX-04: until both the medication list and the saved dose
+          // records have loaded, show one loading (or error) block instead
+          // of progress, doses and the plan, so nothing half-loaded (a taken
+          // dose as Overdue, "0 of N", a false empty state) is ever shown.
+          if (doseTrackingAvailable && !isReady)
+            _NotReady(error: doseError, onRetry: onRetryDoses)
+          else ...[
+            if (doseTrackingAvailable) ...[
+              DoseProgressCard(progress: shownProgress),
+              const SizedBox(height: 20),
+              Text("Today's medications", style: theme.titleLarge),
+              const SizedBox(height: 8),
+              if (isLoadingDoses && doseRecords.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              else if (doseError != null)
+                MessageCard(
+                  warning: true,
+                  message: doseError!,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: onRetryDoses,
+                      child: const Text('Retry'),
+                    ),
+                  ),
+                )
+              else if (doseRecords.isEmpty)
+                const MessageCard(message: 'No doses scheduled today.'),
+              ...doseRecords.map(
+                (record) => _DoseCard(
+                  record: record,
+                  pending: isPending?.call(record.id) ?? false,
+                  enabled: !isConfirming,
+                  onTaken: onTaken == null ? null : () => onTaken!(record),
+                ),
+              ),
+              if (reviewCount > 0)
+                InkWell(
+                  onTap: onReview,
+                  child: MessageCard(
+                    warning: true,
+                    message: reviewCount == 1
+                        ? '1 unconfirmed dose needs your review'
+                        : '$reviewCount unconfirmed doses need your review',
                   ),
                 ),
-              )
-            else if (doseRecords.isEmpty)
-              const MessageCard(message: 'No doses scheduled today.'),
-            ...doseRecords.map(
-              (record) => _DoseCard(
-                record: record,
-                pending: isPending?.call(record.id) ?? false,
-                enabled: !isConfirming,
-                onTaken: onTaken == null ? null : () => onTaken!(record),
+            ] else
+              const MessageCard(
+                message:
+                    'Dose confirmation and history are not connected yet. '
+                    'Your saved medication plan is shown below.',
               ),
-            ),
-            if (reviewCount > 0)
-              InkWell(
-                onTap: onReview,
-                child: MessageCard(
-                  warning: true,
-                  message: reviewCount == 1
-                      ? '1 unconfirmed dose needs your review'
-                      : '$reviewCount unconfirmed doses need your review',
-                ),
+            const SizedBox(height: 16),
+            Text('Medication plan', style: theme.titleLarge),
+            const SizedBox(height: 8),
+            if (medications.isEmpty)
+              const Text(
+                'No active medications yet. Open Medications to add one.',
               ),
-          ] else
-            const MessageCard(
-              message:
-                  'Dose confirmation and history are not connected yet. '
-                  'Your saved medication plan is shown below.',
-            ),
-          const SizedBox(height: 16),
-          Text('Medication plan', style: theme.titleLarge),
-          const SizedBox(height: 8),
-          if (medications.isEmpty)
-            const Text(
-              'No active medications yet. Open Medications to add one.',
-            ),
-          for (final m in medications)
-            MedicationCard(
-              medication: m,
-              onTap: onMedicationTap == null
-                  ? null
-                  : () => onMedicationTap!(m.id),
-            ),
-          if (onRefills != null)
-            OutlinedButton.icon(
-              onPressed: onRefills,
-              icon: const Icon(Icons.inventory_2_outlined),
-              label: const Text('Refill tracking'),
-            ),
-          const SizedBox(height: 16),
-          if (medications.any((m) => m.isLowStock))
-            const MessageCard(
-              warning: true,
-              message: 'One or more medications have low supply. Review refill tracking.',
-            ),
+            for (final m in medications)
+              MedicationCard(
+                medication: m,
+                onTap: onMedicationTap == null
+                    ? null
+                    : () => onMedicationTap!(m.id),
+              ),
+            if (onRefills != null)
+              OutlinedButton.icon(
+                onPressed: onRefills,
+                icon: const Icon(Icons.inventory_2_outlined),
+                label: const Text('Refill tracking'),
+              ),
+            const SizedBox(height: 16),
+            if (medications.any((m) => m.isLowStock))
+              const MessageCard(
+                warning: true,
+                message: 'One or more medications have low supply. Review refill tracking.',
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// FIX-04: Today before its data is reliable: a spinner, or the load error
+/// with Retry. Reuses the existing spinner and MessageCard.
+class _NotReady extends StatelessWidget {
+  const _NotReady({this.error, this.onRetry});
+
+  final String? error;
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final message = error;
+    if (message != null) {
+      return MessageCard(
+        warning: true,
+        message: message,
+        child: Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(onPressed: onRetry, child: const Text('Retry')),
+        ),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        children: [
+          const CircularProgressIndicator(
+            semanticsLabel: "Loading today's doses",
+          ),
+          const SizedBox(height: 12),
+          Text(
+            "Loading today's doses…",
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
         ],
       ),
     );

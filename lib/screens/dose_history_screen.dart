@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../models/dose_record.dart';
 import '../state/dose_provider.dart';
+import '../state/medication_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/dose_widgets.dart';
 import '../widgets/medication_widgets.dart';
@@ -32,6 +33,13 @@ class _DoseHistoryScreenState extends State<DoseHistoryScreen> {
     final doses = context.watch<DoseProvider>();
     final records = doses.history(_period);
     final isWeek = _period == HistoryPeriod.week;
+    // FIX-04: a failed medication list also blocks reliable history.
+    final medications = context.watch<MedicationProvider?>();
+    final error = doses.errorMessage ?? medications?.errorMessage;
+    void retry() {
+      if (doses.errorMessage != null) doses.retry();
+      if (medications?.errorMessage != null) medications?.retry();
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -61,24 +69,23 @@ class _DoseHistoryScreenState extends State<DoseHistoryScreen> {
             onSelectionChanged: (selection) => _show(selection.first),
           ),
           const SizedBox(height: AppSpacing.medium),
-          if (doses.errorMessage != null)
+          if (error != null)
             MessageCard(
               warning: true,
-              message: doses.errorMessage!,
+              message: error,
               child: Align(
                 alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: doses.retry,
-                  child: const Text('Retry'),
-                ),
+                child: TextButton(onPressed: retry, child: const Text('Retry')),
               ),
             ),
-          if (doses.isLoading && records.isEmpty)
+          // FIX-04: wait until medications AND saved records have loaded
+          // (records before then are not yet filtered, FIX-02).
+          if (!doses.isReady && error == null)
             const Padding(
               padding: EdgeInsets.all(AppSpacing.large),
               child: Center(child: CircularProgressIndicator()),
             )
-          else if (records.isEmpty && doses.errorMessage == null)
+          else if (records.isEmpty && error == null)
             _EmptyHistory(onBackToToday: widget.onBackToToday)
           else if (records.isNotEmpty) ...[
             if (isWeek)

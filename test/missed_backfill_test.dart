@@ -305,6 +305,7 @@ void main() {
       );
       current!.updateSession(
         patientId: patientId,
+        medicationsLoaded: true,
         medications: medications ?? [medication],
       );
       await pumpEventQueue();
@@ -497,6 +498,7 @@ void main() {
       await pausedBackfill();
       current!.updateSession(
         patientId: patientId,
+        medicationsLoaded: true,
         medications: [evening.copyWith(isActive: false, revision: 2)],
       );
       await resume();
@@ -509,6 +511,7 @@ void main() {
       await pausedBackfill();
       current!.updateSession(
         patientId: patientId,
+        medicationsLoaded: true,
         medications: [
           vitamin(
             created: evening.createdAt,
@@ -525,7 +528,7 @@ void main() {
         'session afterwards', () async {
       await pausedBackfill();
       sessionPatient = null; // signed out
-      current!.updateSession(patientId: null, medications: const []);
+      current!.updateSession(patientId: null, medicationsLoaded: true, medications: const []);
       await resume();
       expect(store.writes, 1); // the in-flight one only
     });

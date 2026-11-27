@@ -67,6 +67,7 @@ void main() {
   Future<void> start(DoseProvider p, {String? patientId = 'patient-1'}) async {
     p.updateSession(
       patientId: patientId,
+      medicationsLoaded: true,
       medications: [
         med('m1', ['08:00', '20:00']),
       ],
@@ -100,7 +101,7 @@ void main() {
   });
 
   test('no medications shows 0 of 0 without dividing by zero', () async {
-    provider.updateSession(patientId: 'patient-1', medications: const []);
+    provider.updateSession(patientId: 'patient-1', medicationsLoaded: true, medications: const []);
     await pumpEventQueue();
     expect(provider.progress.total, 0);
     expect(provider.progress.fraction, 0);
@@ -250,6 +251,7 @@ void main() {
       // A medication is added: its 08:00 dose is already 5 hours late.
       provider.updateSession(
         patientId: 'patient-1',
+        medicationsLoaded: true,
         medications: [
           med('m1', ['08:00', '20:00']),
           med('m2', ['12:00']),
@@ -343,6 +345,7 @@ void main() {
     signedIn = 'patient-2';
     provider.updateSession(
       patientId: 'patient-2',
+      medicationsLoaded: true,
       medications: [
         med('p2med', ['09:00'], patientId: 'patient-2'),
       ],

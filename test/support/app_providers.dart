@@ -89,11 +89,14 @@ Widget appWithProviders(
                   )).status,
           followUps: notifications,
         ),
-        update: (_, a, medications, doses) => doses!
-          ..updateSession(
-            patientId: a.isPatient ? a.userId : null,
+        update: (_, a, medications, doses) {
+          final uid = a.isPatient ? a.userId : null;
+          return doses!..updateSession(
+            patientId: uid,
             medications: medications.allMedications, // same as main.dart
-          ),
+            medicationsLoaded: medications.isLoadedFor(uid),
+          );
+        },
       ),
       ChangeNotifierProxyProvider<AuthProvider, DoctorLinkProvider>(
         create: (_) => DoctorLinkProvider(links ?? NoPatientsRepo()),

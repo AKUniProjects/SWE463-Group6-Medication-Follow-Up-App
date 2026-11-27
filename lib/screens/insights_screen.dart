@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/adherence_stats.dart';
 import '../services/adherence_calculator.dart';
 import '../state/dose_provider.dart';
+import '../state/medication_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/adherence_widgets.dart';
 import '../widgets/medication_widgets.dart';
@@ -33,24 +34,32 @@ class _InsightsScreenState extends State<InsightsScreen> {
     final text = Theme.of(context).textTheme;
     final isWeek = _period == AdherencePeriod.week;
 
+    // FIX-04: statistics need the medication list too (today's doses and
+    // the FIX-02 filter come from it).
+    final medications = context.watch<MedicationProvider?>();
+    final error = doses.errorMessage ?? medications?.errorMessage;
+
     final List<Widget> content;
-    if (doses.errorMessage != null) {
+    if (error != null) {
       // Never show stale or invented statistics after a failed load.
       content = [
         MessageCard(
           warning: true,
           title: 'Insights could not load',
-          message: doses.errorMessage!,
+          message: error,
           child: Align(
             alignment: Alignment.centerRight,
             child: TextButton(
-              onPressed: doses.retry,
+              onPressed: () {
+                if (doses.errorMessage != null) doses.retry();
+                if (medications?.errorMessage != null) medications?.retry();
+              },
               child: const Text('Retry'),
             ),
           ),
         ),
       ];
-    } else if (doses.isLoading) {
+    } else if (!doses.isReady) {
       content = const [
         Padding(
           padding: EdgeInsets.all(AppSpacing.large),

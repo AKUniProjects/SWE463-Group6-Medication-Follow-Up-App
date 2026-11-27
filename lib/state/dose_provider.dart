@@ -104,7 +104,25 @@ class DoseProvider extends ChangeNotifier {
   final _stockRetry = <String, String>{}; // dose ID -> medication ID
   String _followUpKey = ''; // dose IDs last sent to the follow-up gateway
 
+  /// True while the saved-record subscription is (re)loading: on first load,
+  /// Retry and a new day. Does NOT by itself mean the data is unusable: see
+  /// [isReady] (FIX-04).
   bool isLoading = false;
+
+  // FIX-04: the first saved-record snapshot of this session has arrived
+  // (an empty snapshot counts). Reset only when the session changes, so a
+  // later Retry or new-day reload keeps the reliable data visible.
+  bool _dosesLoaded = false;
+  // FIX-04: the medication list for THIS patient has loaded (from
+  // MedicationProvider, passed in by the ProxyProvider).
+  bool _medicationsLoaded = false;
+
+  /// FIX-04: both sources Today is built from (the medication list and the
+  /// saved dose records) have loaded for the signed-in patient. Until then
+  /// every derived getter is empty, nothing is written (statuses, backfill)
+  /// and follow-ups are not touched, so a half-loaded state can never show
+  /// a confirmed dose as overdue or "0 of N" progress.
+  bool get isReady => _patientId != null && _dosesLoaded && _medicationsLoaded;
 
   /// Loading History/Today failed (shown with a Retry button).
   String? errorMessage;
@@ -116,20 +134,20 @@ class DoseProvider extends ChangeNotifier {
 
   /// The provider's clock (fixed in tests), for "Today"/"Yesterday" labels.
   DateTime get now => _now();
-  List<DoseRecord> get todayDoses => _today;
+  List<DoseRecord> get todayDoses => isReady ? _today : const [];
 
   /// Today's overdue doses ("1 unconfirmed dose needs your review").
   /// Only doses the patient can still fix with Mark as Taken: missed doses
   /// are final, so counting them would show a banner nobody can clear.
   List<DoseRecord> get needsReview => [
-    for (final dose in _today)
+    for (final dose in todayDoses)
       if (dose.status == DoseStatus.overdue) dose,
   ];
 
   /// Today's overdue and missed doses: the Missed Follow-up page (#6) and
   /// its row in the notifications overlay.
   List<DoseRecord> get needsFollowUp => [
-    for (final dose in _today)
+    for (final dose in todayDoses)
       if (dose.status == DoseStatus.overdue || dose.status == DoseStatus.missed)
         dose,
   ];
@@ -139,7 +157,7 @@ class DoseProvider extends ChangeNotifier {
   List<DoseRecord> get dueNow {
     final now = _now();
     return [
-      for (final dose in _today)
+      for (final dose in todayDoses)
         if (dose.status == DoseStatus.scheduled &&
             !dose.scheduledTime.isAfter(now))
           dose,
@@ -154,9 +172,10 @@ class DoseProvider extends ChangeNotifier {
 
   DoseProgress get progress {
     final now = _now();
+    final today = todayDoses;
     final counted = policy.countFutureDosesInToday
-        ? _today
-        : _today.where((d) => !d.scheduledTime.isAfter(now)).toList();
+        ? today
+        : today.where((d) => !d.scheduledTime.isAfter(now)).toList();
     return DoseProgress(
       taken: counted.where((d) => d.status == DoseStatus.taken).length,
       total: counted.length,
@@ -165,6 +184,7 @@ class DoseProvider extends ChangeNotifier {
 
   /// Saved records (taken, overdue, missed) in [period], newest first.
   List<DoseRecord> history(HistoryPeriod period) {
+    if (!isReady) return const [];
     final start = _dayOffset(_now(), period == HistoryPeriod.week ? -6 : -29);
     return _saved.where((r) => !r.scheduledTime.isBefore(start)).toList()
       ..sort((a, b) => b.scheduledTime.compareTo(a.scheduledTime));
@@ -175,21 +195,31 @@ class DoseProvider extends ChangeNotifier {
   /// `AdherenceCalculator`, where the last copy of a dose ID wins, so today
   /// is counted once and with its live status. Same inputs as the doctor
   /// dashboard: saved history plus generated doses for TODAY only.
-  List<DoseRecord> get insightRecords => [..._saved, ..._today];
+  List<DoseRecord> get insightRecords =>
+      isReady ? [..._saved, ..._today] : const [];
 
   /// Called by the ProxyProvider during build: never notifies directly.
+  ///
+  /// [medicationsLoaded] (FIX-04): true only once [medications] is the
+  /// loaded list of THIS patient (not a previous account's, not a loading
+  /// or failed one). Required, so no caller can forget it.
   void updateSession({
     required String? patientId,
     required List<Medication> medications,
+    required bool medicationsLoaded,
   }) {
     if (patientId != _patientId) {
       _startSession(patientId, medications);
+      _medicationsLoaded = patientId != null && medicationsLoaded;
       return;
     }
+    final becameReady =
+        medicationsLoaded && !_medicationsLoaded && patientId != null;
+    _medicationsLoaded = patientId != null && medicationsLoaded;
     final key = [
       for (final m in medications) '${m.id}:${m.revision}:${m.isActive}',
     ].join('|');
-    if (key == _medicationsKey) return;
+    if (key == _medicationsKey && !becameReady) return;
     _medicationsKey = key;
     _medications = medications;
     _saved = withoutPreCreationRecords(_savedRaw, medications);
@@ -224,6 +254,7 @@ class DoseProvider extends ChangeNotifier {
     errorMessage = null;
     confirmError = null;
     isLoading = patientId != null;
+    _dosesLoaded = false; // FIX-04: new session, nothing reliable yet
     scheduleMicrotask(() {
       if (!_current(session)) return;
       if (patientId == null) {
@@ -252,6 +283,7 @@ class DoseProvider extends ChangeNotifier {
         .listen(
           (records) {
             if (!_current(session)) return;
+            _dosesLoaded = true; // an empty snapshot is a valid answer too
             _savedRaw = records;
             _saved = withoutPreCreationRecords(records, _medications);
             isLoading = false;
@@ -276,10 +308,8 @@ class DoseProvider extends ChangeNotifier {
   /// (then [confirmError] explains why and the dose stays unconfirmed).
   /// A second call while the first is still saving is ignored.
   Future<DoseConfirmation?> confirm(DoseRecord dose) async {
-    if (_patientId == null ||
-        dose.patientId != _patientId ||
-        _pending.isNotEmpty) {
-      return null;
+    if (!isReady || dose.patientId != _patientId || _pending.isNotEmpty) {
+      return null; // FIX-04: not before today's data is reliable
     }
     // Missed can no longer be confirmed, even if the screen was not
     // refreshed yet when the button was tapped.
@@ -342,7 +372,8 @@ class DoseProvider extends ChangeNotifier {
   /// Moves late doses to overdue/missed and retries stock deductions.
   /// Safe to call often: on start, on resume, every minute, after loads.
   Future<void> evaluateStatuses() async {
-    if (_patientId == null || _evaluating || isLoading) return;
+    // FIX-04: never save statuses or backfill from half-loaded data.
+    if (!isReady || _evaluating || isLoading) return;
     if (_subscribedDay != _dayOffset(_now(), 0)) {
       retry(); // a new day started: reload the 30-day window
       return;
@@ -522,7 +553,9 @@ class DoseProvider extends ChangeNotifier {
   void _syncFollowUps() {
     final gateway = followUps;
     final uid = _patientId;
-    if (gateway == null || uid == null || isLoading) return;
+    // FIX-04: with the medication list still loading, the wanted list would
+    // be empty and every pending follow-up would be cancelled.
+    if (gateway == null || uid == null || isLoading || !isReady) return;
     final now = _now();
     final tomorrow = scheduledDosesForDay(
       patientId: uid,
