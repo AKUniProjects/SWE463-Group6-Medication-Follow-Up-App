@@ -98,6 +98,16 @@ class StoredMedicationRepository implements MedicationRepository {
     }
   }
 
+  static bool _sameTimes(List<String> a, List<String> b) {
+    final x = [...a]..sort();
+    final y = [...b]..sort();
+    if (x.length != y.length) return false;
+    for (var i = 0; i < x.length; i++) {
+      if (x[i] != y[i]) return false;
+    }
+    return true;
+  }
+
   void _validate(Medication medication) {
     try {
       validateMedication(medication);
@@ -125,13 +135,16 @@ class StoredMedicationRepository implements MedicationRepository {
     _requirePatient(draft.patientId);
     draft = draft.copyWith(name: draft.name.trim());
     _validate(draft);
+    final now = _now();
     final medication = draft.copyWith(
       id: store.newId(),
       name: draft.name.trim(),
       isActive: true,
       revision: 1,
       scheduledTimes: [...draft.scheduledTimes]..sort(),
-      createdAt: _now(),
+      createdAt: now,
+      // FIX-03: the first schedule takes effect at creation.
+      scheduleChangedAt: now,
     );
     return store.transaction(medication.id, (tx) async {
       if (await tx.read() != null) {
@@ -163,10 +176,21 @@ class StoredMedicationRepository implements MedicationRepository {
       // createdAt is immutable (FIX-02): always keep the stored value, even
       // if the editor's draft has none, and never add one to a legacy
       // medication (Firestore rules enforce the same).
-      final next = change(current).copyWith(
+      final changed = change(current);
+      // FIX-03: scheduleChangedAt moves ONLY when the daily times really
+      // change (Firestore rules enforce the same); otherwise it is kept,
+      // including "absent" for medications saved before FIX-03.
+      final timesChanged = !_sameTimes(
+        changed.scheduledTimes,
+        current.scheduledTimes,
+      );
+      final next = changed.copyWith(
         revision: current.revision + 1,
         createdAt: current.createdAt,
         clearCreatedAt: current.createdAt == null,
+        scheduleChangedAt: timesChanged ? _now() : current.scheduleChangedAt,
+        clearScheduleChangedAt:
+            !timesChanged && current.scheduleChangedAt == null,
       );
       _validate(next);
       tx.write(next);

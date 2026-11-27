@@ -3,17 +3,21 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/medication.dart';
 import 'medication_repository.dart';
 
-/// Firestore returns `createdAt` as a `Timestamp`; the model expects a
-/// `DateTime` (FIX-02). Legacy documents have no `createdAt`.
+/// Firestore returns `createdAt` (FIX-02) and `scheduleChangedAt` (FIX-03)
+/// as `Timestamp`s; the model expects `DateTime`s. Legacy documents may have
+/// neither.
 Medication medicationFromFirestore(String id, Map<String, dynamic> data) =>
     Medication.fromMap(id, {
       ...data,
-      'createdAt': switch (data['createdAt']) {
-        final Timestamp time => time.toDate(),
-        final DateTime time => time,
-        _ => null,
-      },
+      'createdAt': _dateOrNull(data['createdAt']),
+      'scheduleChangedAt': _dateOrNull(data['scheduleChangedAt']),
     });
+
+DateTime? _dateOrNull(Object? value) => switch (value) {
+  final Timestamp time => time.toDate(),
+  final DateTime time => time,
+  _ => null,
+};
 
 class FirestoreMedicationStore implements MedicationStore {
   FirestoreMedicationStore(this.firestore);

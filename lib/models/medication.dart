@@ -13,6 +13,7 @@ class Medication {
     this.unitsPerDose,
     this.revision = 0,
     this.createdAt,
+    this.scheduleChangedAt,
   });
 
   final String id;
@@ -38,6 +39,13 @@ class Medication {
   /// eligible. Set once by the repository; edits never change it.
   final DateTime? createdAt;
 
+  /// When the CURRENT [scheduledTimes] took effect, from the device clock
+  /// (FIX-03): set on create and whenever the daily times actually change.
+  /// History before it is unknown (the old times were overwritten), so the
+  /// missed-dose backfill never reconstructs slots before this moment.
+  /// Null for medications saved before FIX-03: no backfill at all.
+  final DateTime? scheduleChangedAt;
+
   bool get isLowStock => stockAmount <= refillThreshold;
   double? get estimatedDays =>
       unitsPerDose == null || unitsPerDose! <= 0 || scheduledTimes.isEmpty
@@ -60,6 +68,8 @@ class Medication {
     int? revision,
     DateTime? createdAt,
     bool clearCreatedAt = false,
+    DateTime? scheduleChangedAt,
+    bool clearScheduleChangedAt = false,
   }) => Medication(
     id: id ?? this.id,
     patientId: patientId ?? this.patientId,
@@ -74,6 +84,9 @@ class Medication {
     unitsPerDose: clearUnitsPerDose ? null : unitsPerDose ?? this.unitsPerDose,
     revision: revision ?? this.revision,
     createdAt: clearCreatedAt ? null : createdAt ?? this.createdAt,
+    scheduleChangedAt: clearScheduleChangedAt
+        ? null
+        : scheduleChangedAt ?? this.scheduleChangedAt,
   );
 
   Map<String, dynamic> toMap() => {
@@ -90,6 +103,7 @@ class Medication {
     'revision': revision,
     // Omitted when unknown, so legacy documents keep their exact fields.
     if (createdAt != null) 'createdAt': createdAt,
+    if (scheduleChangedAt != null) 'scheduleChangedAt': scheduleChangedAt,
   };
 
   factory Medication.fromMap(String id, Map<String, dynamic> data) =>
@@ -110,5 +124,6 @@ class Medication {
         revision: data['revision'] as int? ?? 0,
         // Firestore stores convert Timestamps to DateTime before this.
         createdAt: data['createdAt'] as DateTime?,
+        scheduleChangedAt: data['scheduleChangedAt'] as DateTime?,
       );
 }

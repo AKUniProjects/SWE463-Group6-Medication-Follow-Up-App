@@ -368,9 +368,57 @@ class DoseProvider extends ChangeNotifier {
           // Not saved now; the next check tries again.
         }
       }
+      if (!_current(session)) return;
+      await _backfillMissed(session);
+      if (!_current(session)) return;
       await _retryStock(session);
     } finally {
       _evaluating = false;
+    }
+  }
+
+  /// FIX-03: records past doses (last 30 days) that were never saved and
+  /// are already missed under the policy, e.g. days the app was not opened.
+  ///
+  /// Runs on every [evaluateStatuses] (load, resume, minute ticker, new
+  /// day, medication change): computing the list is cheap and saved doses
+  /// are skipped, so repeated runs write nothing, and a dose whose 4-hour
+  /// threshold passes later today is picked up by the next run.
+  ///
+  /// Safeguards: only the signed-in patient's session ([session] and the
+  /// repository's own check); eligibility re-checked against the CURRENT
+  /// medication right before each write; each write is the existing
+  /// [DoseRepository.markStatus] transaction, which never overwrites a
+  /// taken or missed dose. Missed doses never deduct stock and never
+  /// schedule notifications. Stops at the first connection error; the next
+  /// run continues where it left off.
+  Future<void> _backfillMissed(int session) async {
+    final uid = _patientId;
+    if (uid == null) return;
+    final missed = missedBackfill(
+      patientId: uid,
+      medications: _medications,
+      savedIds: {for (final r in _savedRaw) r.id},
+      context: [..._saved, ..._todayRaw],
+      now: _now(),
+      policy: policy,
+    );
+    for (final dose in missed) {
+      if (!_current(session) || _patientId != uid) return;
+      final medication = _medications
+          .where((m) => m.id == dose.medicationId)
+          .firstOrNull;
+      if (!isBackfillEligible(dose, medication)) continue; // edited/deleted
+      if (_savedRaw.any((r) => r.id == dose.id)) continue; // saved meanwhile
+      try {
+        await repository.markStatus(dose, DoseStatus.missed);
+      } on DoseException catch (error) {
+        if (error.code == DoseError.unavailable ||
+            error.code == DoseError.signedOut ||
+            error.code == DoseError.forbidden) {
+          return; // offline or session ended: retry on a later run
+        }
+      }
     }
   }
 

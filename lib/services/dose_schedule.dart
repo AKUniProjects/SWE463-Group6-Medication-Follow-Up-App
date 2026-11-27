@@ -1,5 +1,7 @@
 import '../models/dose_record.dart';
 import '../models/medication.dart';
+import 'dose_policy.dart';
+import 'dose_status_service.dart';
 
 /// Stable ID for one scheduled dose: `{medicationId}_{yyyyMMdd}_{HHmm}`,
 /// for example `abc123_20261113_0800`.
@@ -142,3 +144,115 @@ List<DoseRecord> mergeWithSaved({
 }
 
 String _twoDigits(int value) => value.toString().padLeft(2, '0');
+
+/// How many days (today included) the missed-dose backfill looks back
+/// (FIX-03). Matches the 30-day window DoseProvider loads and the Monthly
+/// statistics, so no extra Firestore reads are needed.
+const backfillDays = 30;
+
+/// First moment from which [medication]'s CURRENT schedule is known to be
+/// valid (FIX-03): the later of its creation minute (FIX-02) and the minute
+/// its daily times last changed. Null when unknown (no `scheduleChangedAt`,
+/// i.e. saved before FIX-03): such medications are never backfilled, so no
+/// history is invented from a schedule that may not have applied.
+DateTime? knownScheduleFrom(Medication medication) {
+  final changed = medication.scheduleChangedAt?.toLocal();
+  if (changed == null) return null;
+  final changedMinute = DateTime(
+    changed.year,
+    changed.month,
+    changed.day,
+    changed.hour,
+    changed.minute,
+  );
+  final created = eligibleFrom(medication);
+  return created != null && created.isAfter(changedMinute)
+      ? created
+      : changedMinute;
+}
+
+/// True if [dose] is still a slot that the backfill may record as missed for
+/// [medication] as it is NOW: same patient, still active, the time is still
+/// in its schedule, and the slot is not before [knownScheduleFrom]. Checked
+/// again right before each write, so a medication edited, deleted or
+/// reassigned meanwhile is never backfilled with stale data.
+bool isBackfillEligible(DoseRecord dose, Medication? medication) {
+  if (medication == null ||
+      !medication.isActive ||
+      medication.patientId != dose.patientId) {
+    return false;
+  }
+  final from = knownScheduleFrom(medication);
+  if (from == null || dose.scheduledTime.isBefore(from)) return false;
+  final t = dose.scheduledTime;
+  final time =
+      '${t.hour.toString().padLeft(2, '0')}:'
+      '${t.minute.toString().padLeft(2, '0')}';
+  return dose.id == doseIdFor(medication.id, t, time) &&
+      medication.scheduledTimes.contains(time);
+}
+
+/// FIX-03: past doses (before today) that were never saved and are already
+/// `missed` under [policy] at [now]. Pure: no Firestore, no clock.
+///
+/// - Only active medications with a known schedule ([knownScheduleFrom]),
+///   only the last [backfillDays] days, only slots at or after that moment.
+/// - [savedIds]: every saved dose ID (any status, including filtered-out
+///   ones). Saved doses are never re-created or overwritten.
+/// - [context]: saved records plus today's doses. They are evaluated
+///   together with the candidates, so "missed when the next dose is due"
+///   also works across midnight (yesterday 23:00 vs today 01:00).
+/// - Doses not missed yet (under 4 hours late, next dose not due) are left
+///   out; a later run picks them up once the threshold passes.
+///
+/// Returns candidates oldest first, already marked `missed`.
+List<DoseRecord> missedBackfill({
+  required String patientId,
+  required List<Medication> medications,
+  required Set<String> savedIds,
+  required List<DoseRecord> context,
+  required DateTime now,
+  DosePolicy policy = const DosePolicy(),
+}) {
+  final local = now.toLocal();
+  final today = DateTime(local.year, local.month, local.day);
+  final windowStart = DateTime(
+    today.year,
+    today.month,
+    today.day - (backfillDays - 1),
+  );
+  final candidates = <DoseRecord>[];
+  for (final medication in medications) {
+    if (!medication.isActive || medication.patientId != patientId) continue;
+    final from = knownScheduleFrom(medication);
+    if (from == null || !from.isBefore(today)) continue;
+    var day = DateTime(from.year, from.month, from.day);
+    if (day.isBefore(windowStart)) day = windowStart;
+    for (
+      ;
+      day.isBefore(today);
+      day = DateTime(day.year, day.month, day.day + 1)
+    ) {
+      for (final dose in scheduledDosesForDay(
+        patientId: patientId,
+        medications: [medication],
+        day: day,
+      )) {
+        if (dose.scheduledTime.isBefore(from) || savedIds.contains(dose.id)) {
+          continue;
+        }
+        candidates.add(dose);
+      }
+    }
+  }
+  if (candidates.isEmpty) return const [];
+
+  final ids = {for (final dose in candidates) dose.id};
+  final missed = [
+    for (final change in DoseStatusService(
+      policy,
+    ).changes([...candidates, ...context], now))
+      if (ids.contains(change.id) && change.status == DoseStatus.missed) change,
+  ]..sort((a, b) => a.scheduledTime.compareTo(b.scheduledTime));
+  return missed;
+}

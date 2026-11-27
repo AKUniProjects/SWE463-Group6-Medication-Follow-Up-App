@@ -143,3 +143,26 @@ test('doses: queries need patient scope; linked doctors read only', async () => 
   assert.equal((await query('unlinked', 'alice')).status, 403);
   assert.equal((await write('doseRecords/' + ID, 'doctor', overdue())).status, 403);
 });
+
+test('doses: missed-dose backfill writes (FIX-03)', async () => {
+  // A past day's dose that was never saved may be created as missed once.
+  const past = new Date(Date.now() - 3 * 24 * HOUR);
+  const missed = (overrides = {}) => dose({status: 'missed', confirmedAt: null,
+    scheduledTime: past, ...overrides});
+  assert.equal((await write('doseRecords/m1_20261110_0800', 'alice', missed())).status, 200);
+  // Missed is final: it cannot be rewritten (repeat backfill) or confirmed.
+  assert.equal((await write('doseRecords/m1_20261110_0800', 'alice', missed())).status, 403);
+  assert.equal((await write('doseRecords/m1_20261110_0800', 'alice',
+    dose({scheduledTime: past}))).status, 403);
+  // A confirmed dose is never overwritten by a missed backfill.
+  assert.equal((await write('doseRecords/m1_20261111_0800', 'alice',
+    dose({scheduledTime: new Date(Date.now() - 2 * 24 * HOUR)}))).status, 200);
+  assert.equal((await write('doseRecords/m1_20261111_0800', 'alice',
+    missed({scheduledTime: new Date(Date.now() - 2 * 24 * HOUR)}))).status, 403);
+  // Only the patient may backfill, only for their own medication.
+  for (const uid of [null, 'bob', 'doctor', 'unlinked']) {
+    assert.equal((await write('doseRecords/m1_20261109_0800', uid, missed())).status, 403);
+  }
+  assert.equal((await write('doseRecords/b1_20261109_0800', 'alice',
+    missed({medicationId: 'b1'}))).status, 403);
+});

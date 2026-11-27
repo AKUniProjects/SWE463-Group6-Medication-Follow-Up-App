@@ -217,7 +217,8 @@ service cloud.firestore {
     function validMedication(d) {
       return d.keys().hasOnly(['patientId', 'name', 'doseAmount', 'doseUnit',
           'scheduledTimes', 'stockAmount', 'refillThreshold', 'isActive',
-          'stockUnit', 'unitsPerDose', 'revision', 'createdAt'])
+          'stockUnit', 'unitsPerDose', 'revision', 'createdAt',
+          'scheduleChangedAt'])
         && d.keys().hasAll(['patientId', 'name', 'doseAmount', 'doseUnit',
           'scheduledTimes', 'stockAmount', 'refillThreshold', 'isActive',
           'stockUnit', 'unitsPerDose', 'revision'])
@@ -235,7 +236,23 @@ service cloud.firestore {
             && d.unitsPerDose > 0 && d.unitsPerDose <= 1000000000))
         && d.revision is int && d.revision > 0
         // FIX-02: optional for legacy documents; a timestamp when present.
-        && (!('createdAt' in d) || d.createdAt is timestamp);
+        && (!('createdAt' in d) || d.createdAt is timestamp)
+        // FIX-03: optional for older documents; a timestamp when present.
+        && (!('scheduleChangedAt' in d) || d.scheduleChangedAt is timestamp);
+    }
+
+    // FIX-03: scheduleChangedAt says from when the CURRENT daily times are
+    // valid (missed-dose backfill never goes before it). It may change only
+    // together with scheduledTimes, and then only to "now" on the device
+    // clock (±10 minutes of the server, like confirmedAt), so it cannot be
+    // backdated to invent history or moved on its own.
+    function validScheduleChange(after, before) {
+      return after.scheduledTimes == before.scheduledTimes
+        ? after.get('scheduleChangedAt', null)
+            == before.get('scheduleChangedAt', null)
+        : ('scheduleChangedAt' in after
+            && after.scheduleChangedAt > request.time - duration.value(10, 'm')
+            && after.scheduleChangedAt < request.time + duration.value(10, 'm'));
     }
 
     match /medications/{medicationId} {
@@ -250,7 +267,11 @@ service cloud.firestore {
         && request.resource.data.revision == 1
         && request.resource.data.isActive == true
         // FIX-02: every new medication records its creation time.
-        && 'createdAt' in request.resource.data;
+        && 'createdAt' in request.resource.data
+        // FIX-03: the first schedule takes effect at creation.
+        && 'scheduleChangedAt' in request.resource.data
+        && request.resource.data.scheduleChangedAt
+            == request.resource.data.createdAt;
       allow update: if isPatientOwner(resource.data.patientId)
         && request.resource.data.patientId == resource.data.patientId
         && resource.data.isActive == true
@@ -259,7 +280,8 @@ service cloud.firestore {
         // FIX-02: createdAt is immutable. A legacy document (none) stays
         // without one; a stored value can never change or be removed.
         && request.resource.data.get('createdAt', null)
-            == resource.data.get('createdAt', null);
+            == resource.data.get('createdAt', null)
+        && validScheduleChange(request.resource.data, resource.data);
       allow delete: if false;
 
       // A receipt and deduction commit together. Receipts never change.

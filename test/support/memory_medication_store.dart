@@ -23,8 +23,10 @@ class MemoryMedicationStore implements MedicationStore {
     for (final entry in (data['documents'] as Map<String, dynamic>).entries) {
       final document = Map<String, dynamic>.from(entry.value as Map);
       // FIX-02: createdAt round-trips as an ISO string (like a Timestamp).
-      if (document['createdAt'] case final String created) {
-        document['createdAt'] = DateTime.parse(created);
+      for (final key in const ['createdAt', 'scheduleChangedAt']) {
+        if (document[key] case final String time) {
+          document[key] = DateTime.parse(time);
+        }
       }
       documents[entry.key] = document;
     }

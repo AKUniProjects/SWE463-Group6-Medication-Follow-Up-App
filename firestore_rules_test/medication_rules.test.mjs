@@ -43,13 +43,14 @@ const medication = (overrides = {}) => ({
   patientId: 'alice', name: 'Fictional vitamin', doseAmount: 500, doseUnit: 'mg',
   scheduledTimes: ['08:00', '20:00'], stockAmount: 8, refillThreshold: 7,
   isActive: true, stockUnit: 'tablet', unitsPerDose: 1, revision: 1,
-  createdAt: CREATED_AT, ...overrides,
+  createdAt: CREATED_AT, scheduleChangedAt: CREATED_AT, ...overrides,
 });
-// FIX-02: device-clock creation time (a Firestore timestamp).
+// FIX-02: device-clock creation time (a Firestore timestamp). FIX-03: the
+// first schedule takes effect at creation (scheduleChangedAt == createdAt).
 const CREATED_AT = new Date('2026-11-13T12:10:00Z');
-// A legacy (pre-FIX-02) document: no createdAt field at all.
+// A legacy (pre-FIX-02) document: no createdAt/scheduleChangedAt at all.
 const legacy = (overrides = {}) => {
-  const {createdAt, ...rest} = medication(overrides);
+  const {createdAt, scheduleChangedAt, ...rest} = medication(overrides);
   return rest;
 };
 async function query(uid, patientId) {
@@ -166,6 +167,41 @@ test('medications: legacy documents without createdAt stay editable (FIX-02)', a
 });
 
 const docName = path =>'projects/' + PROJECT + '/databases/(default)/documents/' + path;
+test('medications: scheduleChangedAt only moves with scheduledTimes (FIX-03)', async () => {
+  // Create: required and equal to createdAt.
+  const {scheduleChangedAt, ...missing} = medication();
+  assert.equal((await write('medications/no-schedule', 'alice', missing)).status, 403);
+  assert.equal((await write('medications/other-schedule', 'alice',
+    medication({scheduleChangedAt: new Date('2026-11-01T00:00:00Z')}))).status, 403);
+  assert.equal((await write('medications/m1', 'alice', medication())).status, 200);
+  // Same times: it cannot change or be removed on its own.
+  assert.equal((await write('medications/m1', 'alice',
+    medication({revision: 2, scheduleChangedAt: new Date()}))).status, 403);
+  const {scheduleChangedAt: _, ...removed} = medication({revision: 2});
+  assert.equal((await write('medications/m1', 'alice', removed)).status, 403);
+  assert.equal((await write('medications/m1', 'alice',
+    medication({name: 'Renamed fictional vitamin', revision: 2}))).status, 200);
+  // New times: it must move to "now" (device clock within 10 minutes).
+  const times = ['09:00', '21:00'];
+  assert.equal((await write('medications/m1', 'alice',
+    medication({scheduledTimes: times, revision: 3}))).status, 403); // unchanged
+  assert.equal((await write('medications/m1', 'alice', medication({scheduledTimes: times,
+    revision: 3, scheduleChangedAt: new Date(Date.now() - 24 * 3600 * 1000)}))).status, 403); // backdated
+  assert.equal((await write('medications/m1', 'alice', medication({scheduledTimes: times,
+    revision: 3, scheduleChangedAt: new Date()}))).status, 200);
+});
+
+test('medications: an older document gains scheduleChangedAt only with new times (FIX-03)', async () => {
+  assert.equal((await write('medications/old', 'ADMIN', legacy())).status, 200);
+  const {createdAt, ...withoutCreated} = medication({revision: 2, scheduleChangedAt: new Date()});
+  // Same times: cannot add one (that would invent a known schedule start).
+  assert.equal((await write('medications/old', 'alice', withoutCreated)).status, 403);
+  assert.equal((await write('medications/old', 'alice', legacy({revision: 2}))).status, 200);
+  const {createdAt: __, ...newTimes} = medication({revision: 3,
+    scheduledTimes: ['10:00'], scheduleChangedAt: new Date()});
+  assert.equal((await write('medications/old', 'alice', newTimes)).status, 200);
+});
+
 async function consume(receiptId, stock, revision, uid = 'alice', includeStock = true) {
   const writes = [];
   if (includeStock) writes.push({
