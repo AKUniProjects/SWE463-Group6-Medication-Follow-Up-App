@@ -93,6 +93,14 @@ class FakeStore implements DoctorLinkStore {
     ];
   }
 
+  /// FIX-06: one snapshot of the same query (enough for these tests).
+  @override
+  Stream<List<MapEntry<String, Map<String, dynamic>>>> watchLinksWhere(
+    String field,
+    String uid,
+  ) =>
+      Stream.fromFuture(linksWhere(field, uid));
+
   @override
   Future<void> setLink(
     String linkId,

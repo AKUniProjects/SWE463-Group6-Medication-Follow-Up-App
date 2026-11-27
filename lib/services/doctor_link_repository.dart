@@ -48,6 +48,9 @@ abstract class DoctorLinkRepository {
   /// Links where the signed-in user is the patient.
   Future<List<DoctorLink>> linksForPatient({bool activeOnly = false});
 
+  /// FIX-06: the signed-in patient's links (active and revoked), live.
+  Stream<List<DoctorLink>> watchLinksForPatient();
+
   // ----- Either party -----
 
   /// Revokes an active link the signed-in user belongs to.

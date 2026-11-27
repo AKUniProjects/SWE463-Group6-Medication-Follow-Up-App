@@ -1,7 +1,32 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../models/doctor_link.dart';
 import '../services/doctor_link_repository.dart';
+
+/// Result of a doctor-side revocation (FIX-06).
+enum DoctorRevokeOutcome {
+  /// This request revoked the link.
+  revoked,
+
+  /// The write failed, but a fresh read CONFIRMED the link is already
+  /// revoked (for example the patient revoked it at the same time).
+  alreadyRevoked,
+
+  /// Connection problem; the link may still be active. Retry.
+  network,
+
+  /// Rejected by the server (not a party, or not active any more and the
+  /// status could not be confirmed).
+  permissionDenied,
+
+  /// Any other failure.
+  failed,
+
+  /// Not run: busy, not a doctor, or the session changed meanwhile.
+  ignored,
+}
 
 /// Patient linking flow states (Task 3.5A).
 enum PatientLinkStatus {
@@ -83,6 +108,7 @@ class DoctorLinkProvider extends ChangeNotifier {
     _isDoctor = isDoctor;
     _isPatient = isPatient;
     _session++; // invalidates in-flight work from the previous session
+    _stopWatchingPatientLinks();
     _codes = const [];
     _hasLoaded = false;
     _isLoading = false;
@@ -171,6 +197,73 @@ class DoctorLinkProvider extends ChangeNotifier {
       _linkedPatientsError = _messageFor(e);
       _notify();
       return false;
+    }
+  }
+
+  /// FIX-06: doctor-side revocation from Patient Details.
+  ///
+  /// Revokes exactly [link] (the repository and Firestore rules only allow
+  /// a party of an ACTIVE link to change status/revokedAt/revokedBy; no
+  /// medical record is touched). One request at a time ([isBusy]).
+  ///
+  /// "Already revoked" is reported only after a fresh read CONFIRMS the
+  /// link is revoked; otherwise a network or permission failure is reported
+  /// so the doctor can retry. Results from a previous session (sign-out or
+  /// account switch while pending) are discarded ([DoctorRevokeOutcome.
+  /// ignored]) and never touch the new session's state.
+  Future<DoctorRevokeOutcome> revokeLinkAsDoctor(DoctorLink link) async {
+    if (!canManageCodes || _isBusy) return DoctorRevokeOutcome.ignored;
+    final session = _session;
+    _isBusy = true;
+    _linkedPatientsError = null;
+    ++_doctorLoad; // invalidate every pre-mutation snapshot
+    _isLoadingLinkedPatients = false;
+    _notify();
+
+    Object? failure;
+    try {
+      await _repository.revokeLink(link);
+    } catch (e) {
+      failure = e;
+    }
+    if (session != _session) return DoctorRevokeOutcome.ignored;
+
+    var outcome = DoctorRevokeOutcome.revoked;
+    if (failure != null) {
+      final confirmed = await _isConfirmedRevoked(link);
+      if (session != _session) return DoctorRevokeOutcome.ignored;
+      if (confirmed) {
+        outcome = DoctorRevokeOutcome.alreadyRevoked;
+      } else {
+        outcome = switch (failure) {
+          DoctorLinkException(code: DoctorLinkErrorCode.network) =>
+            DoctorRevokeOutcome.network,
+          DoctorLinkException(code: DoctorLinkErrorCode.permissionDenied) =>
+            DoctorRevokeOutcome.permissionDenied,
+          _ => DoctorRevokeOutcome.failed,
+        };
+        _linkedPatientsError = _messageFor(failure);
+      }
+    }
+    if (outcome == DoctorRevokeOutcome.revoked ||
+        outcome == DoctorRevokeOutcome.alreadyRevoked) {
+      _linkedPatients = List.unmodifiable(
+        _linkedPatients.where((p) => p.link.id != link.id),
+      );
+    }
+    _isBusy = false;
+    _notify();
+    return outcome;
+  }
+
+  /// True only if a fresh read shows [link] as revoked.
+  Future<bool> _isConfirmedRevoked(DoctorLink link) async {
+    try {
+      final links = await _repository.linksForDoctor(activeOnly: false);
+      final current = links.where((l) => l.id == link.id).firstOrNull;
+      return current != null && current.status == LinkStatus.revoked;
+    } catch (_) {
+      return false; // could not verify: do not claim it is revoked
     }
   }
 
@@ -321,6 +414,38 @@ class DoctorLinkProvider extends ChangeNotifier {
       _setLinkFailure(e);
       return false;
     }
+  }
+
+  StreamSubscription<List<DoctorLink>>? _patientLinksWatch;
+
+  /// FIX-06: keeps the patient's link list live while the Doctor Linking
+  /// screen is open, so a doctor-side revocation (or re-link) shows without
+  /// reopening it. Best effort: if live updates are unavailable, the
+  /// existing load-on-open behaviour remains.
+  void watchPatientLinks() {
+    if (!canLinkDoctors || _patientLinksWatch != null) return;
+    final session = _session;
+    try {
+      _patientLinksWatch = _repository.watchLinksForPatient().listen(
+        (links) {
+          if (session != _session || _isBusy) return;
+          _patientLinks = List.unmodifiable(links);
+          _hasLoadedPatientLinks = true;
+          _notify();
+        },
+        onError: (Object _) {}, // keep the last list; Refresh still works
+      );
+    } catch (_) {
+      _patientLinksWatch = null;
+    }
+  }
+
+  /// Stops [watchPatientLinks] (screen closed, sign-out, new session).
+  void stopWatchingPatientLinks() => _stopWatchingPatientLinks();
+
+  void _stopWatchingPatientLinks() {
+    unawaited(_patientLinksWatch?.cancel());
+    _patientLinksWatch = null;
   }
 
   /// Loads the signed-in patient's links (active and revoked).
@@ -610,6 +735,7 @@ class DoctorLinkProvider extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _session++;
+    _stopWatchingPatientLinks();
     super.dispose();
   }
 }

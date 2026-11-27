@@ -35,8 +35,12 @@ class _DoctorLinkingScreenState extends State<DoctorLinkingScreen> {
       // A reopened screen starts fresh; it never repeats a finished link.
       links.resetLinkFlow();
       links.loadPatientLinks();
+      // FIX-06: live while open (a doctor-side revocation shows at once).
+      _watching = links..watchPatientLinks();
     });
   }
+
+  DoctorLinkProvider? _watching;
 
   Future<void> _retry() async {
     final links = context.read<DoctorLinkProvider>();
@@ -76,6 +80,7 @@ class _DoctorLinkingScreenState extends State<DoctorLinkingScreen> {
 
   @override
   void dispose() {
+    _watching?.stopWatchingPatientLinks();
     _codeController.dispose();
     super.dispose();
   }

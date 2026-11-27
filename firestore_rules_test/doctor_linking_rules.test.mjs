@@ -480,3 +480,42 @@ test('consent identity: mismatched doctor and code rejected on reactivation too'
   assert.equal(await reactivate(PATIENT, PATIENT, DOCTOR, CODE), DENIED);
   assert.equal(await get(as(DOCTOR), 'users/' + PATIENT), DENIED);
 });
+
+test('revocation (FIX-06): only parties revoke; records kept; other patients unaffected; fresh code re-links', async () => {
+  await seedCode(CODE, DOCTOR);
+  await createLink(PATIENT, PATIENT, DOCTOR, CODE);
+  await createLink(PATIENT2, PATIENT2, DOCTOR, CODE);
+  // Patient records (seeded as admin): a medication, a dose, a stock receipt.
+  await write(ADMIN, 'medications/m1', { patientId: PATIENT, name: 'Fictional vitamin', stock: '8' });
+  await write(ADMIN, 'medications/m1/consumptions/m1_20261113_0800', { patientId: PATIENT, doseRecordId: 'm1_20261113_0800' });
+  await write(ADMIN, 'doseRecords/m1_20261113_0800', { patientId: PATIENT, medicationId: 'm1', status: 'taken' });
+  await write(ADMIN, 'medications/m2', { patientId: PATIENT2, name: 'Fictional tablet' });
+  assert.equal(await get(as(DOCTOR), 'medications/m1'), OK, 'linked doctor reads');
+
+  // Another doctor or another patient cannot revoke this link.
+  assert.equal(await revoke(DOCTOR2, PATIENT, DOCTOR), DENIED, 'other doctor');
+  assert.equal(await revoke(PATIENT2, PATIENT, DOCTOR), DENIED, 'other patient');
+  assert.equal(await revoke(DOCTOR, PATIENT, DOCTOR), OK, 'doctor revokes own link');
+
+  // Access is gone; the records themselves are untouched.
+  assert.equal(await get(as(DOCTOR), 'medications/m1'), DENIED, 'medication after revoke');
+  assert.equal(await get(as(DOCTOR), 'doseRecords/m1_20261113_0800'), DENIED, 'dose after revoke');
+  assert.equal(await get(as(DOCTOR), 'medications/m1/consumptions/m1_20261113_0800'), DENIED, 'receipt after revoke');
+  for (const path of ['medications/m1', 'doseRecords/m1_20261113_0800', 'medications/m1/consumptions/m1_20261113_0800']) {
+    assert.equal(await get(ADMIN, path), OK, `${path} still exists`);
+  }
+  const med = await (await fetch(`${BASE}/medications/m1`, { headers: ADMIN })).json();
+  assert.equal(med.fields.stock.stringValue, '8', 'stock unchanged');
+  const dose = await (await fetch(`${BASE}/doseRecords/m1_20261113_0800`, { headers: ADMIN })).json();
+  assert.equal(dose.fields.status.stringValue, 'taken', 'dose unchanged');
+
+  // Another linked patient is unaffected.
+  assert.equal(await get(as(DOCTOR), 'medications/m2'), OK, 'other patient still readable');
+
+  // Re-linking: the old code is refused; a code issued after the revocation
+  // with fresh patient consent restores access.
+  assert.equal(await reactivate(PATIENT, PATIENT, DOCTOR, CODE), DENIED, 'old code');
+  assert.equal(await createCode(DOCTOR, 'FRESHCDE67'), OK, 'new code');
+  assert.equal(await reactivate(PATIENT, PATIENT, DOCTOR, 'FRESHCDE67'), OK, 'fresh consent');
+  assert.equal(await get(as(DOCTOR), 'medications/m1'), OK, 'access restored');
+});

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/adherence_stats.dart';
+import '../models/doctor_link.dart';
+import '../state/doctor_link_provider.dart';
 import '../models/dose_record.dart';
 import '../state/doctor_dashboard_provider.dart';
 import '../theme/app_theme.dart';
@@ -117,7 +119,123 @@ class _Details extends StatelessWidget {
           onPressed: () => backToDoctorDashboard(context),
           child: const Text('Back to dashboard'),
         ),
+        if (data.link case final DoctorLink link) ...[
+          const SizedBox(height: AppSpacing.large),
+          _RevokeLinkButton(link: link, patientName: data.patientName),
+        ],
       ],
+    );
+  }
+}
+
+/// FIX-06: doctor-side "Revoke link" with confirmation. Revokes only this
+/// doctor's active link to this patient (Firestore rules enforce it); no
+/// medication, dose or stock record is touched.
+class _RevokeLinkButton extends StatefulWidget {
+  const _RevokeLinkButton({required this.link, required this.patientName});
+
+  final DoctorLink link;
+  final String patientName;
+
+  @override
+  State<_RevokeLinkButton> createState() => _RevokeLinkButtonState();
+}
+
+class _RevokeLinkButtonState extends State<_RevokeLinkButton> {
+  bool _pending = false;
+
+  Future<bool> _confirm() async {
+    final name = widget.patientName;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        // Whole dialog scrolls on small screens with large text.
+        scrollable: true,
+        title: Text('Revoke link with $name?'),
+        content: Text(
+          'You will lose access to $name\'s medication schedule, dose '
+          'history and adherence.\n\n'
+          'Their medications and dose records are not deleted. $name can '
+          'link with you again later using a new code.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.red),
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Revoke link'),
+          ),
+        ],
+      ),
+    );
+    return ok == true;
+  }
+
+  Future<void> _revoke() async {
+    if (_pending || !await _confirm() || !mounted) return;
+    final links = context.read<DoctorLinkProvider>();
+    final dashboard = context.read<DoctorDashboardProvider>();
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    setState(() => _pending = true);
+    final outcome = await links.revokeLinkAsDoctor(widget.link);
+    if (!mounted) return;
+    setState(() => _pending = false);
+    switch (outcome) {
+      case DoctorRevokeOutcome.revoked:
+      case DoctorRevokeOutcome.alreadyRevoked:
+        // Drop cached records/subscriptions now; late snapshots of this
+        // consent cannot bring them back.
+        dashboard.forgetPatient(widget.link);
+        navigator.popUntil((route) => route.isFirst);
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(
+              outcome == DoctorRevokeOutcome.revoked
+                  ? 'Link with ${widget.patientName} revoked.'
+                  : 'This link was already revoked.',
+            ),
+          ),
+        );
+      case DoctorRevokeOutcome.ignored:
+        break; // busy or session changed: nothing to report here
+      case DoctorRevokeOutcome.network:
+      case DoctorRevokeOutcome.permissionDenied:
+      case DoctorRevokeOutcome.failed:
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(
+              links.linkedPatientsError ??
+                  'Could not revoke the link. Try again.',
+            ),
+            action: SnackBarAction(label: 'Retry', onPressed: _revoke),
+          ),
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton.icon(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: AppColors.red,
+        side: const BorderSide(color: AppColors.red),
+      ),
+      onPressed: _pending ? null : _revoke,
+      icon: _pending
+          ? const SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                semanticsLabel: 'Revoking link',
+              ),
+            )
+          : const Icon(Icons.link_off),
+      label: Text(_pending ? 'Revoking…' : 'Revoke link'),
     );
   }
 }

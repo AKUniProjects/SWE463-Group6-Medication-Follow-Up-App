@@ -24,7 +24,12 @@ class DoctorPatientData {
     required this.monthlyStats,
     required this.isLoading,
     this.errorMessage,
+    this.link,
   });
+
+  /// The active link that authorises this view (FIX-06: the exact link a
+  /// doctor-side revocation acts on).
+  final DoctorLink? link;
 
   final String patientId;
   final String patientName;
@@ -224,10 +229,39 @@ class DoctorDashboardProvider extends ChangeNotifier {
     }
   }
 
+  /// FIX-06: revoked links (patient ID -> the revoked link's consent time).
+  /// A late snapshot that still shows THAT consent as active is ignored, so
+  /// it cannot restore access; a fresh consent (re-linking) is accepted.
+  final Map<String, DateTime?> _revoked = {};
+
+  /// FIX-06: called after a doctor-side revocation SUCCEEDED. Immediately
+  /// cancels the patient's subscriptions and drops their cached records,
+  /// counts and statistics, without waiting for the next links snapshot.
+  void forgetPatient(DoctorLink link) {
+    if (_disposed) return;
+    _revoked[link.patientId] = link.consentedAt;
+    _patients.remove(link.patientId)?.cancel();
+    _notify();
+  }
+
   void _updatePatients(List<DoctorLink> links, int generation) {
+    // A snapshot that no longer lists the revoked consent as active has
+    // caught up: stop guarding it.
+    _revoked.removeWhere(
+      (patientId, consentedAt) => !links.any(
+        (l) =>
+            l.patientId == patientId &&
+            l.isActive &&
+            l.consentedAt == consentedAt,
+      ),
+    );
     final activeLinks = {
       for (final link in links)
-        if (link.isActive && link.doctorId == _doctorId) link.patientId: link,
+        if (link.isActive &&
+            link.doctorId == _doctorId &&
+            !(_revoked.containsKey(link.patientId) &&
+                _revoked[link.patientId] == link.consentedAt))
+          link.patientId: link,
     };
 
     // Remove subscriptions and cached records immediately on revocation.
@@ -338,6 +372,7 @@ class DoctorDashboardProvider extends ChangeNotifier {
       ),
       isLoading: watch.isLoading,
       errorMessage: watch.errorMessage,
+      link: watch.link,
     );
   }
 
@@ -426,6 +461,7 @@ class DoctorDashboardProvider extends ChangeNotifier {
     }
 
     _patients.clear();
+    _revoked.clear();
   }
 
   bool _isCurrent(int generation) {

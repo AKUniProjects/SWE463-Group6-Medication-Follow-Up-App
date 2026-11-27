@@ -31,6 +31,12 @@ abstract class DoctorLinkStore {
     String uid,
   );
 
+  /// FIX-06: live version of [linksWhere] (same rule-scoped query).
+  Stream<List<MapEntry<String, Map<String, dynamic>>>> watchLinksWhere(
+    String field,
+    String uid,
+  );
+
   /// Full replace (create or reactivate).
   Future<void> setLink(
     String linkId,
@@ -142,6 +148,15 @@ class FirestoreDoctorLinkStore implements DoctorLinkStore {
     assert(field == 'patientId' || field == 'doctorId');
     return _guard(
         () async => _entries(await _links.where(field, isEqualTo: uid).get()));
+  }
+
+  @override
+  Stream<List<MapEntry<String, Map<String, dynamic>>>> watchLinksWhere(
+    String field,
+    String uid,
+  ) {
+    assert(field == 'patientId' || field == 'doctorId');
+    return _links.where(field, isEqualTo: uid).snapshots().map(_entries);
   }
 
   @override
@@ -396,6 +411,18 @@ class FirebaseDoctorLinkRepository implements DoctorLinkRepository {
       _run(() async => _links('patientId', _requireUid(), activeOnly));
 
   // ------------------------------------------------------------ shared
+
+  /// FIX-06: the signed-in patient's links (active and revoked), live, so
+  /// an open Doctor Linking screen shows a doctor-side revocation at once.
+  @override
+  Stream<List<DoctorLink>> watchLinksForPatient() {
+    final uid = _requireUid();
+    return _store
+        .watchLinksWhere('patientId', uid)
+        .map((entries) => [
+              for (final e in entries) DoctorLink.fromMap(e.key, e.value),
+            ]);
+  }
 
   @override
   Future<void> revokeLink(DoctorLink link) => _run(() async {
