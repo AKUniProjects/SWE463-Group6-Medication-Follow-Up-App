@@ -1,0 +1,83 @@
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-medfollow", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
++  firestore: Firestore Emulator was started in standard edition.
++  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node --test --test-concurrency=1 firestore_rules_test/doctor_linking_rules.test.mjs firestore_rules_test/dose_rules.test.mjs firestore_rules_test/medication_rules.test.mjs firestore_rules_test/users_rules.test.mjs
+✔ codes: doctor creates own code with server time (1958.9022ms)
+✔ codes: invalid creations are denied (226.2265ms)
+✔ codes: single lookup allowed, enumeration denied (240.4345ms)
+✔ codes: owner may only deactivate; others denied (118.8903ms)
+✔ links: patient creates link with valid code and fresh consent (68.8693ms)
+✔ links: multiple doctors per patient via separate documents (87.516ms)
+✔ links: invalid, deactivated, expired, or mismatched codes are rejected (110.7606ms)
+✔ links: unauthorized or malformed creations are denied (157.9638ms)
+✔ links: duplicate active link is rejected (63.9141ms)
+✔ links: only parties can read; queries must be scoped (103.9232ms)
+✔ profiles: linked doctor reads but cannot modify; others denied (99.0855ms)
+✔ revocation: doctor revokes, loses access, cannot reactivate (109.5535ms)
+✔ revocation: patient revokes and later reactivates with fresh consent (97.7146ms)
+✔ revocation: identities immutable, invalid transitions and deletes denied (90.051ms)
+✔ unrelated collections remain denied (62.0681ms)
+✔ review: codes cannot be overwritten, reassigned, or re-dated (63.3971ms)
+✔ review: reactivation requires a usable code (111.1616ms)
+✔ review: dashboard and patient query contract (131.1892ms)
+✔ doctor-revoked: old code rejected, new post-revocation code accepted (105.5351ms)
+✔ doctor-revoked: new but inactive, or expired, codes are rejected (92.8108ms)
+✔ patient-revoked: same valid code may reactivate (74.6228ms)
+✔ consent identity: deleted and reassigned code cannot authorize previewed doctor (79.668ms)
+✔ consent identity: mismatched doctor and code rejected on reactivation too (87.4395ms)
+✔ revocation (FIX-06): only parties revoke; records kept; other patients unaffected; fresh code re-links (193.5974ms)
+✔ doses: patient confirms own dose; transaction may read an absent dose (154.7969ms)
+✔ doses: cannot write for another patient or their medication (84.961ms)
+✔ doses: ID must match the medication and format (47.8056ms)
+✔ doses: validates status, times and fields (76.6677ms)
+✔ doses: overdue may become taken; taken and missed are final (119.3536ms)
+✔ doses: update may only change status and confirmedAt (54.8304ms)
+✔ doses: queries need patient scope; linked doctors read only (110.2174ms)
+✔ doses: missed-dose backfill writes (FIX-03) (124.8707ms)
+✔ doses: scheduledTime must match the slot in the ID (FIX-07 S1) (166.3189ms)
+✔ doses: never before the medication was created (FIX-07 S1) (74.3606ms)
+✔ doses: doseUnit length is bounded (FIX-07 S3) (45.3088ms)
+✔ doctors: an ACTIVELY linked doctor still cannot write patient data (FIX-05) (133.7606ms)
+✔ medications: own CRUD, revision conflict, soft delete and retained history (173.4686ms)
+✔ medications: anonymous, other patient and doctor writes are denied (117.4192ms)
+✔ medications: queries require patient scope and linked doctors are read-only (132.3092ms)
+✔ medications: validates all fields and all daily time positions on the server (246.627ms)
+✔ medications: createdAt is required on create and immutable (FIX-02) (121.5901ms)
+✔ medications: legacy documents without createdAt stay editable (FIX-02) (78.0744ms)
+✔ medications: scheduleChangedAt only moves with scheduledTimes (FIX-03) (138.5412ms)
+✔ medications: an older document gains scheduleChangedAt only with new times (FIX-03) (57.5638ms)
+✔ consumption: atomic receipt/deduction, immutable receipt and restart read (105.1837ms)
+✔ consumption: no standalone/fake receipt, wrong delta, overdraft or cross-patient deduction (96.4859ms)
+✔ timeAddedAt: created empty; a new time carries exactly scheduleChangedAt (FIX-08) (58.9763ms)
+✔ timeAddedAt: backdated, missing, extra or malformed entries are denied (FIX-08) (128.7636ms)
+✔ timeAddedAt: kept entries never change; removed times drop theirs (FIX-08) (132.589ms)
+✔ timeAddedAt: older documents and stock receipts keep working (FIX-08) (88.949ms)
+✔ timeAddedAt: valid edits at the maximum of 24 daily times (FIX-08) (95.3873ms)
+✔ 1. own profile creation with valid data is allowed (68.4172ms)
+✔ 2. own profile read is allowed (16.5121ms)
+✔ 3. unauthenticated access is denied (22.2759ms)
+✔ 4. reading another user's profile is denied (even as doctor) (27.447ms)
+✔ 5. creating another user's profile is denied (10.2718ms)
+✔ 6. invalid roles are rejected (22.199ms)
+✔ 7. creating with linked doctor IDs is rejected (9.3856ms)
+✔ 8. client-side role change is rejected (14.4559ms)
+✔ 9. client-side doctor-link modification is rejected (13.3056ms)
+✔ 10. unrelated collections remain protected (21.1249ms)
+✔ extra: invalid shapes are rejected, name-only update allowed (31.1699ms)
+ℹ tests 62
+ℹ suites 0
+ℹ pass 62
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8147.1625
++  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+!  Firestore Emulator has exited upon receiving signal: SIGINT
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+Exit code: 0

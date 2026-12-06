@@ -15,6 +15,8 @@ MedFollow is a Flutter application for patients managing daily medications and d
 | 3 | Ali Kamal Aloryd | 202322750 | Authentication, doctor linking, Firebase security, and role navigation |
 | 4 | Abdulaziz Alwarthan | 202160310 | Doctor dashboard, linked-patient records, and adherence calculations |
 
+Contribution evidence for each member, including the later Phase 4 work, is recorded in [Contribution record](docs/CONTRIBUTIONS.md).
+
 ## Implemented features
 
 | Essential feature | Status | Working prototype scope |
@@ -29,6 +31,23 @@ MedFollow is a Flutter application for patients managing daily medications and d
 | 8. Medication Refill Reminder | **IMPLEMENTED** | Stock tracking, low-stock warnings, supply updates, and Android refill reminders |
 
 Optional enhancements from the Phase 2 plan (A: doctor follow-up notes; B: appointment reminders) were **not implemented**; they were deferred to protect the eight essential features.
+
+## Application screenshots
+
+Original Pixel 5 API 33 captures with fictional local-emulator records. These are the existing Phase 4 evidence captures; captions and additional states are in the [evidence index](docs/phase4-evidence/README.md).
+
+<table>
+<tr>
+<td><strong>Patient Insights</strong><br><img src="docs/phase4-evidence/fix07_android_patient_insights.png" width="230" alt="Weekly patient Insights"></td>
+<td><strong>Doctor dashboard</strong><br><img src="docs/phase4-evidence/fix07_android_doctor_dashboard.png" width="230" alt="Linked patient dashboard"></td>
+<td><strong>Read-only patient details</strong><br><img src="docs/phase4-evidence/fix07_android_doctor_patient_details.png" width="230" alt="Patient details and medication schedule"></td>
+</tr>
+<tr>
+<td><strong>Dose confirmed</strong><br><img src="docs/phase4-evidence/fix07_android_dose_confirmed.png" width="230" alt="Dose confirmation success"></td>
+<td><strong>Follow-up reminder</strong><br><img src="docs/phase4-evidence/fix07_android_followup_delivered.png" width="230" alt="Android follow-up notification"></td>
+<td><strong>Refill reminder</strong><br><img src="docs/phase4-evidence/fix07_android_refill_delivered.png" width="230" alt="Android low-stock reminder"></td>
+</tr>
+</table>
 
 ## Technology and project structure
 
@@ -112,6 +131,12 @@ This APK talks only to the cloud project and cannot use the emulators. It keeps 
 3. As the patient, open **Medications**, add a medication and schedule, and confirm a dose from **Today**. Check the **History** tab and updated stock/refill indicators.
 4. Return to the doctor session. On the **Dashboard**, verify the linked patient and their adherence summary; open **Patient Details**.
 
+5. Open patient **Insights**, switch Weekly/Monthly, and compare the weekly result with the doctor summary. Open the doctor's Week/Month history and use Back to return.
+6. Demonstrate the Android medication, follow-up and refill reminders; then show notification permission denial/restoration and in-app fallback.
+7. Show one invalid form input, an offline/save-error state, and a supply update. Revoke the doctor link and verify patient records disappear from the doctor routes.
+
+The [manual verification record](docs/PHASE4_MANUAL_TESTS.md) distinguishes existing team observations from the final-version replay checklist.
+
 Do not enter real patient information or use production credentials.
 
 ## Testing and evidence
@@ -144,7 +169,11 @@ try {
 }
 ```
 
-The Phase 3 integration logs report **330 passing Flutter tests**, **47 passing Firestore-rule tests**, and **no analyzer issues**. Phase 4 verification recorded **468 passing Flutter tests**, **62 passing Firestore-rule tests**, and **no analyzer issues**. [Phase 3 integration logs](docs/integration-evidence/) · [Phase 4 evidence](docs/phase4-evidence/) · [Phase 4 runtime results](docs/PHASE4_LIMITATIONS.md)
+The Phase 3 integration logs report **330 passing Flutter tests**, **47 passing Firestore-rule tests**, and **no analyzer issues**. The team's Phase 4 verification notes record **468 passing Flutter tests**, **62 passing Firestore-rule tests**, and **no analyzer issues**. These later counts are recorded in the Phase 4 notes; the saved Phase 3 logs retain their original 330/47 counts. [Phase 3 integration logs](docs/integration-evidence/) · [Phase 4 evidence](docs/phase4-evidence/) · [Phase 4 runtime results](docs/PHASE4_LIMITATIONS.md)
+
+### Current verification evidence
+
+On 6 December 2026, the reviewed source passed a fresh analysis run with no issues, **468 Flutter tests**, and **62 Firestore-rule tests**. The rule tests used an isolated local emulator and disposable namespace. [Saved results and environment](docs/phase4-evidence/final-verification/README.md). Historical Phase 3 logs remain unchanged.
 
 ## Phase 4 changes
 
@@ -168,6 +197,8 @@ Detailed decisions and remaining limitations are recorded in the Phase 4 limitat
 - The Firestore rules were tested **locally** only and have not been deployed to the cloud project. Doctors are self-registered for this coursework prototype, not professionally verified.
 - A patient can still write inaccurate records about their **own** doses (for example a false "missed"); the rules ensure records match their ID's day and time and are never earlier than the medication, but cannot verify what actually happened.
 
+Final checks should cover these additional boundaries: follow-up alarms are pre-scheduled for today and tomorrow; stock-deduction retry state is held in memory if confirmation succeeds before a transient stock-update failure. If that session ends before recovery, a supply correction may be needed. See the [final verification checklist](docs/PHASE4_MANUAL_TESTS.md#final-version-replay).
+
 ## Main packages
 
 | Package(s) | Purpose | License |
@@ -187,6 +218,9 @@ Package license files remain the authoritative source for exact license terms.
 - [Phase 3 integration and test evidence](docs/PHASE3_INTEGRATION.md)
 - [Doses and reminders handoff](docs/PERSON1_HANDOFF.md) · [Medication and refills handoff](docs/PERSON2_HANDOFF.md)
 - [Phase 3 report screenshots](docs/phase3-screenshots/)
+- [Phase 4 screenshots and provenance](docs/phase4-evidence/README.md)
+- [Contribution evidence](docs/CONTRIBUTIONS.md)
+- [Manual verification and final-version replay](docs/PHASE4_MANUAL_TESTS.md)
 
 ## AI-use disclosure
 

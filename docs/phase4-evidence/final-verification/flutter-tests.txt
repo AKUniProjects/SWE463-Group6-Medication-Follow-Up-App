@@ -1,0 +1,471 @@
+00:00 +0: loading C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_error_messages_test.dart
+00:00 +0: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_error_messages_test.dart: credentials, network, service and profile failures differ
+00:00 +1: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_error_messages_test.dart: messages never contain raw exception text
+00:00 +2: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: AuthProvider registration race: early auth event does not mark failure
+00:00 +3: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: AuthProvider failed sign-up rolls back to signed out with safe message
+00:00 +4: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: AuthProvider sign-in error keeps user signed out
+00:00 +5: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: AuthProvider stale profile load does not overwrite newer state
+00:00 +6: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: AuthProvider profile load error becomes error state
+00:00 +7: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +8: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +9: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +10: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +11: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +12: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +13: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +14: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +15: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +16: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +17: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +18: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +19: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +20: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +21: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +22: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +23: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +24: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +25: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +26: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +27: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +28: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +29: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +30: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +31: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +32: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +33: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +34: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +35: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +36: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:00 +37: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +38: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +39: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +40: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +41: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +42: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +43: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +44: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +45: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +46: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +47: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +48: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +49: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +50: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +51: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +52: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +53: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +54: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +55: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +56: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +57: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +58: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +59: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +60: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +61: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +62: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +63: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +64: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +65: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +66: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +67: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +68: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +69: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +70: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +71: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +72: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +73: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +74: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +75: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +76: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +77: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +78: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +79: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +80: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +81: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:01 +82: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:02 +83: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:02 +84: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:02 +85: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:02 +86: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:02 +87: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/auth_flow_test.dart: Routing sign-out failure is visible and retry works, recovery=false
+00:02 +88: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +89: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +90: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +91: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +92: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +93: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +94: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +95: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +96: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +97: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +98: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +99: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +100: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +101: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +102: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +103: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +104: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:02 +105: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:03 +106: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:03 +107: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: changed code identity clears preview and requires new consent
+00:03 +108: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_patient_records_test.dart: dashboard opens the selected patient's live details
+00:03 +109: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_patient_records_test.dart: dashboard opens the selected patient's live details
+00:03 +110: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_patient_records_test.dart: dashboard opens the selected patient's live details
+00:03 +111: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_patient_records_test.dart: dashboard opens the selected patient's live details
+00:03 +112: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_patient_records_test.dart: dashboard opens the selected patient's live details
+00:03 +113: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_patient_records_test.dart: dashboard opens the selected patient's live details
+00:03 +114: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_patient_records_test.dart: dashboard opens the selected patient's live details
+00:03 +115: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_patient_records_test.dart: dashboard opens the selected patient's live details
+00:03 +116: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_patient_records_test.dart: dashboard opens the selected patient's live details
+00:03 +117: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: dialog names the patient and explains; Cancel changes nothing
+00:03 +118: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: dialog names the patient and explains; Cancel changes nothing
+00:03 +119: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: dialog names the patient and explains; Cancel changes nothing
+00:03 +120: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: dialog names the patient and explains; Cancel changes nothing
+00:03 +121: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: dialog names the patient and explains; Cancel changes nothing
+00:03 +122: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: dialog names the patient and explains; Cancel changes nothing
+00:03 +123: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: dialog names the patient and explains; Cancel changes nothing
+00:04 +124: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: dialog names the patient and explains; Cancel changes nothing
+00:04 +125: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: dialog names the patient and explains; Cancel changes nothing
+00:04 +126: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: dialog names the patient and explains; Cancel changes nothing
+00:04 +127: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: dialog names the patient and explains; Cancel changes nothing
+00:04 +128: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: dialog names the patient and explains; Cancel changes nothing
+00:04 +129: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: Taken -> 04b -> Today shows the saved dose (P1-T01, T16)
+00:04 +130: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: Taken -> 04b -> Today shows the saved dose (P1-T01, T16)
+00:04 +131: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: Taken -> 04b -> Today shows the saved dose (P1-T01, T16)
+00:04 +132: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: Taken -> 04b -> Today shows the saved dose (P1-T01, T16)
+00:04 +133: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: Taken -> 04b -> Today shows the saved dose (P1-T01, T16)
+00:04 +134: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: Taken -> 04b -> Today shows the saved dose (P1-T01, T16)
+00:04 +135: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: Taken -> 04b -> Today shows the saved dose (P1-T01, T16)
+00:05 +136: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: Taken -> 04b -> Today shows the saved dose (P1-T01, T16)
+00:05 +137: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: Taken -> 04b -> Today shows the saved dose (P1-T01, T16)
+00:05 +138: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +139: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +140: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +141: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +142: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +143: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +144: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +145: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +146: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +147: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +148: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +149: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +150: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +151: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +152: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +153: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +154: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +155: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +156: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +157: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_screen_test.dart: Week groups by day; Month lists the period (P1-T04)
+00:05 +158: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: late snapshot of the revoked consent cannot restore access; a fresh consent can
+00:05 +159: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: late snapshot of the revoked consent cannot restore access; a fresh consent can
+00:05 +160: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +161: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +162: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +163: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +164: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +165: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +166: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +167: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +168: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +169: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +170: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +171: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +172: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +173: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +174: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +175: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +176: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +177: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +178: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +179: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_history_widgets_test.dart: doctor Week: scheduled and confirmation time
+00:05 +180: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:05 +181: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:05 +182: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:05 +183: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +184: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +185: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +186: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +187: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +188: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +189: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +190: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +191: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +192: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +193: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +194: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +195: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +196: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +197: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +198: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +199: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +200: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/dose_confirmation_flow_test.dart: a failed save shows an error with Retry (P1-T03)
+00:06 +201: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: Not now and Back return without linking
+00:06 +202: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +203: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +204: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +205: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +206: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +207: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +208: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +209: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +210: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +211: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +212: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +213: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +214: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +215: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: "already revoked" only after the status is confirmed
+00:06 +216: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_patient_records_test.dart: loading never shows zeros or false empty states; errors show Retry, which recovers
+00:06 +217: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +218: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +219: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +220: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +221: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +222: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +223: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +224: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +225: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +226: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +227: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +228: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +229: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +230: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +231: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +232: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +233: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +234: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_linking_screen_test.dart: success screen shows the persisted doctor and continues
+00:06 +235: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_revoke_link_test.dart: sign-out while pending: nothing applied to the new session
+00:07 +236: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_patient_records_test.dart: empty states: no active medications vs no doses today
+00:07 +237: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/doctor_patient_records_test.dart: empty states: no active medications vs no doses today
+00:07 +238: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/environment_test.dart: FIX-07 EnvironmentBanner emulator builds always show the emulator strip
+00:07 +239: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/environment_test.dart: FIX-07 EnvironmentBanner emulator builds always show the emulator strip
+00:07 +240: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/environment_test.dart: FIX-07 EnvironmentBanner emulator builds always show the emulator strip
+00:07 +241: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/environment_test.dart: FIX-07 EnvironmentBanner emulator builds always show the emulator strip
+00:07 +242: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/environment_test.dart: FIX-07 EnvironmentBanner emulator builds always show the emulator strip
+00:07 +243: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:07 +244: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:07 +245: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:07 +246: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:07 +247: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:07 +248: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:07 +249: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:07 +250: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +251: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +252: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +253: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +254: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +255: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +256: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +257: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +258: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +259: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +260: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +261: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +262: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:08 +263: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:09 +264: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:09 +265: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:09 +266: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:09 +267: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:09 +268: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:09 +269: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:09 +270: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:09 +271: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:09 +272: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/initial_loading_test.dart: medications first, then doses: no false Overdue or 0 of N
+00:09 +273: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +274: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +275: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +276: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +277: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +278: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +279: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +280: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +281: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +282: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +283: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +284: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +285: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +286: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +287: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +288: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +289: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/login_screen_test.dart: shows Figma content with a single sign-in button
+00:09 +290: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +291: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +292: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +293: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +294: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +295: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +296: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +297: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +298: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +299: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +300: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +301: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +302: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +303: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +304: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +305: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +306: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:09 +307: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +308: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +309: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +310: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +311: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +312: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +313: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +314: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +315: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +316: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +317: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +318: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +319: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +320: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +321: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +322: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +323: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +324: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +325: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +326: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +327: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +328: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +329: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +330: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +331: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +332: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +333: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +334: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +335: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +336: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +337: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +338: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +339: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +340: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +341: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +342: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +343: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +344: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +345: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +346: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +347: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:10 +348: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +349: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +350: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +351: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +352: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +353: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +354: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +355: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +356: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +357: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +358: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +359: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +360: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +361: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +362: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +363: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +364: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +365: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +366: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +367: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +368: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +369: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +370: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_navigation_test.dart: Today editor returns to Medications without saving a cancelled draft
+00:11 +371: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: empty list has inline Add; invalid form and Cancel write nothing
+00:12 +372: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +373: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +374: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +375: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +376: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +377: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +378: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +379: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +380: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +381: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +382: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +383: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +384: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +385: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +386: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +387: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +388: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +389: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +390: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +391: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +392: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +393: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +394: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:12 +395: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +396: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +397: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +398: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +399: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +400: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +401: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +402: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +403: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +404: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +405: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +406: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +407: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +408: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +409: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +410: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/missed_follow_up_ui_test.dart: follow-ups are scheduled only for doses not late yet
+00:13 +411: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/notifications_ui_test.dart: adding a medication schedules its Android reminder
+00:13 +412: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/notifications_ui_test.dart: adding a medication schedules its Android reminder
+00:13 +413: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/notifications_ui_test.dart: adding a medication schedules its Android reminder
+00:13 +414: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/notifications_ui_test.dart: adding a medication schedules its Android reminder
+00:13 +415: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/notifications_ui_test.dart: adding a medication schedules its Android reminder
+00:13 +416: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:13 +417: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:13 +418: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:13 +419: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:13 +420: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:13 +421: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:13 +422: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:13 +423: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:13 +424: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:13 +425: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:14 +426: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:14 +427: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:14 +428: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:14 +429: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:14 +430: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:14 +431: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:14 +432: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:14 +433: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:14 +434: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:14 +435: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: add two picker times, reject duplicate, remove a time, save persists
+00:14 +436: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/session_isolation_test.dart: details routes are disposed on session change to null
+00:14 +437: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/session_isolation_test.dart: details routes are disposed on session change to null
+00:15 +438: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/session_isolation_test.dart: details routes are disposed on session change to null
+00:15 +439: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/session_isolation_test.dart: details routes are disposed on session change to null
+00:15 +440: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/session_isolation_test.dart: details routes are disposed on session change to null
+00:15 +441: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/session_isolation_test.dart: details routes are disposed on session change to null
+00:15 +442: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/session_isolation_test.dart: details routes are disposed on session change to null
+00:15 +443: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: edit cancel/save, refill cancel/zero, delete Keep/Confirm use one record
+00:16 +444: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: edit cancel/save, refill cancel/zero, delete Keep/Confirm use one record
+00:16 +445: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: edit cancel/save, refill cancel/zero, delete Keep/Confirm use one record
+00:16 +446: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: edit cancel/save, refill cancel/zero, delete Keep/Confirm use one record
+00:16 +447: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: edit cancel/save, refill cancel/zero, delete Keep/Confirm use one record
+00:16 +448: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: edit cancel/save, refill cancel/zero, delete Keep/Confirm use one record
+00:16 +449: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: edit cancel/save, refill cancel/zero, delete Keep/Confirm use one record
+00:16 +450: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: edit cancel/save, refill cancel/zero, delete Keep/Confirm use one record
+00:16 +451: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/notifications_ui_test.dart: denied permission: explained, and tracking still works
+00:16 +452: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/sign_up_screen_test.dart: doctor selection submits doctor role and blocks repeats
+00:17 +453: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/sign_up_screen_test.dart: doctor selection submits doctor role and blocks repeats
+00:17 +454: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: failed and pending save preserves draft and blocks duplicate taps
+00:17 +455: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: failed and pending save preserves draft and blocks duplicate taps
+00:17 +456: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: failed and pending save preserves draft and blocks duplicate taps
+00:17 +457: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: failed and pending save preserves draft and blocks duplicate taps
+00:17 +458: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/medication_screens_test.dart: failed and pending save preserves draft and blocks duplicate taps
+00:17 +459: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/sign_up_screen_test.dart: Back to login returns to login without stale error
+00:17 +460: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/sign_up_screen_test.dart: Back to login returns to login without stale error
+00:18 +461: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/sign_up_screen_test.dart: Back to login returns to login without stale error
+00:18 +462: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/sign_up_screen_test.dart: Back to login returns to login without stale error
+00:18 +463: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/sign_up_screen_test.dart: Back to login returns to login without stale error
+00:18 +464: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/notifications_ui_test.dart: a refill notification opens the connected supply tracker
+00:18 +465: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/session_isolation_test.dart: details back returns to the same authenticated dashboard
+00:18 +466: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/session_isolation_test.dart: details back returns to the same authenticated dashboard
+00:18 +467: C:/Users/khale/Documents/Codex/2026-11-11/re/outputs/SWE463-Group6-Medication-Follow-Up-App/test/notifications_ui_test.dart: a notification for another patient cannot navigate this session
+00:18 +468: All tests passed!
+Exit code: 0

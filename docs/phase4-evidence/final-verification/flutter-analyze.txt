@@ -1,0 +1,3 @@
+Analyzing SWE463-Group6-Medication-Follow-Up-App...
+No issues found! (ran in 28.0s)
+Exit code: 0
