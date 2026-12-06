@@ -48,9 +48,8 @@ class _AuthScreenState extends State<AuthScreen> {
   Future<void> _createAccount() async {
     final auth = context.read<AuthProvider>();
     auth.clearActionError();
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const SignUpScreen()),
-    );
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const SignUpScreen()));
     // Don't carry a sign-up error back onto the login form.
     if (mounted) auth.clearActionError();
   }
@@ -152,8 +151,8 @@ class _AuthScreenState extends State<AuthScreen> {
                           onPressed: busy ? null : _signIn,
                           style: FilledButton.styleFrom(
                             backgroundColor: AuthColors.primary,
-                            disabledBackgroundColor:
-                                AuthColors.primary.withValues(alpha: 0.6),
+                            disabledBackgroundColor: AuthColors.primary
+                                .withValues(alpha: 0.6),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -216,15 +215,13 @@ class _BrandCard extends StatelessWidget {
                 Text(
                   'MedFollow',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        color: AuthColors.heading,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    color: AuthColors.heading,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 Text(
                   'Stay on track, every day',
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
+                  style: Theme.of(context).textTheme.bodySmall
                       ?.copyWith(color: AuthColors.muted),
                 ),
               ],

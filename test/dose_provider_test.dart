@@ -101,7 +101,11 @@ void main() {
   });
 
   test('no medications shows 0 of 0 without dividing by zero', () async {
-    provider.updateSession(patientId: 'patient-1', medicationsLoaded: true, medications: const []);
+    provider.updateSession(
+      patientId: 'patient-1',
+      medicationsLoaded: true,
+      medications: const [],
+    );
     await pumpEventQueue();
     expect(provider.progress.total, 0);
     expect(provider.progress.fraction, 0);

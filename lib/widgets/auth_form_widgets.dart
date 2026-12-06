@@ -166,11 +166,7 @@ class AuthErrorBanner extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(
-              Icons.info_outline,
-              size: 18,
-              color: AuthColors.primary,
-            ),
+            const Icon(Icons.info_outline, size: 18, color: AuthColors.primary),
             const SizedBox(width: 8),
             Expanded(
               child: Text(

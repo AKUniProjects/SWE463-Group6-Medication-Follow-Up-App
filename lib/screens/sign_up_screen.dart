@@ -99,8 +99,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             ),
                           ),
                           _BackSquare(
-                            onPressed:
-                                busy ? null : () => Navigator.of(context).pop(),
+                            onPressed: busy
+                                ? null
+                                : () => Navigator.of(context).pop(),
                           ),
                         ],
                       ),
@@ -170,26 +171,27 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           textInputAction: TextInputAction.done,
                           autofillHints: const [AutofillHints.newPassword],
                           onFieldSubmitted: (_) => busy ? null : _submit(),
-                          decoration: authFieldDecoration(
-                            label: 'Password',
-                            icon: Icons.lock_outline,
-                          ).copyWith(
-                            prefixIcon: IconButton(
-                              tooltip: _obscurePassword
-                                  ? 'Show password'
-                                  : 'Hide password',
-                              onPressed: () => setState(
-                                () => _obscurePassword = !_obscurePassword,
+                          decoration:
+                              authFieldDecoration(
+                                label: 'Password',
+                                icon: Icons.lock_outline,
+                              ).copyWith(
+                                prefixIcon: IconButton(
+                                  tooltip: _obscurePassword
+                                      ? 'Show password'
+                                      : 'Hide password',
+                                  onPressed: () => setState(
+                                    () => _obscurePassword = !_obscurePassword,
+                                  ),
+                                  icon: Icon(
+                                    _obscurePassword
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                    color: AuthColors.muted,
+                                    size: 20,
+                                  ),
+                                ),
                               ),
-                              icon: Icon(
-                                _obscurePassword
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
-                                color: AuthColors.muted,
-                                size: 20,
-                              ),
-                            ),
-                          ),
                           onChanged: (_) => _clearAuthError(),
                           validator: validateAuthPassword,
                         ),
@@ -205,8 +207,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           onPressed: busy ? null : _submit,
                           style: FilledButton.styleFrom(
                             backgroundColor: AuthColors.primary,
-                            disabledBackgroundColor:
-                                AuthColors.primary.withValues(alpha: 0.6),
+                            disabledBackgroundColor: AuthColors.primary
+                                .withValues(alpha: 0.6),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -228,8 +230,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       const SizedBox(height: 12),
                       AuthTonalButton(
-                        onPressed:
-                            busy ? null : () => Navigator.of(context).pop(),
+                        onPressed: busy
+                            ? null
+                            : () => Navigator.of(context).pop(),
                         label: 'Back to login',
                       ),
                     ],

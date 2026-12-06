@@ -35,8 +35,9 @@ void main() {
     await tester.enterText(field('Password'), 'secret1');
   }
 
-  testWidgets('shows Figma content with a single sign-in button',
-      (tester) async {
+  testWidgets('shows Figma content with a single sign-in button', (
+    tester,
+  ) async {
     await pumpLogin(tester);
 
     expect(find.text('Welcome back'), findsOneWidget);
@@ -67,11 +68,8 @@ void main() {
     await pumpLogin(tester);
 
     TextField passwordField() => tester.widget<TextField>(
-          find.descendant(
-            of: field('Password'),
-            matching: find.byType(TextField),
-          ),
-        );
+      find.descendant(of: field('Password'), matching: find.byType(TextField)),
+    );
 
     expect(passwordField().obscureText, isTrue);
     await tester.tap(find.text('Show password'));
@@ -80,8 +78,9 @@ void main() {
     expect(find.text('Hide password'), findsOneWidget);
   });
 
-  testWidgets('submits through provider and disables button while busy',
-      (tester) async {
+  testWidgets('submits through provider and disables button while busy', (
+    tester,
+  ) async {
     await pumpLogin(tester);
     await fillValid(tester);
 

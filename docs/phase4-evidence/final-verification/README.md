@@ -3,6 +3,7 @@
 | Check | Result | Evidence |
 |---|---|---|
 | Dependency resolution | Passed with the project lockfile | flutter pub get --offline |
+| Dart formatting | Passed: 117 files checked, no additional formatting changes | [Formatting output](dart-format-check.txt) |
 | Static analysis | Passed: no issues | [Analyzer output](flutter-analyze.txt) |
 | Flutter tests | Passed: 468 | [Flutter test output](flutter-tests.txt) |
 | Firestore rules | Passed: 62 | [Rule-test output](firestore-rules-tests.txt) |

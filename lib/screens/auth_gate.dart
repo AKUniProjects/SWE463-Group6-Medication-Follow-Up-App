@@ -32,7 +32,8 @@ class AuthGate extends StatelessWidget {
       case AuthStatus.missingProfile:
         return const _RecoveryView(
           title: 'Profile not found',
-          message: 'Your account has no user profile. Try again, or sign out '
+          message:
+              'Your account has no user profile. Try again, or sign out '
               'and contact support if this continues.',
         );
       case AuthStatus.error:
@@ -49,9 +50,7 @@ class _LoadingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: CircularProgressIndicator()),
-    );
+    return const Scaffold(body: Center(child: CircularProgressIndicator()));
   }
 }
 

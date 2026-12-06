@@ -52,7 +52,7 @@ enum PatientLinkStatus {
 /// generation and expiry logic stay in the repository/model.
 class DoctorLinkProvider extends ChangeNotifier {
   DoctorLinkProvider(this._repository, {DateTime Function()? now})
-      : _now = now ?? DateTime.now;
+    : _now = now ?? DateTime.now;
 
   final DoctorLinkRepository _repository;
   final DateTime Function() _now;
@@ -141,8 +141,9 @@ class DoctorLinkProvider extends ChangeNotifier {
 
   Future<bool> _loadLinkedPatients() async {
     if (!canManageCodes) {
-      _linkedPatientsError =
-          const DoctorLinkException(DoctorLinkErrorCode.notDoctor).message;
+      _linkedPatientsError = const DoctorLinkException(
+        DoctorLinkErrorCode.notDoctor,
+      ).message;
       _notify();
       return false;
     }
@@ -315,9 +316,9 @@ class DoctorLinkProvider extends ChangeNotifier {
   /// Format-only validation for form fields; null when well-formed.
   static String? validateCodeInput(String raw) =>
       isValidDoctorCode(normalizeDoctorCode(raw))
-          ? null
-          : const DoctorLinkException(DoctorLinkErrorCode.invalidCodeFormat)
-              .message;
+      ? null
+      : const DoctorLinkException(DoctorLinkErrorCode.invalidCodeFormat)
+            .message;
 
   /// Records the typed code; a different code clears the old preview.
   void setCodeInput(String raw) {
@@ -536,8 +537,7 @@ class DoctorLinkProvider extends ChangeNotifier {
       DoctorLinkErrorCode.codeNotFound ||
       DoctorLinkErrorCode.codeInactive ||
       DoctorLinkErrorCode.codeExpired ||
-      DoctorLinkErrorCode.ownCode =>
-        PatientLinkStatus.invalidCode,
+      DoctorLinkErrorCode.ownCode => PatientLinkStatus.invalidCode,
       DoctorLinkErrorCode.consentRequired => PatientLinkStatus.consentRequired,
       DoctorLinkErrorCode.alreadyLinked => PatientLinkStatus.alreadyLinked,
       DoctorLinkErrorCode.newCodeRequired => PatientLinkStatus.newCodeRequired,
@@ -606,9 +606,9 @@ class DoctorLinkProvider extends ChangeNotifier {
   /// Issues a new code, then re-reads codes to obtain the server
   /// `createdAt` (and therefore the expiry date).
   Future<bool> createCode() => _action((session) async {
-        await _repository.createCode();
-        return _refresh(session);
-      });
+    await _repository.createCode();
+    return _refresh(session);
+  });
 
   /// Replaces the current code. Verifies afterwards that the old code is no
   /// longer active and reports a partial failure if it still is.
@@ -631,12 +631,14 @@ class DoctorLinkProvider extends ChangeNotifier {
         (c) => c.code != old.code && c.isUsableAt(_now()),
       );
       if (oldStillActive && hasNewCode) {
-        _errorMessage = 'A new code was created, but the old code is still '
+        _errorMessage =
+            'A new code was created, but the old code is still '
             'active. Deactivate it to stop new links.';
         return false;
       }
       if (failure != null || oldStillActive || !hasNewCode) {
-        _errorMessage = failure?.message ??
+        _errorMessage =
+            failure?.message ??
             const DoctorLinkException(DoctorLinkErrorCode.unknown).message;
         return false;
       }
@@ -646,22 +648,23 @@ class DoctorLinkProvider extends ChangeNotifier {
 
   /// Deactivates [code] (one-way) and verifies it after refreshing.
   Future<bool> deactivateCode(String code) => _action((session) async {
-        DoctorLinkException? failure;
-        try {
-          await _repository.deactivateCode(code);
-        } on DoctorLinkException catch (e) {
-          failure = e;
-        }
-        final refreshed = await _refresh(session);
-        if (session != _session || !refreshed) return false;
-        final stillActive = _codes.any((c) => c.code == code && c.active);
-        if (failure != null || stillActive) {
-          _errorMessage = failure?.message ??
-              const DoctorLinkException(DoctorLinkErrorCode.unknown).message;
-          return false;
-        }
-        return true;
-      });
+    DoctorLinkException? failure;
+    try {
+      await _repository.deactivateCode(code);
+    } on DoctorLinkException catch (e) {
+      failure = e;
+    }
+    final refreshed = await _refresh(session);
+    if (session != _session || !refreshed) return false;
+    final stillActive = _codes.any((c) => c.code == code && c.active);
+    if (failure != null || stillActive) {
+      _errorMessage =
+          failure?.message ??
+          const DoctorLinkException(DoctorLinkErrorCode.unknown).message;
+      return false;
+    }
+    return true;
+  });
 
   void clearError() {
     if (_errorMessage == null) return;
@@ -673,8 +676,8 @@ class DoctorLinkProvider extends ChangeNotifier {
 
   bool _checkAllowed() {
     if (canManageCodes) return true;
-    _errorMessage =
-        const DoctorLinkException(DoctorLinkErrorCode.notDoctor).message;
+    _errorMessage = const DoctorLinkException(DoctorLinkErrorCode.notDoctor)
+        .message;
     _notify();
     return false;
   }
@@ -695,8 +698,8 @@ class DoctorLinkProvider extends ChangeNotifier {
       ok = false;
     } catch (_) {
       if (session == _session) {
-        _errorMessage =
-            const DoctorLinkException(DoctorLinkErrorCode.unknown).message;
+        _errorMessage = const DoctorLinkException(DoctorLinkErrorCode.unknown)
+            .message;
       }
       ok = false;
     }
@@ -720,8 +723,8 @@ class DoctorLinkProvider extends ChangeNotifier {
       return false;
     } catch (_) {
       if (session == _session) {
-        _errorMessage =
-            const DoctorLinkException(DoctorLinkErrorCode.unknown).message;
+        _errorMessage = const DoctorLinkException(DoctorLinkErrorCode.unknown)
+            .message;
       }
       return false;
     }

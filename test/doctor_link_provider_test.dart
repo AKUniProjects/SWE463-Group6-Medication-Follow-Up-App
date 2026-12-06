@@ -7,11 +7,7 @@ import 'package:medication_follow_up_app/state/doctor_link_provider.dart';
 
 final now = DateTime.utc(2026, 11, 10, 12);
 
-DoctorCode code(
-  String id, {
-  bool active = true,
-  DateTime? createdAt,
-}) =>
+DoctorCode code(String id, {bool active = true, DateTime? createdAt}) =>
     DoctorCode(
       code: id,
       doctorId: 'doc',
@@ -108,8 +104,10 @@ void main() {
     expect(await provider.loadCodes(), isTrue);
     expect(provider.codes.length, 2);
     expect(provider.currentCode!.code, 'NEWERCD234');
-    expect(provider.currentCodeExpiresAt,
-        provider.currentCode!.createdAt!.add(doctorCodeValidity));
+    expect(
+      provider.currentCodeExpiresAt,
+      provider.currentCode!.createdAt!.add(doctorCodeValidity),
+    );
   });
 
   test('empty list loads with no current code', () async {
@@ -140,16 +138,19 @@ void main() {
     await provider.loadCodes();
     expect(await provider.replaceCurrentCode(), isTrue);
     expect(provider.currentCode!.code, isNot('OLDCODE234'));
-    expect(provider.codes.firstWhere((c) => c.code == 'OLDCODE234').active,
-        isFalse);
+    expect(
+      provider.codes.firstWhere((c) => c.code == 'OLDCODE234').active,
+      isFalse,
+    );
     expect(provider.errorMessage, isNull);
   });
 
   test('replace reports partial failure when old code stays active', () async {
     repo.stored = [code('OLDCODE234')];
     await provider.loadCodes();
-    repo.failDeactivate =
-        const DoctorLinkException(DoctorLinkErrorCode.network);
+    repo.failDeactivate = const DoctorLinkException(
+      DoctorLinkErrorCode.network,
+    );
     expect(await provider.replaceCurrentCode(), isFalse);
     expect(provider.errorMessage, contains('old code is still active'));
     expect(provider.isBusy, isFalse);
@@ -160,14 +161,16 @@ void main() {
     expect(provider.errorMessage, isNull);
   });
 
-  test('replace does not claim success if repository silently keeps old',
-      () async {
-    repo.stored = [code('OLDCODE234')];
-    await provider.loadCodes();
-    repo.ignoreDeactivate = true;
-    expect(await provider.replaceCurrentCode(), isFalse);
-    expect(provider.errorMessage, contains('still active'));
-  });
+  test(
+    'replace does not claim success if repository silently keeps old',
+    () async {
+      repo.stored = [code('OLDCODE234')];
+      await provider.loadCodes();
+      repo.ignoreDeactivate = true;
+      expect(await provider.replaceCurrentCode(), isFalse);
+      expect(provider.errorMessage, contains('still active'));
+    },
+  );
 
   test('deactivate verifies and reports failures', () async {
     repo.stored = [code('OLDCODE234')];
@@ -197,8 +200,9 @@ void main() {
     expect(await provider.createCode(), isTrue);
     expect(provider.errorMessage, isNull);
 
-    repo.failMyCodes =
-        const DoctorLinkException(DoctorLinkErrorCode.permissionDenied);
+    repo.failMyCodes = const DoctorLinkException(
+      DoctorLinkErrorCode.permissionDenied,
+    );
     expect(await provider.loadCodes(), isFalse);
     expect(provider.codes, isNotEmpty); // previous list kept
     expect(provider.isLoading, isFalse);

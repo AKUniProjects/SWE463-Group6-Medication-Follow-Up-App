@@ -385,7 +385,11 @@ void main() {
                     doseRecordId: doseRecordId,
                   )).status,
         );
-        provider.updateSession(patientId: patientId, medicationsLoaded: true, medications: [created]);
+        provider.updateSession(
+          patientId: patientId,
+          medicationsLoaded: true,
+          medications: [created],
+        );
         await pumpEventQueue();
         expect(slots(provider.todayDoses), ['20:00']);
         final dose = provider.todayDoses.single;

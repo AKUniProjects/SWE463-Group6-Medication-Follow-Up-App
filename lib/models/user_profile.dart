@@ -26,17 +26,12 @@ class UserProfile {
   }
 
   // Convert Firestore data into UserProfile.
-  factory UserProfile.fromMap(
-    String id,
-    Map<String, dynamic> data,
-  ) {
+  factory UserProfile.fromMap(String id, Map<String, dynamic> data) {
     return UserProfile(
       id: id,
       displayName: data['displayName'] as String,
       email: data['email'] as String,
-      role: UserRole.values.byName(
-        data['role'] as String,
-      ),
+      role: UserRole.values.byName(data['role'] as String),
       linkedDoctorIds: List<String>.from(
         data['linkedDoctorIds'] as List<dynamic>? ?? [],
       ),

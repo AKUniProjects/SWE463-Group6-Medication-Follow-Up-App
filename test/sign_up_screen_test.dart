@@ -23,9 +23,7 @@ void main() {
       await repo.close();
     });
 
-    await tester.pumpWidget(
-      appWithProviders(auth),
-    );
+    await tester.pumpWidget(appWithProviders(auth));
     repo.emit(null);
     await tester.pump();
 
@@ -77,7 +75,9 @@ void main() {
     bool obscured() => tester
         .widget<TextField>(
           find.descendant(
-              of: field('Password'), matching: find.byType(TextField)),
+            of: field('Password'),
+            matching: find.byType(TextField),
+          ),
         )
         .obscureText;
 
@@ -87,8 +87,9 @@ void main() {
     expect(obscured(), isFalse);
   });
 
-  testWidgets('doctor selection submits doctor role and blocks repeats',
-      (tester) async {
+  testWidgets('doctor selection submits doctor role and blocks repeats', (
+    tester,
+  ) async {
     await openSignUp(tester);
 
     await tester.tap(find.text('Doctor'));
@@ -132,14 +133,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-        find.text('An account already exists for this email.'), findsOneWidget);
+      find.text('An account already exists for this email.'),
+      findsOneWidget,
+    );
     expect(find.byType(SignUpScreen), findsOneWidget);
     expect(find.text('Alex Morgan'), findsOneWidget);
     expect(find.text('alex@example.com'), findsOneWidget);
   });
 
-  testWidgets('Back to login returns to login without stale error',
-      (tester) async {
+  testWidgets('Back to login returns to login without stale error', (
+    tester,
+  ) async {
     await openSignUp(tester);
     await fillValid(tester);
     await tester.tap(createButton('patient'));

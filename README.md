@@ -173,7 +173,7 @@ The Phase 3 integration logs report **330 passing Flutter tests**, **47 passing 
 
 ### Current verification evidence
 
-On 6 December 2026, the reviewed source passed a fresh analysis run with no issues, **468 Flutter tests**, and **62 Firestore-rule tests**. The rule tests used an isolated local emulator and disposable namespace. [Saved results and environment](docs/phase4-evidence/final-verification/README.md). Historical Phase 3 logs remain unchanged.
+On 6 December 2026, the source passed analysis with no issues, **468 Flutter tests**, and **62 Firestore-rule tests**. Dart formatting was then applied, the formatting check passed for **117 files**, and analysis plus all **468 Flutter tests** passed again. The rule tests used an isolated local emulator and disposable namespace. [Saved results and environment](docs/phase4-evidence/final-verification/README.md). Historical Phase 3 logs remain unchanged.
 
 ## Phase 4 changes
 

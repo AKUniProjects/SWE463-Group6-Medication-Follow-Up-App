@@ -126,8 +126,9 @@ void main() {
 
   test('failures are visible and retry works', () async {
     await provider.lookupDoctor(validCode);
-    repo.failNext =
-        const DoctorLinkException(DoctorLinkErrorCode.permissionDenied);
+    repo.failNext = const DoctorLinkException(
+      DoctorLinkErrorCode.permissionDenied,
+    );
     expect(await provider.linkToPreviewedDoctor(consentGiven: true), isFalse);
     expect(provider.linkStatus, PatientLinkStatus.error);
     expect(provider.linkMessage, contains('permission'));

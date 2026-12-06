@@ -29,9 +29,7 @@ void main() {
     // complete during pump().
     auth.dispose();
     auth = AuthProvider(repo)..start();
-    await tester.pumpWidget(
-      appWithProviders(auth),
-    );
+    await tester.pumpWidget(appWithProviders(auth));
   }
 
   group('AuthProvider', () {
@@ -69,19 +67,23 @@ void main() {
       repo.emit('patient-1');
       repo.emit(null); // repository deleted the half-created user
       repo.pendingAction!.completeError(
-          const AuthException(AuthErrorCode.profileCreationFailed));
+        const AuthException(AuthErrorCode.profileCreationFailed),
+      );
 
       expect(await result, isFalse);
       expect(auth.status, AuthStatus.signedOut);
-      expect(auth.actionErrorMessage,
-          const AuthException(AuthErrorCode.profileCreationFailed).message);
+      expect(
+        auth.actionErrorMessage,
+        const AuthException(AuthErrorCode.profileCreationFailed).message,
+      );
     });
 
     test('sign-in error keeps user signed out', () async {
       repo.emit(null);
       final result = auth.signIn(email: 'a@b.com', password: 'x');
-      repo.pendingAction!
-          .completeError(const AuthException(AuthErrorCode.invalidCredentials));
+      repo.pendingAction!.completeError(
+        const AuthException(AuthErrorCode.invalidCredentials),
+      );
 
       expect(await result, isFalse);
       expect(auth.status, AuthStatus.signedOut);
@@ -109,27 +111,36 @@ void main() {
 
   group('Routing', () {
     for (final recovery in [false, true]) {
-      testWidgets('sign-out failure is visible and retry works, recovery=$recovery',
-          (tester) async {
-        repo.profiles[patient.id] = patient;
-        await pumpApp(tester);
-        repo.emit(recovery ? 'missing-profile' : patient.id);
-        await tester.pumpAndSettle();
-        repo.failSignOut = true;
-        await tapSignOut(tester);
-        await tester.pumpAndSettle();
-        expect(find.text('Could not sign out. Please try again.'), findsOneWidget);
-        if (!recovery) expect(auth.isPatient, isTrue);
-        repo.failSignOut = false;
-        await tapSignOut(tester);
-        await tester.pumpAndSettle();
-        expect(find.byType(AuthScreen), findsOneWidget);
-        expect(find.text('Could not sign out. Please try again.'), findsNothing);
-      });
+      testWidgets(
+        'sign-out failure is visible and retry works, recovery=$recovery',
+        (tester) async {
+          repo.profiles[patient.id] = patient;
+          await pumpApp(tester);
+          repo.emit(recovery ? 'missing-profile' : patient.id);
+          await tester.pumpAndSettle();
+          repo.failSignOut = true;
+          await tapSignOut(tester);
+          await tester.pumpAndSettle();
+          expect(
+            find.text('Could not sign out. Please try again.'),
+            findsOneWidget,
+          );
+          if (!recovery) expect(auth.isPatient, isTrue);
+          repo.failSignOut = false;
+          await tapSignOut(tester);
+          await tester.pumpAndSettle();
+          expect(find.byType(AuthScreen), findsOneWidget);
+          expect(
+            find.text('Could not sign out. Please try again.'),
+            findsNothing,
+          );
+        },
+      );
     }
 
-    testWidgets('initial loading, then signed out shows auth screen',
-        (tester) async {
+    testWidgets('initial loading, then signed out shows auth screen', (
+      tester,
+    ) async {
       await pumpApp(tester);
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
@@ -138,8 +149,9 @@ void main() {
       expect(find.byType(AuthScreen), findsOneWidget);
     });
 
-    testWidgets('restored patient session routes to patient app',
-        (tester) async {
+    testWidgets('restored patient session routes to patient app', (
+      tester,
+    ) async {
       repo.profiles['patient-1'] = patient;
       await pumpApp(tester);
       repo.emit('patient-1');
@@ -189,13 +201,16 @@ void main() {
       expect(find.text('Something went wrong'), findsOneWidget);
     });
 
-    testWidgets('unauthenticated named route cannot bypass gate',
-        (tester) async {
+    testWidgets('unauthenticated named route cannot bypass gate', (
+      tester,
+    ) async {
       await pumpApp(tester);
       repo.emit(null);
       await tester.pump();
 
-      final navigator = tester.state<NavigatorState>(find.byType(Navigator).first);
+      final navigator = tester.state<NavigatorState>(
+        find.byType(Navigator).first,
+      );
       navigator.pushNamed('/app');
       await tester.pumpAndSettle();
 
@@ -204,14 +219,17 @@ void main() {
       expect(find.byType(DoctorDashboardScreen), findsNothing);
     });
 
-    testWidgets('patient cannot reach doctor dashboard via route',
-        (tester) async {
+    testWidgets('patient cannot reach doctor dashboard via route', (
+      tester,
+    ) async {
       repo.profiles['patient-1'] = patient;
       await pumpApp(tester);
       repo.emit('patient-1');
       await tester.pumpAndSettle();
 
-      final navigator = tester.state<NavigatorState>(find.byType(Navigator).first);
+      final navigator = tester.state<NavigatorState>(
+        find.byType(Navigator).first,
+      );
       navigator.pushNamed('/doctor');
       await tester.pumpAndSettle();
 

@@ -6,9 +6,7 @@ import 'package:medication_follow_up_app/services/auth_repository.dart';
 import 'package:medication_follow_up_app/state/auth_provider.dart';
 
 class FakeAuthRepository implements AuthRepository {
-  final _controller = StreamController<String?>.broadcast(
-    sync: true,
-  );
+  final _controller = StreamController<String?>.broadcast(sync: true);
 
   UserProfile? profile;
   @override

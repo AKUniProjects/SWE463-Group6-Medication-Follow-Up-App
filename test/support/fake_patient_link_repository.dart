@@ -7,12 +7,12 @@ import 'package:medication_follow_up_app/services/doctor_link_repository.dart';
 const validCode = 'ABCDEFGH23';
 
 DoctorCode doctorCode(String code) => DoctorCode(
-      code: code,
-      doctorId: 'doc',
-      doctorName: 'Dr Test',
-      active: true,
-      createdAt: DateTime.utc(2026, 11, 1),
-    );
+  code: code,
+  doctorId: 'doc',
+  doctorName: 'Dr Test',
+  active: true,
+  createdAt: DateTime.utc(2026, 11, 1),
+);
 
 /// Simulates repository behaviour, including the revocation policy.
 class FakeRepo implements DoctorLinkRepository {

@@ -170,8 +170,9 @@ class _DoctorCodeDialogState extends State<DoctorCodeDialog> {
           if (current == null && links.hasLoaded)
             _PrimaryButton(
               label: 'Generate code',
-              onPressed:
-                  busy ? null : () => _run(links.createCode, 'Code created'),
+              onPressed: busy
+                  ? null
+                  : () => _run(links.createCode, 'Code created'),
             )
           else if (current != null) ...[
             _PrimaryButton(
@@ -192,8 +193,9 @@ class _DoctorCodeDialogState extends State<DoctorCodeDialog> {
                 Expanded(
                   child: AuthTonalButton(
                     label: 'Deactivate',
-                    onPressed:
-                        busy ? null : () => _deactivate(links, current.code),
+                    onPressed: busy
+                        ? null
+                        : () => _deactivate(links, current.code),
                   ),
                 ),
               ],

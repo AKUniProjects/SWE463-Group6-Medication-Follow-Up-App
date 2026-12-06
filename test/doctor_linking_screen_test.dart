@@ -68,14 +68,18 @@ void main() {
   bool consentValue(WidgetTester tester) =>
       tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).value!;
 
-  testWidgets('changed code identity clears preview and requires new consent',
-      (tester) async {
+  testWidgets('changed code identity clears preview and requires new consent', (
+    tester,
+  ) async {
     await open(tester);
     await findDoctor(tester, validCode);
     await tapVisible(tester, find.byType(CheckboxListTile));
     repo.codes[validCode] = DoctorCode(
-      code: validCode, doctorId: 'different', doctorName: 'Different doctor',
-      active: true, createdAt: DateTime.now(),
+      code: validCode,
+      doctorId: 'different',
+      doctorName: 'Different doctor',
+      active: true,
+      createdAt: DateTime.now(),
     );
     await tapVisible(tester, find.text('Link doctor'));
     expect(find.textContaining('doctor for this code changed'), findsOneWidget);
@@ -96,8 +100,9 @@ void main() {
     expect(find.text('Try an invalid code'), findsNothing); // prototype only
   });
 
-  testWidgets('validates empty and malformed codes without lookup',
-      (tester) async {
+  testWidgets('validates empty and malformed codes without lookup', (
+    tester,
+  ) async {
     await open(tester);
     await tapVisible(tester, find.text('Find doctor'));
     expect(find.text('Enter the code from your doctor'), findsOneWidget);
@@ -107,8 +112,9 @@ void main() {
     expect(links.doctorPreview, isNull);
   });
 
-  testWidgets('accepts separators and shows the real doctor preview',
-      (tester) async {
+  testWidgets('accepts separators and shows the real doctor preview', (
+    tester,
+  ) async {
     await open(tester);
     await findDoctor(tester, 'abcd-efgh-23');
     expect(find.text('Dr Test'), findsOneWidget);
@@ -128,15 +134,18 @@ void main() {
     expect(find.byType(CheckboxListTile), findsNothing);
   });
 
-  testWidgets('linking is blocked until consent, then passes true',
-      (tester) async {
+  testWidgets('linking is blocked until consent, then passes true', (
+    tester,
+  ) async {
     await open(tester);
     await findDoctor(tester, validCode);
 
-    final blocked = tester.widget<TextButton>(find.ancestor(
-      of: find.text('Enable consent to continue'),
-      matching: find.byType(TextButton),
-    ));
+    final blocked = tester.widget<TextButton>(
+      find.ancestor(
+        of: find.text('Enable consent to continue'),
+        matching: find.byType(TextButton),
+      ),
+    );
     expect(blocked.onPressed, isNull);
     expect(repo.linkCalls, 0);
 
@@ -229,8 +238,10 @@ void main() {
   testWidgets('non-patients cannot use the form', (tester) async {
     links.updateSession(uid: 'doc', isDoctor: true);
     await open(tester);
-    expect(find.text('Only patient accounts can link to a doctor.'),
-        findsOneWidget);
+    expect(
+      find.text('Only patient accounts can link to a doctor.'),
+      findsOneWidget,
+    );
     expect(codeField(), findsNothing);
     expect(find.text('Your doctors'), findsNothing);
   });
@@ -256,8 +267,9 @@ void main() {
     await tapVisible(tester, find.text('Link doctor'));
   }
 
-  testWidgets('success screen shows the persisted doctor and continues',
-      (tester) async {
+  testWidgets('success screen shows the persisted doctor and continues', (
+    tester,
+  ) async {
     await open(tester);
     await linkWithConsent(tester);
 
@@ -282,8 +294,9 @@ void main() {
     expect(find.text('Patient Today'), findsOneWidget);
   });
 
-  testWidgets('no false success when the link is missing after refresh',
-      (tester) async {
+  testWidgets('no false success when the link is missing after refresh', (
+    tester,
+  ) async {
     await open(tester);
     await findDoctor(tester, validCode);
     await tapVisible(tester, find.byType(CheckboxListTile));
@@ -303,8 +316,9 @@ void main() {
     expect(find.text('Try again'), findsNothing); // fix the code instead
   });
 
-  testWidgets('network error is distinct and Try again retries',
-      (tester) async {
+  testWidgets('network error is distinct and Try again retries', (
+    tester,
+  ) async {
     await open(tester);
     await tester.enterText(codeField(), validCode);
     repo.failNext = const DoctorLinkException(DoctorLinkErrorCode.network);
@@ -329,8 +343,9 @@ void main() {
     expect(find.text('Revoke'), findsOneWidget);
   });
 
-  testWidgets('revoke needs confirmation; cancel keeps the link',
-      (tester) async {
+  testWidgets('revoke needs confirmation; cancel keeps the link', (
+    tester,
+  ) async {
     seedLink();
     await open(tester);
     await tapVisible(tester, find.text('Revoke'));
@@ -341,8 +356,10 @@ void main() {
     await tapVisible(tester, find.text('Revoke'));
     await tapVisible(tester, find.widgetWithText(FilledButton, 'Revoke'));
     expect(repo.links['pat_doc']!.isActive, isFalse);
-    expect(find.textContaining('Access ended. Enter a valid code'),
-        findsOneWidget);
+    expect(
+      find.textContaining('Access ended. Enter a valid code'),
+      findsOneWidget,
+    );
     expect(find.text('Revoke'), findsNothing);
   });
 
@@ -350,15 +367,17 @@ void main() {
     seedLink();
     await open(tester);
     await tapVisible(tester, find.text('Revoke'));
-    repo.failNext =
-        const DoctorLinkException(DoctorLinkErrorCode.permissionDenied);
+    repo.failNext = const DoctorLinkException(
+      DoctorLinkErrorCode.permissionDenied,
+    );
     await tapVisible(tester, find.widgetWithText(FilledButton, 'Revoke'));
     expect(find.text('Can view your records'), findsOneWidget);
     expect(find.textContaining('permission'), findsOneWidget);
   });
 
-  testWidgets('doctor-revoked link explains a new code is needed',
-      (tester) async {
+  testWidgets('doctor-revoked link explains a new code is needed', (
+    tester,
+  ) async {
     seedLink(active: false, revokedBy: 'doc');
     await open(tester);
     expect(find.textContaining('Ask for a new code'), findsOneWidget);

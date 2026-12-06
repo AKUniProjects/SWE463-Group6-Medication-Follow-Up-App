@@ -98,8 +98,7 @@ class FakeStore implements DoctorLinkStore {
   Stream<List<MapEntry<String, Map<String, dynamic>>>> watchLinksWhere(
     String field,
     String uid,
-  ) =>
-      Stream.fromFuture(linksWhere(field, uid));
+  ) => Stream.fromFuture(linksWhere(field, uid));
 
   @override
   Future<void> setLink(
@@ -122,9 +121,8 @@ class FakeStore implements DoctorLinkStore {
   }
 }
 
-Matcher throwsLink(DoctorLinkErrorCode code) => throwsA(
-      isA<DoctorLinkException>().having((e) => e.code, 'code', code),
-    );
+Matcher throwsLink(DoctorLinkErrorCode code) =>
+    throwsA(isA<DoctorLinkException>().having((e) => e.code, 'code', code));
 
 void main() {
   late FakeStore store;
@@ -132,11 +130,11 @@ void main() {
   late List<String> generated;
 
   FirebaseDoctorLinkRepository repo() => FirebaseDoctorLinkRepository(
-        store: store,
-        currentUid: () => uid,
-        generateCode: () => generated.removeAt(0),
-        now: () => store.clock,
-      );
+    store: store,
+    currentUid: () => uid,
+    generateCode: () => generated.removeAt(0),
+    now: () => store.clock,
+  );
 
   setUp(() {
     store = FakeStore()
@@ -220,18 +218,26 @@ void main() {
     test('rejects bad format, missing, inactive, expired codes', () async {
       await issueCode();
       uid = 'pat';
-      expect(repo().lookupCode('12'),
-          throwsLink(DoctorLinkErrorCode.invalidCodeFormat));
-      expect(repo().lookupCode('ZZZZZZZZZZ'),
-          throwsLink(DoctorLinkErrorCode.codeNotFound));
+      expect(
+        repo().lookupCode('12'),
+        throwsLink(DoctorLinkErrorCode.invalidCodeFormat),
+      );
+      expect(
+        repo().lookupCode('ZZZZZZZZZZ'),
+        throwsLink(DoctorLinkErrorCode.codeNotFound),
+      );
 
       store.clock = store.clock.add(const Duration(days: 30));
-      await expectLater(repo().lookupCode('ABCDEFGH23'),
-          throwsLink(DoctorLinkErrorCode.codeExpired));
+      await expectLater(
+        repo().lookupCode('ABCDEFGH23'),
+        throwsLink(DoctorLinkErrorCode.codeExpired),
+      );
 
       store.codes['ABCDEFGH23']!['active'] = false;
-      await expectLater(repo().lookupCode('ABCDEFGH23'),
-          throwsLink(DoctorLinkErrorCode.codeInactive));
+      await expectLater(
+        repo().lookupCode('ABCDEFGH23'),
+        throwsLink(DoctorLinkErrorCode.codeInactive),
+      );
     });
   });
 
@@ -242,17 +248,25 @@ void main() {
       final preview = await repo().lookupCode(code.code);
       store.codes.remove(code.code);
       await expectLater(
-        repo().linkWithCode(code.code, consentGiven: true,
-            expectedDoctorId: preview.doctorId),
+        repo().linkWithCode(
+          code.code,
+          consentGiven: true,
+          expectedDoctorId: preview.doctorId,
+        ),
         throwsLink(DoctorLinkErrorCode.codeNotFound),
       );
       store.codes[code.code] = {
-        'doctorId': 'other-doctor', 'doctorName': 'Other Doctor',
-        'active': true, 'createdAt': store.clock,
+        'doctorId': 'other-doctor',
+        'doctorName': 'Other Doctor',
+        'active': true,
+        'createdAt': store.clock,
       };
       await expectLater(
-        repo().linkWithCode(code.code, consentGiven: true,
-            expectedDoctorId: preview.doctorId),
+        repo().linkWithCode(
+          code.code,
+          consentGiven: true,
+          expectedDoctorId: preview.doctorId,
+        ),
         throwsLink(DoctorLinkErrorCode.doctorChanged),
       );
       expect(store.links, isEmpty);
@@ -262,8 +276,11 @@ void main() {
       await issueCode();
       uid = 'pat';
       await expectLater(
-        repo().linkWithCode('ABCDEFGH23', consentGiven: true,
-            expectedDoctorId: 'wrong-doctor'),
+        repo().linkWithCode(
+          'ABCDEFGH23',
+          consentGiven: true,
+          expectedDoctorId: 'wrong-doctor',
+        ),
         throwsLink(DoctorLinkErrorCode.doctorChanged),
       );
       expect(store.links, isEmpty);
@@ -272,17 +289,33 @@ void main() {
     test('requires explicit consent and patient role', () async {
       await issueCode();
       uid = 'pat';
-      expect(repo().linkWithCode('ABCDEFGH23', consentGiven: false, expectedDoctorId: 'doc'),
-          throwsLink(DoctorLinkErrorCode.consentRequired));
+      expect(
+        repo().linkWithCode(
+          'ABCDEFGH23',
+          consentGiven: false,
+          expectedDoctorId: 'doc',
+        ),
+        throwsLink(DoctorLinkErrorCode.consentRequired),
+      );
       uid = 'doc';
-      expect(repo().linkWithCode('ABCDEFGH23', consentGiven: true, expectedDoctorId: 'doc'),
-          throwsLink(DoctorLinkErrorCode.notPatient));
+      expect(
+        repo().linkWithCode(
+          'ABCDEFGH23',
+          consentGiven: true,
+          expectedDoctorId: 'doc',
+        ),
+        throwsLink(DoctorLinkErrorCode.notPatient),
+      );
     });
 
     test('creates link from signed-in UID with server consentedAt', () async {
       await issueCode();
       uid = 'pat';
-      final link = await repo().linkWithCode('abcdefgh23', consentGiven: true, expectedDoctorId: 'doc');
+      final link = await repo().linkWithCode(
+        'abcdefgh23',
+        consentGiven: true,
+        expectedDoctorId: 'doc',
+      );
 
       expect(link.id, 'pat_doc');
       expect(store.lastWrite, {
@@ -300,15 +333,29 @@ void main() {
     test('prevents duplicate active link', () async {
       await issueCode();
       uid = 'pat';
-      await repo().linkWithCode('ABCDEFGH23', consentGiven: true, expectedDoctorId: 'doc');
-      expect(repo().linkWithCode('ABCDEFGH23', consentGiven: true, expectedDoctorId: 'doc'),
-          throwsLink(DoctorLinkErrorCode.alreadyLinked));
+      await repo().linkWithCode(
+        'ABCDEFGH23',
+        consentGiven: true,
+        expectedDoctorId: 'doc',
+      );
+      expect(
+        repo().linkWithCode(
+          'ABCDEFGH23',
+          consentGiven: true,
+          expectedDoctorId: 'doc',
+        ),
+        throwsLink(DoctorLinkErrorCode.alreadyLinked),
+      );
     });
 
     test('lists links with uid-constrained queries', () async {
       await issueCode();
       uid = 'pat';
-      await repo().linkWithCode('ABCDEFGH23', consentGiven: true, expectedDoctorId: 'doc');
+      await repo().linkWithCode(
+        'ABCDEFGH23',
+        consentGiven: true,
+        expectedDoctorId: 'doc',
+      );
 
       expect((await repo().linksForPatient()).single.doctorId, 'doc');
       expect(store.queries.last, 'doctorLinks.patientId==pat');
@@ -322,7 +369,11 @@ void main() {
     Future<DoctorLink> linked() async {
       await issueCode();
       uid = 'pat';
-      return repo().linkWithCode('ABCDEFGH23', consentGiven: true, expectedDoctorId: 'doc');
+      return repo().linkWithCode(
+        'ABCDEFGH23',
+        consentGiven: true,
+        expectedDoctorId: 'doc',
+      );
     }
 
     test('either party revokes with server revokedAt', () async {
@@ -340,13 +391,17 @@ void main() {
     test('outsiders and inactive links cannot be revoked', () async {
       final link = await linked();
       uid = 'stranger';
-      expect(repo().revokeLink(link),
-          throwsLink(DoctorLinkErrorCode.permissionDenied));
+      expect(
+        repo().revokeLink(link),
+        throwsLink(DoctorLinkErrorCode.permissionDenied),
+      );
       uid = 'pat';
       await repo().revokeLink(link);
       final revoked = (await repo().linksForPatient()).single;
-      expect(repo().revokeLink(revoked),
-          throwsLink(DoctorLinkErrorCode.notLinked));
+      expect(
+        repo().revokeLink(revoked),
+        throwsLink(DoctorLinkErrorCode.notLinked),
+      );
     });
 
     test('patient-revoked link reactivates with the same valid code', () async {
@@ -354,7 +409,11 @@ void main() {
       await repo().revokeLink(link); // uid = pat
       store.clock = store.clock.add(const Duration(hours: 1));
 
-      final again = await repo().linkWithCode('ABCDEFGH23', consentGiven: true, expectedDoctorId: 'doc');
+      final again = await repo().linkWithCode(
+        'ABCDEFGH23',
+        consentGiven: true,
+        expectedDoctorId: 'doc',
+      );
       expect(again.isActive, isTrue);
       expect(store.links['pat_doc']!.containsKey('revokedBy'), isFalse);
     });
@@ -367,14 +426,22 @@ void main() {
 
       uid = 'pat';
       await expectLater(
-        repo().linkWithCode('ABCDEFGH23', consentGiven: true, expectedDoctorId: 'doc'),
+        repo().linkWithCode(
+          'ABCDEFGH23',
+          consentGiven: true,
+          expectedDoctorId: 'doc',
+        ),
         throwsLink(DoctorLinkErrorCode.newCodeRequired),
       );
 
       store.clock = store.clock.add(const Duration(hours: 1));
       final fresh = await issueCode(); // uid = doc
       uid = 'pat';
-      final again = await repo().linkWithCode(fresh.code, consentGiven: true, expectedDoctorId: 'doc');
+      final again = await repo().linkWithCode(
+        fresh.code,
+        consentGiven: true,
+        expectedDoctorId: 'doc',
+      );
       expect(again.linkCode, fresh.code);
       expect(store.links['pat_doc']!['status'], 'active');
     });
@@ -384,23 +451,32 @@ void main() {
     test('store permission and network errors pass through', () async {
       await issueCode();
       uid = 'pat';
-      store.failNext =
-          const DoctorLinkException(DoctorLinkErrorCode.permissionDenied);
-      await expectLater(repo().lookupCode('ABCDEFGH23'),
-          throwsLink(DoctorLinkErrorCode.permissionDenied));
+      store.failNext = const DoctorLinkException(
+        DoctorLinkErrorCode.permissionDenied,
+      );
+      await expectLater(
+        repo().lookupCode('ABCDEFGH23'),
+        throwsLink(DoctorLinkErrorCode.permissionDenied),
+      );
       store.failNext = const DoctorLinkException(DoctorLinkErrorCode.network);
       await expectLater(
-          repo().linksForPatient(), throwsLink(DoctorLinkErrorCode.network));
+        repo().linksForPatient(),
+        throwsLink(DoctorLinkErrorCode.network),
+      );
     });
 
     test('maps Firestore codes and requires sign-in', () async {
-      expect(mapFirestoreErrorCode('permission-denied'),
-          DoctorLinkErrorCode.permissionDenied);
+      expect(
+        mapFirestoreErrorCode('permission-denied'),
+        DoctorLinkErrorCode.permissionDenied,
+      );
       expect(mapFirestoreErrorCode('unavailable'), DoctorLinkErrorCode.network);
       expect(mapFirestoreErrorCode('internal'), DoctorLinkErrorCode.unknown);
       uid = null;
-      expect(repo().linksForPatient(),
-          throwsLink(DoctorLinkErrorCode.notSignedIn));
+      expect(
+        repo().linksForPatient(),
+        throwsLink(DoctorLinkErrorCode.notSignedIn),
+      );
     });
   });
 
@@ -448,14 +524,18 @@ void main() {
       expect(await repo().linkedPatientsForDoctor(), isEmpty);
 
       uid = 'pat';
-      await expectLater(repo().linkedPatientsForDoctor(),
-          throwsLink(DoctorLinkErrorCode.notDoctor));
+      await expectLater(
+        repo().linkedPatientsForDoctor(),
+        throwsLink(DoctorLinkErrorCode.notDoctor),
+      );
 
       seedLink('p1', 'active');
       uid = 'doc';
       store.failNext = const DoctorLinkException(DoctorLinkErrorCode.network);
-      await expectLater(repo().linkedPatientsForDoctor(),
-          throwsLink(DoctorLinkErrorCode.network));
+      await expectLater(
+        repo().linkedPatientsForDoctor(),
+        throwsLink(DoctorLinkErrorCode.network),
+      );
     });
   });
 }

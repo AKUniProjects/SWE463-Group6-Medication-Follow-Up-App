@@ -70,8 +70,9 @@ void main() {
       await tester.enterText(field('Password'), pw);
     }
 
-    testWidgets('short password is rejected without submitting',
-        (tester) async {
+    testWidgets('short password is rejected without submitting', (
+      tester,
+    ) async {
       await pump(tester, const AuthScreen());
       await fill(tester, 'pat@example.com', '123');
       await tapVisible(tester, find.text('Sign in'));
@@ -91,8 +92,9 @@ void main() {
       expect(repo.lastSignInEmail, 'pat@example.com');
     });
 
-    testWidgets('network failure shows subtle banner and keeps input',
-        (tester) async {
+    testWidgets('network failure shows subtle banner and keeps input', (
+      tester,
+    ) async {
       await pump(tester, const AuthScreen());
       await fill(tester, 'pat@example.com', 'secret1');
       await tapVisible(tester, find.text('Sign in'));
@@ -134,8 +136,10 @@ void main() {
   });
 
   group('Sign Up', () {
-    Future<void> fill(WidgetTester tester,
-        {String name = 'Alex Morgan'}) async {
+    Future<void> fill(
+      WidgetTester tester, {
+      String name = 'Alex Morgan',
+    }) async {
       await tester.enterText(field('Full name'), name);
       await tester.enterText(field('Email'), 'alex@example.com');
       await tester.enterText(field('Password'), 'secret1');
@@ -143,8 +147,9 @@ void main() {
 
     Finder create(String role) => find.text('Create $role account');
 
-    testWidgets('whitespace-only and overly long names are rejected',
-        (tester) async {
+    testWidgets('whitespace-only and overly long names are rejected', (
+      tester,
+    ) async {
       await pump(tester, const SignUpScreen());
       await fill(tester, name: '    ');
       await tapVisible(tester, create('patient'));
@@ -166,23 +171,25 @@ void main() {
       expect(repo.signUpCalls, 0);
     });
 
-    testWidgets('trims name; doctor role and input survive weak-password error',
-        (tester) async {
-      await pump(tester, const SignUpScreen());
-      await tester.tap(find.text('Doctor'));
-      await tester.pump();
-      await fill(tester, name: '  Alex Morgan  ');
-      await tapVisible(tester, create('doctor'));
-      expect(repo.lastSignUpName, 'Alex Morgan');
-      expect(repo.lastSignUpRole, UserRole.doctor);
+    testWidgets(
+      'trims name; doctor role and input survive weak-password error',
+      (tester) async {
+        await pump(tester, const SignUpScreen());
+        await tester.tap(find.text('Doctor'));
+        await tester.pump();
+        await fill(tester, name: '  Alex Morgan  ');
+        await tapVisible(tester, create('doctor'));
+        expect(repo.lastSignUpName, 'Alex Morgan');
+        expect(repo.lastSignUpRole, UserRole.doctor);
 
-      await failPending(AuthErrorCode.weakPassword);
-      await tester.pump();
+        await failPending(AuthErrorCode.weakPassword);
+        await tester.pump();
 
-      expect(find.textContaining('too weak'), findsOneWidget);
-      expect(create('doctor'), findsOneWidget);
-      expect(find.text('alex@example.com'), findsOneWidget);
-    });
+        expect(find.textContaining('too weak'), findsOneWidget);
+        expect(create('doctor'), findsOneWidget);
+        expect(find.text('alex@example.com'), findsOneWidget);
+      },
+    );
 
     testWidgets('retry clears the duplicate-email error', (tester) async {
       await pump(tester, const SignUpScreen());
@@ -190,19 +197,24 @@ void main() {
       await tapVisible(tester, create('patient'));
       await failPending(AuthErrorCode.emailAlreadyInUse);
       await tester.pump();
-      expect(find.text('An account already exists for this email.'),
-          findsOneWidget);
+      expect(
+        find.text('An account already exists for this email.'),
+        findsOneWidget,
+      );
 
       await tapVisible(tester, create('patient'));
       expect(
-          find.text('An account already exists for this email.'), findsNothing);
+        find.text('An account already exists for this email.'),
+        findsNothing,
+      );
       expect(repo.signUpCalls, 2);
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
   });
 
-  testWidgets('320px screens fit validation messages without overflow',
-      (tester) async {
+  testWidgets('320px screens fit validation messages without overflow', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(320, 568);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);

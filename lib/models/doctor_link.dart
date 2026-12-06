@@ -93,10 +93,10 @@ class DoctorCode {
   /// ID is the canonical [code]; create with a "must not exist" write and
   /// retry with a new code on collision.
   Map<String, dynamic> toCreateFields() => {
-        'doctorId': doctorId,
-        'doctorName': doctorName,
-        'active': true,
-      };
+    'doctorId': doctorId,
+    'doctorName': doctorName,
+    'active': true,
+  };
 
   factory DoctorCode.fromMap(String code, Map<String, dynamic> data) {
     return DoctorCode(
@@ -144,20 +144,20 @@ class DoctorLink {
   /// [consentServerTimeFields]. Reactivation replaces the whole document so
   /// `revokedAt`/`revokedBy` are removed.
   Map<String, dynamic> toConsentFields() => {
-        'patientId': patientId,
-        'doctorId': doctorId,
-        'patientName': patientName,
-        'doctorName': doctorName,
-        'linkCode': linkCode,
-        'status': LinkStatus.active.name,
-      };
+    'patientId': patientId,
+    'doctorId': doctorId,
+    'patientName': patientName,
+    'doctorName': doctorName,
+    'linkCode': linkCode,
+    'status': LinkStatus.active.name,
+  };
 
   /// INCOMPLETE revocation update by [revokerUid] (must be the signed-in
   /// party): add [revocationServerTimeFields]; update only these fields.
   static Map<String, dynamic> revocationFields(String revokerUid) => {
-        'status': LinkStatus.revoked.name,
-        'revokedBy': revokerUid,
-      };
+    'status': LinkStatus.revoked.name,
+    'revokedBy': revokerUid,
+  };
 
   factory DoctorLink.fromMap(String id, Map<String, dynamic> data) {
     return DoctorLink(

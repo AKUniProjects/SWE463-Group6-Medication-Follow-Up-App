@@ -104,9 +104,9 @@ class _DoctorLinkingScreenState extends State<DoctorLinkingScreen> {
 
   Future<void> _link() async {
     FocusScope.of(context).unfocus();
-    await context
-        .read<DoctorLinkProvider>()
-        .linkToPreviewedDoctor(consentGiven: _consent);
+    await context.read<DoctorLinkProvider>().linkToPreviewedDoctor(
+      consentGiven: _consent,
+    );
   }
 
   @override
@@ -119,7 +119,8 @@ class _DoctorLinkingScreenState extends State<DoctorLinkingScreen> {
     final linked = status == PatientLinkStatus.linked;
     final last = links.lastLinked;
     // Success only when the refreshed, persisted list contains the link.
-    final confirmed = linked &&
+    final confirmed =
+        linked &&
         links.patientLinksError == null &&
         last != null &&
         links.activeDoctorLinks.any((l) => l.id == last.id);
@@ -192,26 +193,25 @@ class _DoctorLinkingScreenState extends State<DoctorLinkingScreen> {
                           onChanged: _onCodeChanged,
                           onFieldSubmitted: (_) =>
                               busy || linked ? null : _findDoctor(),
-                          decoration: authFieldDecoration(
-                            label: 'Doctor linking code',
-                            icon: Icons.link_rounded,
-                          ).copyWith(
-                            hintText: 'ABCD-EFGH-23',
-                            prefixIcon: Icon(
-                              Icons.link_rounded,
-                              size: 20,
-                              color: status == PatientLinkStatus.invalidCode
-                                  ? _errorRed
-                                  : AuthColors.muted,
-                            ),
-                          ),
+                          decoration:
+                              authFieldDecoration(
+                                label: 'Doctor linking code',
+                                icon: Icons.link_rounded,
+                              ).copyWith(
+                                hintText: 'ABCD-EFGH-23',
+                                prefixIcon: Icon(
+                                  Icons.link_rounded,
+                                  size: 20,
+                                  color: status == PatientLinkStatus.invalidCode
+                                      ? _errorRed
+                                      : AuthColors.muted,
+                                ),
+                              ),
                           validator: (value) {
                             if ((value ?? '').trim().isEmpty) {
                               return 'Enter the code from your doctor';
                             }
-                            return DoctorLinkProvider.validateCodeInput(
-                              value!,
-                            );
+                            return DoctorLinkProvider.validateCodeInput(value!);
                           },
                         ),
                       ),
@@ -241,7 +241,8 @@ class _DoctorLinkingScreenState extends State<DoctorLinkingScreen> {
                       // show false success.
                       const SizedBox(height: 14),
                       const _WarningBanner(
-                        message: 'We could not confirm the link yet. Check '
+                        message:
+                            'We could not confirm the link yet. Check '
                             'Your doctors below or try again.',
                       ),
                     ],
@@ -258,8 +259,9 @@ class _DoctorLinkingScreenState extends State<DoctorLinkingScreen> {
                   const SizedBox(height: 12),
                   AuthTonalButton(
                     label: 'Not now',
-                    onPressed:
-                        busy ? null : () => Navigator.of(context).maybePop(),
+                    onPressed: busy
+                        ? null
+                        : () => Navigator.of(context).maybePop(),
                   ),
                   if (links.canLinkDoctors) ...[
                     const SizedBox(height: 24),

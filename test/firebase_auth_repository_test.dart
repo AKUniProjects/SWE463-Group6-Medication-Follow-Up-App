@@ -66,9 +66,8 @@ class FakeProfileStore implements ProfileStore {
   }
 }
 
-Matcher throwsAuth(AuthErrorCode code) => throwsA(
-      isA<AuthException>().having((e) => e.code, 'code', code),
-    );
+Matcher throwsAuth(AuthErrorCode code) =>
+    throwsA(isA<AuthException>().having((e) => e.code, 'code', code));
 
 void main() {
   late FakeAuthGateway gateway;
@@ -85,25 +84,37 @@ void main() {
   });
 
   for (final registering in [false, true]) {
-    test('failed old auth operation leaves replacement user intact: $registering',
-        () async {
-      store.pending = Completer<void>();
-      store.failRead = true;
-      store.failWrite = true;
-      final operation = registering
-          ? repository.signUp(displayName: 'A', email: 'a@example.com',
-              password: 'secret1', role: UserRole.patient)
-          : repository.signIn(email: 'a@example.com', password: 'secret1');
-      final assertion = expectLater(operation, throwsAuth(registering
-          ? AuthErrorCode.profileCreationFailed : AuthErrorCode.profileLoadFailed));
-      await Future<void>.delayed(Duration.zero);
-      gateway.currentUidValue = 'replacement-user';
-      store.pending!.complete();
-      await assertion;
-      expect(gateway.currentUid, 'replacement-user');
-      expect(gateway.deleted, isFalse);
-      expect(gateway.signOutCalls, 0);
-    });
+    test(
+      'failed old auth operation leaves replacement user intact: $registering',
+      () async {
+        store.pending = Completer<void>();
+        store.failRead = true;
+        store.failWrite = true;
+        final operation = registering
+            ? repository.signUp(
+                displayName: 'A',
+                email: 'a@example.com',
+                password: 'secret1',
+                role: UserRole.patient,
+              )
+            : repository.signIn(email: 'a@example.com', password: 'secret1');
+        final assertion = expectLater(
+          operation,
+          throwsAuth(
+            registering
+                ? AuthErrorCode.profileCreationFailed
+                : AuthErrorCode.profileLoadFailed,
+          ),
+        );
+        await Future<void>.delayed(Duration.zero);
+        gateway.currentUidValue = 'replacement-user';
+        store.pending!.complete();
+        await assertion;
+        expect(gateway.currentUid, 'replacement-user');
+        expect(gateway.deleted, isFalse);
+        expect(gateway.signOutCalls, 0);
+      },
+    );
   }
 
   group('signIn', () {
@@ -133,8 +144,9 @@ void main() {
     });
 
     test('propagates mapped credential errors', () {
-      gateway.signInError =
-          const AuthException(AuthErrorCode.invalidCredentials);
+      gateway.signInError = const AuthException(
+        AuthErrorCode.invalidCredentials,
+      );
       expect(
         repository.signIn(email: 'a@b.com', password: 'x'),
         throwsAuth(AuthErrorCode.invalidCredentials),
@@ -179,8 +191,9 @@ void main() {
     });
 
     test('propagates email-already-in-use', () {
-      gateway.createError =
-          const AuthException(AuthErrorCode.emailAlreadyInUse);
+      gateway.createError = const AuthException(
+        AuthErrorCode.emailAlreadyInUse,
+      );
       expect(
         repository.signUp(
           displayName: 'A',
@@ -228,13 +241,19 @@ void main() {
   });
 
   test('maps Firebase error codes safely', () {
-    expect(mapFirebaseAuthCode('invalid-credential'),
-        AuthErrorCode.invalidCredentials);
+    expect(
+      mapFirebaseAuthCode('invalid-credential'),
+      AuthErrorCode.invalidCredentials,
+    );
     expect(mapFirebaseAuthCode('weak-password'), AuthErrorCode.weakPassword);
     expect(
-        mapFirebaseAuthCode('network-request-failed'), AuthErrorCode.network);
+      mapFirebaseAuthCode('network-request-failed'),
+      AuthErrorCode.network,
+    );
     expect(mapFirebaseAuthCode('something-new'), AuthErrorCode.unknown);
-    expect(const AuthException(AuthErrorCode.unknown).message,
-        isNot(contains('Exception')));
+    expect(
+      const AuthException(AuthErrorCode.unknown).message,
+      isNot(contains('Exception')),
+    );
   });
 }
