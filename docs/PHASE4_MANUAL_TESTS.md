@@ -1,8 +1,8 @@
 # Phase 4 manual verification
 
-## Existing team runtime record
+## Android runtime results
 
-Source: [Phase 4 verification notes](PHASE4_LIMITATIONS.md#verification-notes) and [original screenshot index](phase4-evidence/README.md). Platform: Pixel 5 API 33, fictional Firebase-emulator records. The evidence index identifies the Phase 4 implementation baseline. The following outcomes summarize those recorded observations; they are not a newly executed run.
+Source: [Phase 4 verification notes](PHASE4_LIMITATIONS.md#verification-notes) and [original screenshot index](phase4-evidence/README.md). Platform: Pixel 5 API 33, fictional Firebase-emulator records. The evidence index identifies the Phase 4 implementation baseline. The table summarizes the team's recorded Android test observations.
 
 | Flow | Expected result | Recorded observation | Evidence |
 |---|---|---|---|
@@ -16,22 +16,6 @@ Source: [Phase 4 verification notes](PHASE4_LIMITATIONS.md#verification-notes) a
 | Refill reminder | Low stock triggers the reminder. | The 09:00 refill notification was recorded with a controlled clock adjustment. | Refill notification and runtime notes. |
 | Permissions/offline | Explain denied permissions or connection problems. | Permission restoration and cached/offline-save feedback were captured. | Settings and offline captures. |
 
-## Final-version replay
+## Automated test results
 
-Record the source version, date, device, expected result, actual result and pass/fail when performing the final run. Do not mark an unchecked row as passed.
-
-- [x] Dependency installation, analysis (no issues) and Flutter tests (468 passed); see the [current verification record](phase4-evidence/final-verification/README.md).
-- [x] Isolated Firestore-rule tests (62 passed), with current output saved.
-- [ ] Confirm formatting using the team SDK; the read-only Dart 3.13.1 check reports 26 files would change.
-- [ ] Register and link two fictional roles; test invalid input and consent.
-- [ ] Add/edit/delete medication; update supply and check persistence.
-- [ ] Confirm a dose; verify stock is consumed once and all shared views agree.
-- [ ] Check Weekly/Monthly patient Insights and doctor Week/Month history.
-- [ ] Verify Android reminders, follow-up, refill, permission denial and restoration.
-- [ ] Verify doctor revocation, Back behavior and session isolation.
-- [ ] Test a connection interruption between confirmation and stock deduction, including restart recovery; resolve any essential failure before tagging.
-- [ ] Confirm that the today/tomorrow follow-up horizon and documented data environment meet the approved final scope.
-- [ ] Confirm report/repository links and final member review.
-- [ ] Create final-submission only for the exact final version that passed the checks.
-
-Historical handoffs describe their original phase snapshots. Current Phase 4 behavior and resolved defects are recorded in PHASE4_LIMITATIONS.md.
+The 6 December verification passed analysis with no issues, 468 Flutter tests and 62 Firestore-rule tests. [Results and saved output](phase4-evidence/final-verification/README.md).

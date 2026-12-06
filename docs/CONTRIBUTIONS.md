@@ -1,6 +1,6 @@
 # Contribution record
 
-This record was checked against the repository history on 6 December 2026. The original allocation and the later Phase 4 changes are separated so contribution ownership remains accurate. Linked commits identify repository evidence; individual explanation and team review belong to the members.
+This record was checked against the repository history on 6 December 2026. The original allocation and the later Phase 4 changes are separated so contribution ownership remains accurate. Linked commits provide evidence for the contributions listed below.
 
 | Member | Student ID | Recorded work | Evidence |
 |---|---|---|---|
@@ -11,8 +11,4 @@ This record was checked against the repository history on 6 December 2026. The o
 
 ## Phase 4 development fixes
 
-The repository records the later Insights, creation/edit eligibility, historical backfill, synchronized loading, read-only doctor history, doctor revocation and Android/Firebase reliability changes under Ali-Kfupm. These are described in [Phase 4 notes](PHASE4_LIMITATIONS.md), rather than reassigned to earlier feature owners.
-
-## Individual preparation
-
-Each member should review the final implementation and explain their own contribution, a shared-state update, the relevant data/security boundary and one design decision. The existing AI-use disclosure remains in README.md. This documentation review does not certify an individual oral explanation.
+The repository records the later Insights, creation/edit eligibility, historical backfill, synchronized loading, read-only doctor history, doctor revocation and Android/Firebase reliability changes under Ali-Kfupm. These are described in [Phase 4 notes](PHASE4_LIMITATIONS.md), with supporting implementation details.

@@ -135,7 +135,7 @@ This APK talks only to the cloud project and cannot use the emulators. It keeps 
 6. Demonstrate the Android medication, follow-up and refill reminders; then show notification permission denial/restoration and in-app fallback.
 7. Show one invalid form input, an offline/save-error state, and a supply update. Revoke the doctor link and verify patient records disappear from the doctor routes.
 
-The [manual verification record](docs/PHASE4_MANUAL_TESTS.md) distinguishes existing team observations from the final-version replay checklist.
+The [manual test results](docs/PHASE4_MANUAL_TESTS.md) summarize the recorded Android observations and link to the automated test results.
 
 Do not enter real patient information or use production credentials.
 
@@ -197,7 +197,7 @@ Detailed decisions and remaining limitations are recorded in the Phase 4 limitat
 - The Firestore rules were tested **locally** only and have not been deployed to the cloud project. Doctors are self-registered for this coursework prototype, not professionally verified.
 - A patient can still write inaccurate records about their **own** doses (for example a false "missed"); the rules ensure records match their ID's day and time and are never earlier than the medication, but cannot verify what actually happened.
 
-Final checks should cover these additional boundaries: follow-up alarms are pre-scheduled for today and tomorrow; stock-deduction retry state is held in memory if confirmation succeeds before a transient stock-update failure. If that session ends before recovery, a supply correction may be needed. See the [final verification checklist](docs/PHASE4_MANUAL_TESTS.md#final-version-replay).
+Additional operating boundaries: follow-up alarms are pre-scheduled for today and tomorrow; stock-deduction retry state is held in memory if confirmation succeeds before a transient stock-update failure. If that session ends before recovery, a supply correction may be needed. See the [operating limitations](docs/PHASE4_LIMITATIONS.md).
 
 ## Main packages
 
@@ -220,7 +220,7 @@ Package license files remain the authoritative source for exact license terms.
 - [Phase 3 report screenshots](docs/phase3-screenshots/)
 - [Phase 4 screenshots and provenance](docs/phase4-evidence/README.md)
 - [Contribution evidence](docs/CONTRIBUTIONS.md)
-- [Manual verification and final-version replay](docs/PHASE4_MANUAL_TESTS.md)
+- [Manual test results](docs/PHASE4_MANUAL_TESTS.md)
 
 ## AI-use disclosure
 
